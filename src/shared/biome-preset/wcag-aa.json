@@ -1,0 +1,34 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.0.6/schema.json",
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "a11y": {
+        "useAltText": "error",
+        "useAnchorContent": "error",
+        "useValidAnchor": "error",
+        "useAriaActivedescendantWithTabindex": "error",
+        "useValidAriaProps": "error",
+        "useValidAriaValues": "error",
+        "noAriaUnsupportedElements": "error",
+        "useKeyWithClickEvents": "error",
+        "useHeadingContent": "error",
+        "useHtmlLang": "error",
+        "useIframeTitle": "error",
+        "noRedundantAlt": "error",
+        "useMediaCaption": "error",
+        "useKeyWithMouseEvents": "error",
+        "noAccessKey": "error",
+        "noAutofocus": "error",
+        "noDistractingElements": "error",
+        "noInteractiveElementToNoninteractiveRole": "error",
+        "noNoninteractiveElementToInteractiveRole": "error",
+        "noNoninteractiveTabindex": "error",
+        "noRedundantRoles": "error",
+        "useAriaPropsForRole": "error",
+        "noHeaderScope": "error",
+        "noPositiveTabindex": "error"
+      }
+    }
+  }
+}
