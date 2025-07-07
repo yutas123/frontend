@@ -1,0 +1,75 @@
+openapi: 3.1.0
+info:
+  title: Mitsui Real Estate API
+  version: 1.0.0
+  description: API for Mitsui Real Estate property management system
+  contact:
+    name: Mitsui Real Estate
+    email: api@mitsui.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+paths:
+  /properties:
+    get:
+      operationId: getProperties
+      summary: Get list of properties
+      description: Retrieve a list of all available properties
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Property'
+              examples:
+                properties:
+                  value:
+                    - label: '物件A'
+                      value: 'property-a'
+                    - label: '物件B'
+                      value: 'property-b'
+                    - label: '物件C'
+                      value: 'property-c'
+                    - label: '物件D'
+                      value: 'property-d'
+                    - label: '物件E'
+                      value: 'property-e'
+                    - label: '物件F'
+                      value: 'property-f'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Property:
+      type: object
+      required:
+        - label
+        - value
+      properties:
+        label:
+          type: string
+          description: Display name of the property
+          example: '物件A'
+        value:
+          type: string
+          description: Unique identifier for the property
+          example: 'property-a'
+
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: Error message
+          example: 'プロパティの取得に失敗しました'

@@ -29,6 +29,11 @@
     "enabled": true,
     "domains": {
       "next": "recommended"
+    },
+    "rules": {
+      "suspicious": {
+        "noExplicitAny": "warn"
+      }
     }
   }
 }
