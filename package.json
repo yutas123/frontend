@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "preview": "bun run scripts/preview-server.ts",
     "lint": "bunx --bun biome check",
     "lint:fix": "bunx --bun biome check --write",
     "format": "bunx --bun biome format",
@@ -18,9 +18,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.6",
+    "@types/express": "^5.0.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "express": "^5.1.0",
     "typescript": "^5"
   }
 }
