@@ -101,14 +101,52 @@ src/
 # 1. 依存関係インストール
 bun install
 
-# 2. Playwright ブラウザインストール
+# 2. 環境変数設定
+cp .env.example .env
+# .env ファイルを適切な値に編集
+
+# 3. Playwright ブラウザインストール
 bun run setup:playwright
 
-# 3. 開発サーバー起動
+# 4. 開発サーバー起動
 bun run dev
 ```
 
-### 5.3 利用可能なコマンド
+### 5.3 環境変数設定
+
+プロジェクトでは以下の環境変数を使用します：
+
+#### 必須環境変数
+
+| 変数名 | 説明 | デフォルト値 | 例 |
+|--------|------|--------------|-----|
+| `NEXT_PUBLIC_API_BASE_URL` | API サーバーのベース URL | `http://localhost:4010` | `https://api.example.com` |
+
+#### オプション環境変数
+
+| 変数名 | 説明 | デフォルト値 | 例 |
+|--------|------|--------------|-----|
+| `CHROMATIC_PROJECT_TOKEN` | Chromatic ビジュアルテスト用トークン | - | `chpt_xxxxxxxxxxxxxxx` |
+
+#### 環境別設定
+
+```bash
+# 開発環境（デフォルト）
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4010
+
+# Mock API サーバー使用時
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4010
+
+# ステージング環境
+NEXT_PUBLIC_API_BASE_URL=https://api-staging.example.com
+
+# 本番環境
+NEXT_PUBLIC_API_BASE_URL=https://api.example.com
+```
+
+> **重要**: `.env` ファイルは Git にコミットしないでください。機密情報は `.env.local` を使用してください。
+
+### 5.4 利用可能なコマンド
 
 #### 開発サーバー
 
