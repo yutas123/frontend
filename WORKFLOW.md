@@ -73,14 +73,18 @@ sequenceDiagram
 
 ### 画面項目書
 
-- **場所**: `SPO``docs/specs/[feature-name].md`
+- **場所**: `docs/specs/[feature-name].md`
 - **内容**:
+  - Figmaデザインスクショ
+  - 項目振り分け
+  - URL
+  - I/O
   - 使用するコンポーネント仕様
-  - インタラクション定義
+  - HTML属性
+  - バリデーション
   - 状態管理設計
+  - インタラクション定義
   - 使用するAPI仕様
-  - Props/State定義
-  - Figmaデザイン参照リンク
 
 ### WIP PR
 

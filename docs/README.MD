@@ -8,57 +8,57 @@
 ### 共通機能
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| CMN-01-01 | メンテナンス | `/mentainance/` | 2025/7/6 | 項目追加 | |
-| CMN-01-02 | ソーリーページ | `/unavailable/` | 2025/7/6 | 項目追加 | |
-| LOG-01-01 | ログイン | `/` | 2025/7/6 | 項目追加 | |
+| [CMN-01-01](spec/CMN-01-01.xlsx) | メンテナンス | `/mentainance/` | 2025/7/6 | 項目追加 | |
+| [CMN-01-02](spec/CMN-01-02.xlsx) | ソーリーページ | `/unavailable/` | 2025/7/6 | 項目追加 | |
+| [LOG-01-01](spec/LOG-01-01.xlsx) | ログイン | `/` | 2025/7/6 | 項目追加 | |
 
 ### 共通コンポーネント
 | ID | コンポーネント名 | 備考 |
 |---|---|---|
-| NAV-01 | ナビバー | |
+| [NAV-01](spec/NAV-01.xlsx) | ナビバー | |
 
 ### 物件管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| PRP-01-01 | 物件一覧 | `/propertys/` | 2025/7/6 | 新規作成 | |
-| PRP-02-01 | 物件詳細｜概要 | `/propertys/[propertyId]/` | 2025/7/6 | 新規作成 | |
-| PRP-02-02 | 物件詳細｜詳細 | `/propertys/[propertyId]/details/` | 2025/7/6 | 新規作成 | |
+| [PRP-01-01](spec/PRP-01-01.xlsx) | 物件一覧 | `/propertys/` | 2025/7/6 | 新規作成 | |
+| [PRP-02-01](spec/PRP-02-01.xlsx) | 物件詳細｜概要 | `/propertys/[propertyId]/` | 2025/7/6 | 新規作成 | |
+| [PRP-02-02](spec/PRP-02-02.xlsx) | 物件詳細｜詳細 | `/propertys/[propertyId]/details/` | 2025/7/6 | 新規作成 | |
 
 ### 検索機能
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| SRC-01-01 | 全文検索 | `/propertys/search/` | 2025/7/6 | 項目追加 | |
-| SRC-02-01 | AIアシスタント | `/ai-assistant/` | 2025/7/6 | 項目追加 | |
+| [SRC-01-01](spec/SRC-01-01.xlsx) | 全文検索 | `/propertys/search/` | 2025/7/6 | 項目追加 | |
+| [SRC-02-01](spec/SRC-02-01.xlsx) | AIアシスタント | `/ai-assistant/` | 2025/7/6 | 項目追加 | |
 
 ### 書類管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| DOC-01-01 | 書類一覧 | `/propertys/[propertyId]/documents/` | | | モーダル機能あり:<br>・DOC-01-02_書類アップロードモーダル<br>・DOC-01-03_書類移動モーダル |
-| DOC-04-01 | リスク一覧 | `/propertys/[propertyId]/risk/` | | | |
-| DOC-03-01 | 不足書類一覧 | `/propertys/[propertyId]/missing-documents/` | | | URLの命名規則参考: [Google URL Structure](https://developers.google.com/search/docs/crawling-indexing/url-structure) |
-| DOC-02-01 | 書類詳細 | `/propertys/[propertyId]/missing-documents/[documentId]/` | | | |
+| [DOC-01-01](spec/DOC-01-01.xlsx) | 書類一覧 | `/propertys/[propertyId]/documents/` | | | モーダル機能あり:<br>・DOC-01-02_書類アップロードモーダル<br>・DOC-01-03_書類移動モーダル |
+| [DOC-04-01](spec/DOC-04-01.xlsx) | リスク一覧 | `/propertys/[propertyId]/risk/` | | | |
+| [DOC-03-01](spec/DOC-03-01.xlsx) | 不足書類一覧 | `/propertys/[propertyId]/missing-documents/` | | | URLの命名規則参考: [Google URL Structure](https://developers.google.com/search/docs/crawling-indexing/url-structure) |
+| [DOC-02-01](spec/DOC-02-01.xlsx) | 書類詳細 | `/propertys/[propertyId]/missing-documents/[documentId]/` | | | |
 
 ### 必要書類
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| REQ-01-01 | 必要書類一覧 | `/requesting-documents/` | | | モーダル機能あり:<br>・REQ-01-02_必要書類詳細モーダル |
+| [REQ-01-01](spec/REQ-01-01.xlsx) | 必要書類一覧 | `/requesting-documents/` | | | モーダル機能あり:<br>・REQ-01-02_必要書類詳細モーダル |
 
 ### ユーザー管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| USR-01-01 | ユーザー一覧 | `/user/` | | | モーダル機能あり:<br>・USR-02-02_ユーザー編集モーダル |
-| USR-02-01 | ユーザー詳細 | `/user/[userId]` | | | |
+| [USR-01-01](spec/USR-01-01.xlsx) | ユーザー一覧 | `/user/` | | | モーダル機能あり:<br>・USR-02-02_ユーザー編集モーダル |
+| [USR-02-01](spec/USR-02-01.xlsx) | ユーザー詳細 | `/user/[userId]` | | | |
 
 ### 通知機能
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| NTF-01-01 | 通知一覧 | `/notification/` | | | |
+| [NTF-01-01](spec/NTF-01-01.xlsx) | 通知一覧 | `/notification/` | | | |
 
 ### テナント管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| TNT-01-01 | テナント詳細 | `/tenant` | | | モーダル機能あり:<br>・TNT-02-01 API連携モーダル_SPO<br>・TNT-02-02 API連携モーダル_BOX |
+| [TNT-01-01](spec/TNT-01-01.xlsx) | テナント詳細 | `/tenant` | | | モーダル機能あり:<br>・TNT-02-01 API連携モーダル_SPO<br>・TNT-02-02 API連携モーダル_BOX |
 
 ---
 
-*最終更新: 2025年7月6日*
+*最終更新: 2025年7月8日*
