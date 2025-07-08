@@ -1,0 +1,218 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Docs/UI標準規定' />
+
+# PIVOT UI標準規定
+
+## 動作条件
+
+### 対象OS/ブラウザ/ディスプレイ解像度
+
+#### 対象OS
+
+- **Windows**: Windows 10/11（Chrome/Edge/Firefoxサポート環境）
+- **macOS**: macOS 12 (Monterey)以降（Safari 15.4+サポートのため）
+
+\*注：OS要件は対象ブラウザの動作要件に基づく
+
+#### 対象ブラウザ（Material UI サポート要件に基づく）
+
+- **Chrome**: >= 109
+- **Edge**: >= 121
+- **Firefox**: >= 115
+- **Safari (macOS)**: >= 15.4
+- **Safari (iOS)**: >= 15.4
+
+\*参考：[Material UI browserslistrc](https://github.com/mui/material-ui/blob/v7.1.1/.browserslistrc)
+
+#### 開発環境
+
+- **bun**: 1.2以上（パッケージマネージャー&実行環境）
+- **React**: 19.1.0
+- **TypeScript**: 5.8.3
+- **Next.js**: 15.3.3（フロントエンドフレームワーク）
+- **Material-UI**: 7.1.1
+- **Turborepo**: 2.5.4（Monorepo管理）
+- **Vite**: 6.3.5（ビルドツール）
+- **Vitest**: 3.2.3（テストランナー）
+
+#### ディスプレイ解像度　<font color="red">要確認</font>
+
+- **基準解像度**: FullHD（1,920×1,080）
+- **最小サポート幅**: 1,024px
+- **デザイン横幅**: 1,200px（コンテンツ幅）
+- **最大幅**: 1,920px（フルHD対応）
+- **レスポンシブ対応**: PCのみ（1,024px以上）
+
+### ブラウザの複数タブ対応方針
+
+#### Next.js + Zustand状態管理対応状況
+
+- **基本対応**: Next.jsのクライアントサイドルーティングにより複数タブをサポート
+- **状態管理**: Zustandを使用、各タブは独立した状態を保持
+- **共有ストア**: 認証情報など全アプリ共通のstoreのみ永続化処理を実装
+- **データ共有方針**:
+  - **避ける**: ローカルストレージ・セッションストレージでの汎用的な状態共有（バグ回避のため）
+  - **推奨**: API経由でのデータ保存・取得
+  - **補助**: 必要時のみWeb API（BroadcastChannelなど）やURLパラメータでタブ間通信
+
+## 共通画面・パーツ
+
+### UIライブラリ
+
+#### コンポーネント開発戦略
+
+#### 実行環境の制約
+
+**Next.js Static Exports 環境対応**
+
+- 本UIパッケージは[Next.js Static Exports](https://nextjs.org/docs/pages/guides/static-exports)環境下で動作
+- 全てのコンポーネントは`'use client'`モードのClient Componentとして実装必須
+- Server Componentは使用不可（静的エクスポート制約）
+
+**状態管理アーキテクチャ**
+
+- **Client Component要件**: 全コンポーネントに初期状態とuseEffectの副作用状態が存在
+- **コンポーネント間の状態共有**: Zustandでストアを作成し管理
+- **コンポーネント内の状態**: useStateで管理
+
+**CSS-in-JS キャッシュ対応**
+
+- MUIのCSS-in-JS特性により、Next.js Appで本UIパッケージ使用時は`AppRouterCacheProvider`が必要
+- [MUI Next.js統合ガイド](https://mui.com/material-ui/integrations/nextjs/#configuration)に基づく実装
+- `import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter'`を使用
+- Server ComponentとしてStatic Exports 時にCSS-in-JSをCache化してflickering現象を防止
+
+#### 開発優先度
+
+**1. MUIテーマカスタマイズ（優先度：高）**
+
+- `createTheme`によるMUI全体のネイティブコンポーネントスタイル修正
+- プロジェクト全体の統一スタイル適用
+- カラーパレット、タイポグラフィ、既存コンポーネントのスタイル修正等の基本テーマ設定
+
+**2. MUIコンポーネントのラッピング（優先度：中）**
+
+- Header、Footer等の複雑な再利用コンポーネント
+- MUIネイティブコンポーネントに独自Propsを追加
+- 繰り返し使用されるスタイル設定の再利用可能化
+
+**3. オリジナルコンポーネント開発（優先度：低）**
+
+- **@base-ui-components/react**: headless UIでMUIとの操作統一性を保証
+- **@mui/system styled**: Base UIで対応できない場合のゼロからのコンポーネント開発
+- MUIに存在しない独自UIコンポーネントの実装
+
+### 現在使用想定のコンポーネント
+
+#### 既存コンポーネント
+
+暫定： 31 個
+テーマカスタマイズする必要があるものは、デザイン時に作成。
+
+- Autocomplete
+- Button Group
+- Checkbox
+- FAB
+- Radio
+- Rating
+- Form Elements
+- Select
+- Switch
+- Text Field
+- Transfer List
+- Toggle Button
+- Avatar
+- Badge
+- Chip
+- Grid
+- Table
+- List
+- Tooltip
+- Alert
+- Dialog
+- Progress
+- Skeleton
+- AppBar
+- Breadcrumbs
+- Link
+- Menu
+- Pagination
+- SpeedDial
+- Stepper
+- Timeline
+- Container
+
+#### 二次開発コンポーネント
+
+デザイン時に作成。
+
+#### オリジナルコンポーネント
+
+デザイン時に作成。
+
+### ヘッダー/フッター/メニュー
+
+デザイン時に作成。
+例：ヘッダー/フッター/メニューはMUIのAppBarコンポーネントを使用する。
+
+### 共通エラー画面
+
+（システムエラー画面、HTTPエラー画面、メンテナンス画面）　<font color="red">要確認</font>
+
+### 入力チェックエラー
+
+zodを使用してバリデーションを行う。
+fields.tsなどのファイルにバリデーションルールを一元化管理する。
+
+メッセージをどう出すか（ダイアログ(alert)、画面上部、各項目の上部、等）はデザイン時に検討。
+
+### カレンダ入力
+
+**Material UI DatePicker ライブラリ仕様**
+[Material UI DatePicker](https://mui.com/x/react-date-pickers/date-picker/)
+
+### 処理時間が長いときのスピナーやスケルトン
+
+デザイン時に作成
+
+## 入出力詳細
+
+### 表示書式
+
+#### 年月日、曜日
+
+ドット区切り、0埋め、曜日の()は半角　<font color="red">要確認</font>
+
+**例**: 2024.07.23(火)
+
+#### 時刻の書式
+
+24時間表記。0埋め　<font color="red">要確認</font>
+
+**例**: 08:09、22:24
+
+#### 件数・金額のカンマ区切り等
+
+3桁カンマ表記　<font color="red">要確認</font>
+
+**例**: 123,456、1,234,567
+
+#### 文字フォント
+
+Noto Sans JPを使用する。
+
+#### フォントサイズ
+
+MUIのTypographyコンポーネントのvariantに合わせて使用する。
+必要に応じてvariantを追加する。
+
+### 入力制限
+
+設計時に記載
+
+maxlength,type属性等、AP(javascript含む)チェックとの兼ね合い
+
+---
+
+_最終更新日：2025年6月16日_

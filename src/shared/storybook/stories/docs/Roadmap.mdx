@@ -1,0 +1,135 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks';
+
+<Meta title='Docs/コンポーネントロードマップ' />
+
+{(() => {
+const muiStories = import.meta.glob('../MUI/\*.stories.tsx', { eager: true });
+const uiStories = import.meta.glob('../../../ui/\*\*/\*.stories.tsx', { eager: true });
+// const pageStories = import.meta.glob('../Pages/\*/\*.stories.tsx', { eager: true });
+const pageStories = {};
+
+const muiTotal = Object.keys(muiStories).length;
+const uiTotal = Object.keys(uiStories).length;
+const pageTotal = Object.keys(pageStories).length;
+
+let muiCompleted = 0;
+let uiCompleted = 0;
+let pageCompleted = 0;
+
+const muiList = [];
+const uiList = [];
+const pageList = [];
+
+Object.entries(muiStories).forEach(([path, module]) => {
+const fileName = path.split('/').pop()?.replace('.stories.tsx', '') || '';
+const meta = module.default || {};
+const title = meta.title || '';
+const isCompleted = !title.includes('対応中');
+
+if (isCompleted) muiCompleted++;
+muiList.push({ fileName, title, isCompleted });
+});
+
+Object.entries(uiStories).forEach(([path, module]) => {
+const fileName = path.split('/').pop()?.replace('.stories.tsx', '') || '';
+const meta = module.default || {};
+const title = meta.title || '';
+const isCompleted = !title.includes('対応中');
+
+if (isCompleted) uiCompleted++;
+uiList.push({ fileName, title, isCompleted });
+});
+
+Object.entries(pageStories).forEach(([path, module]) => {
+const fileName = path.split('/').pop()?.replace('.stories.tsx', '') || '';
+const meta = module.default || {};
+const title = meta.title || '';
+const isCompleted = !title.includes('対応中');
+
+if (isCompleted) pageCompleted++;
+pageList.push({ fileName, title, isCompleted });
+});
+
+const muiPercent = muiTotal > 0 ? Math.round((muiCompleted / muiTotal) / 0.01) : 0;
+const uiPercent = uiTotal > 0 ? Math.round((uiCompleted / uiTotal) / 0.01) : 0;
+const pagePercent = pageTotal > 0 ? Math.round((pageCompleted / pageTotal) / 0.01) : 0;
+
+const totalComponents = muiTotal + uiTotal + pageTotal;
+const totalCompleted = muiCompleted + uiCompleted + pageCompleted;
+const overallPercent = totalComponents > 0 ? Math.round((totalCompleted / totalComponents) / 0.01) : 0;
+
+const muiComponentList = muiList.map(comp =>
+`- ${comp.fileName} (${comp.title}) ${comp.isCompleted ? '✅ 完了' : '🚧 対応中'}`
+).join('\n');
+
+const uiComponentList = uiList.map(comp =>
+`- ${comp.fileName} (${comp.title}) ${comp.isCompleted ? '✅ 完了' : '🚧 対応中'}`
+).join('\n');
+
+const pageComponentList = pageList.map(comp =>
+`- ${comp.fileName} (${comp.title}) ${comp.isCompleted ? '✅ 完了' : '🚧 対応中'}`
+).join('\n');
+
+const markdownContent = `# コンポーネントロードマップ
+
+## 概要
+
+このページでは、プロジェクトで使用されているStorybook storiesの進捗状況を表示します。
+各コンポーネントのタイトルに「対応中」が含まれているかどうかで完成状況を判定します。
+
+## サマリー
+
+### MUIコンポーネント
+
+- **総数**: ${muiTotal} ファイル
+- **完了**: ${muiCompleted} ファイル (${muiPercent}%)
+- **対応中**: ${muiTotal - muiCompleted} ファイル
+
+### UIカスタムコンポーネント
+
+- **総数**: ${uiTotal} ファイル
+- **完了**: ${uiCompleted} ファイル (${uiPercent}%)
+- **対応中**: ${uiTotal - uiCompleted} ファイル
+
+### ページコンポーネント
+
+- **総数**: ${pageTotal} ファイル
+- **完了**: ${pageCompleted} ファイル (${pagePercent}%)
+- **対応中**: ${pageTotal - pageCompleted} ファイル
+
+---
+
+## MUIコンポーネント一覧
+
+${muiComponentList}
+
+---
+
+## UIカスタムコンポーネント一覧
+
+${uiComponentList}
+
+---
+
+## ページコンポーネント一覧
+
+${pageComponentList}
+
+---
+
+## プロジェクト全体の進捗
+
+- **総コンポーネント数**: ${totalComponents} ファイル
+- **完了コンポーネント数**: ${totalCompleted} ファイル
+- **全体進捗率**: ${overallPercent}%
+  `;
+
+return (
+
+<>
+  <Markdown>{markdownContent}</Markdown>
+  <p>
+    <em>最終更新日：2025年1月14日</em>
+  </p>
+</>
+); })()}

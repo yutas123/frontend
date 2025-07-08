@@ -48,10 +48,14 @@ src/
 │   ├── (public)/            # パブリックルートグループ
 │   ├── layout.tsx           # グローバルレイアウト
 │   └── template.tsx         # テンプレート
-├── modules/                 # 🔹 機能モジュール (ビジネスドメイン)
+├── modules/                 # 🔹 機能モジュール (ドメイン横断)
+│   ├── auth/                # 認証機能モジュール
+│   │   ├── components/      # UI コンポーネント
+│   │   └── types/           # 型定義
 │   ├── pdfViewer/           # PDF ビューア機能
 │   │   ├── components/      # UI コンポーネント
 │   │   └── types/           # 型定義
+├── feature/                 # 🔹 機能モジュール (ドメインベース)
 │   └── property/            # 物件管理機能
 │       ├── components/      # UI コンポーネント
 │       ├── hooks/           # ビジネスロジック Hook
@@ -65,7 +69,6 @@ src/
 │   ├── libs/                # ライブラリ
 │   │   ├── api/             # OpenAPI クライアント
 │   │   └── react-query/     # React Query 設定
-│   ├── auth/                # 認証機能モジュール
 │   ├── storybook/           # Storybook 設定
 │   └── utils/               # ユーティリティ関数
 └── e2e/                     # Playwright E2E テスト
@@ -431,15 +434,13 @@ const PdfPage = () => {
 
 ### 7.2 カバレッジ目標
 
-| ディレクトリ                | Statement  | Branch | Function | 説明                   |
-| ----------------------    | ---------  | ------ | -------- | ---------------------- |
-| `modules/*/hooks`         | 100%       | 100%    | 100%      | ビジネスロジック   |
-| `modules/*/components`    | 100%       | 100%    | 100%      | UI コンポーネント      |
-| `modules/*/services`      | 100%       | 100%    | 100%      | API 呼び出し           |
-| `shared/[module]/hooks`         | 100%       | 100%    | 100%      | ビジネスロジック   |
-| `shared/[module]/components`    | 100%       | 100%    | 100%      | UI コンポーネント      |
-| `shared/[module]/services`      | 100%       | 100%    | 100%      | API 呼び出し           |
-| `shared/utils`            | 100%       | 100%     | 100%     | 純関数必須全カバー     |
+| ディレクトリ           | Statement | Branch | Function | 説明                   |
+| ---------------------- | --------- | ------ | -------- | ---------------------- |
+| `modules｜feature/*/hooks`      | 100%       | 100%    | 100%      | ビジネスロジック中核   |
+| `modules｜feature/*/components` | 100%       | 100%    | 100%      | UI コンポーネント      |
+| `modules｜feature/*/services`   | 100%       | 100%    | 100%      | API 呼び出し           |
+| `shared/ui`            | 100%       | 100%    | 100%      | 共通 UI コンポーネント |
+| `shared/utils`         | 100%      | 100%   | 100%     | 純関数必須全カバー     |
 
 ### 7.3 テスト実行フロー
 
@@ -454,7 +455,8 @@ bun run type-check         # 型チェック
 ## 8 開発フロー
 
 1. **UI 実装**: `shared/ui` に純粋コンポーネント + Storybook
-2. **ロジック実装**: `modules/<domain>` に hook / store / service
+2. **複数のドメインで使うロジック実装**: `modules/<domain>` に hook / store / service
+2. **指定のドメインで使うロジック実装**: `feature/<domain>` に hook / store / service
 3. **ページ統合**: `app/(domain)/page.tsx` でコンポーネント組み立て
 4. **テスト**: 単体テスト → 統合テスト → E2E テスト
 5. **品質チェック**: lint / type-check / build 確認

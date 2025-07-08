@@ -1,0 +1,286 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Docs/MUI 使用ガイドライン' />
+
+# Material-UI (MUI) 使用ガイドライン
+
+このドキュメントでは、プロジェクトにおける Material-UI の正とする使用方法とベストプラクティスについて説明します。
+
+## 基本原則
+
+### 1. ネイティブコンポーネントのスタイル変更
+
+ネイティブコンポーネントのスタイルを修正する場合は、必ず `createTheme` を使用してください。
+
+```typescript
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none',
+          borderRadius: '8px',
+        },
+      },
+    },
+  },
+});
+```
+
+### 2. sx属性とクラスの使用
+
+`sx` 属性でコンポーネントのクラスを修正する際は、ハードコーディングを避けるため、適切なクラスをインポートしてください。
+
+```tsx
+import { Button, buttonClasses } from '@mui/material';
+import { grey } from '@mui/material/colors';
+
+// ✅ 正しい例
+<Button
+  sx={{
+    [`&.${buttonClasses.disabled}`]: {
+      backgroundColor: grey[300],
+    },
+  }}
+>
+  ボタン
+</Button>
+
+// ❌ 間違った例（ハードコーディング）
+<Button
+  sx={{
+    '&.Mui-disabled': {
+      backgroundColor: 'grey.300',
+    },
+  }}
+>
+  ボタン
+</Button>
+```
+
+### 3. styled の使用制限
+
+ゼロから新しいコンポーネントを作成する場合以外は、`styled` を使用しないでください。既存のMUIコンポーネントは `sx` 属性またはテーマで調整してください。
+
+```tsx
+// ✅ 推奨：sx属性を使用
+<Button
+  sx={{
+    backgroundColor: 'primary.main',
+    '&:hover': {
+      backgroundColor: 'primary.dark',
+    },
+  }}
+>
+  ボタン
+</Button>;
+
+// ❌ 非推奨：不要なstyled使用
+const StyledButton = styled(Button)(({ theme }) => ({
+  backgroundColor: theme.palette.primary.main,
+}));
+```
+
+### 4. テーマから色を取得
+
+色を使用する際は、必ずテーマから取得してください。
+
+```tsx
+// ✅ 正しい例
+<Box
+  sx={(theme) => ({
+    color: theme.palette.primary.main,
+    backgroundColor: theme.palette.background.paper,
+  })}
+>
+  コンテンツ
+</Box>
+
+// ❌ 間違った例（ハードコーディング）
+<Box
+  sx={{
+    color: '#1976d2',
+    backgroundColor: '#ffffff',
+  }}
+>
+  コンテンツ
+</Box>
+```
+
+### 5. その他のテーマプロパティ
+
+色以外のプロパティも同様にテーマから取得してください。TypeScriptエラーが発生する場合は、テーマの型定義を修正してください。
+
+```tsx
+// ✅ 正しい例
+<Typography
+  sx={theme => ({
+    fontSize: theme.typography.h4.fontSize,
+    fontWeight: theme.typography.fontWeightBold,
+    marginBottom: theme.spacing(2),
+  })}
+>
+  タイトル
+</Typography>
+```
+
+### 6. メディアクエリの使用
+
+メディアクエリをオーバーライドする際は、`sx` 属性を使用してください。
+
+```tsx
+// ✅ 正しい例
+<Box
+  sx={theme => ({
+    backgroundColor: 'blue',
+    [theme.breakpoints.up('xs')]: {
+      backgroundColor: 'red',
+    },
+    [theme.breakpoints.up('sm')]: {
+      backgroundColor: 'green',
+    },
+  })}
+>
+  レスポンシブコンテンツ
+</Box>
+```
+
+### 7. 最大サイズでのスタイル設定
+
+設計稿の最大サイズより大きい画面サイズに対応する場合は、本プロジェクト独自の `max` ブレークポイントを使用してください。
+
+```tsx
+// ✅ 本プロジェクトのmax使用例
+<Container
+  sx={theme => ({
+    maxWidth: 'lg',
+    padding: theme.spacing(2),
+    [theme.breakpoints.up('max')]: {
+      padding: theme.spacing(4),
+    },
+  })}
+>
+  最大サイズ対応コンテンツ
+</Container>
+```
+
+## 実装例
+
+### よくある使用パターン
+
+#### ボタンのカスタマイズ
+
+```tsx
+import { Button, buttonClasses } from '@mui/material';
+
+<Button
+  variant='contained'
+  sx={theme => ({
+    backgroundColor: theme.palette.primary.main,
+    color: theme.palette.primary.contrastText,
+    padding: theme.spacing(1.5, 3),
+    [`&.${buttonClasses.disabled}`]: {
+      backgroundColor: theme.palette.grey[300],
+      color: theme.palette.grey[500],
+    },
+    [theme.breakpoints.up('sm')]: {
+      padding: theme.spacing(2, 4),
+    },
+  })}
+>
+  カスタムボタン
+</Button>;
+```
+
+#### カードコンポーネントの作成
+
+```tsx
+import { Card, CardContent, cardClasses } from '@mui/material';
+
+<Card
+  sx={theme => ({
+    borderRadius: theme.spacing(2),
+    boxShadow: theme.shadows[2],
+    [`&.${cardClasses.root}`]: {
+      transition: theme.transitions.create(['box-shadow', 'transform']),
+    },
+    '&:hover': {
+      boxShadow: theme.shadows[8],
+      transform: 'translateY(-2px)',
+    },
+    [theme.breakpoints.up('max')]: {
+      maxWidth: '400px',
+    },
+  })}
+>
+  <CardContent>カードコンテンツ</CardContent>
+</Card>;
+```
+
+## よくある間違いとその対策
+
+### ❌ よくある間違い
+
+```tsx
+// 1. ハードコーディングされた色の使用
+<Button sx={{ backgroundColor: '#1976d2' }}>ボタン</Button>
+
+// 2. クラス名のハードコーディング
+<Button sx={{ '&.Mui-disabled': { opacity: 0.5 } }}>ボタン</Button>
+
+// 3. 不要なstyledの使用
+const StyledButton = styled(Button)`
+  background-color: red;
+`;
+
+// 4. メディアクエリのハードコーディング
+<Box sx={{ '@media (min-width: 600px)': { display: 'none' } }}>コンテンツ</Box>
+```
+
+### ✅ 正しい書き方
+
+```tsx
+import { Button, buttonClasses } from '@mui/material';
+
+// 1. テーマから色を取得
+<Button sx={(theme) => ({ backgroundColor: theme.palette.primary.main })}>
+  ボタン
+</Button>
+
+// 2. 適切なクラスをインポート
+<Button sx={{ [`&.${buttonClasses.disabled}`]: { opacity: 0.5 } }}>
+  ボタン
+</Button>
+
+// 3. sx属性を使用
+<Button sx={(theme) => ({ backgroundColor: theme.palette.error.main })}>
+  ボタン
+</Button>
+
+// 4. テーマのブレークポイントを使用
+<Box sx={(theme) => ({ [theme.breakpoints.up('sm')]: { display: 'none' } })}>
+  コンテンツ
+</Box>
+```
+
+## 注意事項
+
+1. **TypeScriptエラーが発生した場合**: テーマの型定義に該当するプロパティが存在しない可能性があります。テーマファイルで型を拡張してください。
+
+2. **maxブレークポイントの使用**: 本プロジェクトでは独自の `max` ブレークポイントが定義されています。最大サイズを制御する際は必ず使用してください。
+
+3. **パフォーマンス**: `sx` 属性内でオブジェクトを毎回作成するとパフォーマンスに影響する場合があります。必要に応じて `useMemo` を使用してください。
+
+## チェックリスト
+
+MUIコンポーネントを実装する際は、以下をチェックしてください：
+
+- [ ] `createTheme` でネイティブコンポーネントのスタイルを変更している
+- [ ] クラス名をハードコーディングせず、適切なクラスをインポートしている
+- [ ] 不要な `styled` を使用していない
+- [ ] 色をテーマから取得している
+- [ ] その他のプロパティもテーマから取得している
+- [ ] メディアクエリでテーマのブレークポイントを使用している
+- [ ] 最大サイズで `max` ブレークポイントを使用している

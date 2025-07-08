@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Mermaid } from 'mdx-mermaid/lib/Mermaid';
+
+<Meta title='Docs/UI開発フロー' />
+
+# 開発フロー
+
+## UI開発の流れ
+
+<Mermaid
+chart={`
+flowchart TD
+    %% 開始点
+    Start([開発開始]) --> DesignType{コンポーネント種別}
+
+    %% デザイン段階（3つの分岐）
+    DesignType -->|MUIテーマ<br/>カスタマイズ| FigmaTheme[Figma上で<br/>テーマファイル変更]
+    DesignType -->|MUIコンポーネント<br/>カスタマイズ| FigmaComponent[Figma上で<br/>MUIコンポーネント変更]
+    DesignType -->|オリジナル<br/>コンポーネント開発| FigmaOriginal[Figma上で<br/>新規コンポーネント作成]
+
+    %% 開発段階
+    FigmaTheme --> Development[feature/xxx<br/>ブランチで実装]
+    FigmaComponent --> Development
+    FigmaOriginal --> Development
+
+    %% PR作成・レビュー段階
+    Development --> PR[developに<br/>PR作成]
+    PR --> CodeReview[コードレビュー]
+
+    %% レビュー結果の分岐
+    CodeReview --> ReviewResult{レビュー結果}
+    ReviewResult -->|修正必要| FixCode[ブランチ更新]
+    FixCode --> CodeReview
+    ReviewResult -->|問題なし| Merge[マージ]
+
+    %% テスト段階
+    Merge --> ManualTest[手動テスト実行]
+    ManualTest --> TestResult{テスト結果}
+    TestResult -->|修正必要| NewPR[修正用PR作成]
+    NewPR --> CodeReview
+    TestResult -->|問題なし| ChromaticDeploy[手動で<br/>Chromaticに公開]
+
+    %% Chromaticテスト段階（並列実行）
+    ChromaticDeploy --> ChromaticTests{Chromaticテスト}
+
+    %% 3つのテストが同時進行
+    ChromaticTests --> VisualTest[ビジュアルテスト]
+    ChromaticTests --> A11yTest[A11yテスト]
+    ChromaticTests --> InteractionTest[インタラクションテスト]
+
+    %% ビジュアルテストの詳細フロー
+    VisualTest --> DesignerReview[デザイナーが<br/>差分確認]
+    DesignerReview --> Accept[Accept]
+
+    %% 最終完了
+    Accept --> Complete([開発完了])
+    A11yTest --> Complete
+    InteractionTest --> Complete
+    Complete --> StaticExport([Next.js Static Export])
+    StaticExport --> Upload([Webサーバーにアップロード])
+
+    %% スタイリング
+    style Start fill:#e1f5fe
+    style DesignType fill:#fff3e0
+    style FigmaTheme fill:#f3e5f5
+    style FigmaComponent fill:#f3e5f5
+    style FigmaOriginal fill:#f3e5f5
+    style Development fill:#e8f5e8
+    style ChromaticTests fill:#fff9c4
+    style VisualTest fill:#ffebee
+    style A11yTest fill:#ffebee
+    style InteractionTest fill:#ffebee
+    style Complete fill:#e1f5fe
+    style StaticExport fill:#e1f5fe
+    style Upload fill:#e1f5fe
+
+`}
+/>
+
+## テスト詳細
+
+### ビジュアルテスト
+
+- **場所**: Chromatic UI上
+- **URL例**: `https://www.chromatic.com/test?appId=6846617a169fffe4f0f604f8&id=6847982431d165092d30a8e5`
+- **実行者**: デザイナー
+- **流れ**: 差分確認 → Accept
+- **注意**: Acceptしないまま新たなビルドをすると、最新ビルドのみコメント可能
+
+### A11yテスト
+
+- **場所**: Storybook上の各コンポーネント
+- **URL例**: `https://6846617a169fffe4f0f604f8-lgmmclryjo.chromatic.com/?path=/story/components-button--default`
+- **確認内容**: アクセシビリティ基準への準拠
+
+### インタラクションテスト
+
+- **場所**: Storybook上の各コンポーネント
+- **例（動画）**:
+  <video
+    src='https://storybook.js.org/docs-assets/9.0/writing-tests/interactions-debug.mp4'
+    controls
+    style={{ width: '100%' }}
+  ></video>
+- **追加**: 必要に応じて追加実装
+
+## 備考
+
+- 下記のが画像のようにワンクリックでローカルでインタラクションテストとA11yテストを実行できますが、まだ調査する必要があります。
+  ![A11yとインタラクションテストの実行](https://storybook.js.org/docs-assets/9.0/writing-tests/context-menu.png)
+- テストの項目はこれから策定
+- 全てのテストはChromatic上で実行
+- ビジュアルテスト、A11yテスト、インタラクションテストは同時進行
+- Acceptしない場合、前回Acceptした内容との差分が表示される
