@@ -94,7 +94,7 @@ const NavbarComponent = (args: Story['args']) => {
         link: '/lease',
       },
     ];
-  }, []);
+  }, [pathname]);
 
   return (
     <LayoutComponent {...args} navbar={<Navbar navbarItem={navbarItem} />}>

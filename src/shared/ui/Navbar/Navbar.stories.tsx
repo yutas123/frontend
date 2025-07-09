@@ -24,7 +24,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const NavbarWrapper = (args: any) => {
+const NavbarWrapper = (_args: Story['args']) => {
   const pathname = usePathname();
   const navbarItem = useMemo(() => {
     return [
@@ -47,7 +47,7 @@ const NavbarWrapper = (args: any) => {
         link: '/lease',
       },
     ];
-  }, []);
+  }, [pathname]);
 
   return <NavbarComponent navbarItem={navbarItem} />;
 };
