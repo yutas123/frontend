@@ -43,3 +43,9 @@ next-env.d.ts
 
 # dist
 /dist
+
+# pdfjs
+pdfjs
+
+# test
+__screenshots__
