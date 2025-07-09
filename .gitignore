@@ -46,3 +46,6 @@ next-env.d.ts
 
 # pdfjs
 pdfjs
+
+# test
+__screenshots__

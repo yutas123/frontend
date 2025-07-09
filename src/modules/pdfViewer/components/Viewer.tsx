@@ -10,7 +10,7 @@ import { PDFHeader } from './Header';
 import { PageView } from './PageView';
 import { PDFSidebar } from './SiderBar';
 
-export const Viewer = () => {
+export const Viewer = ({ pdfUrl }: { pdfUrl: string }) => {
   const { cssVariables: hookCSSVariables } = usePDFScale();
   const { sidebarOpen } = usePDFSidebar();
   const { pdfDocument, error, loadPDF } = usePDF();
@@ -20,8 +20,9 @@ export const Viewer = () => {
   });
 
   useEffect(() => {
-    loadPDF('/compressed.tracemonkey-pldi-08.pdf').catch(console.error);
-  }, [loadPDF]);
+    if (!pdfUrl) return;
+    loadPDF(pdfUrl).catch(console.error);
+  }, [loadPDF, pdfUrl]);
 
   useEffect(() => {
     if (hookCSSVariables && Object.keys(hookCSSVariables).length > 0) {

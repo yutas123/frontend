@@ -15,6 +15,7 @@ export const PDFSidebar = () => {
 
   return (
     <Drawer
+      data-id-spec='pdf-sidebar-drawer'
       variant='persistent'
       anchor='left'
       open={sidebarOpen}

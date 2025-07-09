@@ -98,7 +98,7 @@ export const PDFHeader = () => {
       <Toolbar variant='dense' sx={{ minHeight: '48px' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Tooltip title={sidebarOpen ? 'サイドバーを隠す' : 'サイドバーを表示'}>
-            <IconButton color='inherit' size='small' onClick={toggleSidebar}>
+            <IconButton data-id-spec='toggle-sidebar-button' color='inherit' size='small' onClick={toggleSidebar}>
               <Menu />
             </IconButton>
           </Tooltip>

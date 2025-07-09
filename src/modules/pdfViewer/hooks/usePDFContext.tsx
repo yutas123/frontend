@@ -2,8 +2,8 @@
 
 import { createContext, type ReactNode, useContext, useRef } from 'react';
 import { type StoreApi, useStore } from 'zustand';
-import { createPDFStore } from '@/modules/pdfViewer/stores/usePDFStore';
 import type { PDFStore } from '@/modules/pdfViewer/types/pdfViewer';
+import { createPDFStore } from '../stores/usePDFStore';
 
 type PDFStoreContextTypeActual = StoreApi<PDFStore> | null;
 
