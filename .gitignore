@@ -49,3 +49,6 @@ pdfjs
 
 # test
 __screenshots__
+
+# storybook
+storybook-static

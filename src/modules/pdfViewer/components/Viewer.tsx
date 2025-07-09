@@ -6,11 +6,12 @@ import { usePDF } from '../hooks/usePDF';
 import { usePDFPage } from '../hooks/usePDFPage';
 import { usePDFScale } from '../hooks/usePDFScale';
 import { usePDFSidebar } from '../hooks/usePDFSidebar';
+import type { PDFViewerProps } from '../types/pdfViewer';
 import { PDFHeader } from './Header';
 import { PageView } from './PageView';
 import { PDFSidebar } from './SiderBar';
 
-export const Viewer = ({ pdfUrl }: { pdfUrl: string }) => {
+export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
   const { cssVariables: hookCSSVariables } = usePDFScale();
   const { sidebarOpen } = usePDFSidebar();
   const { pdfDocument, error, loadPDF } = usePDF();
