@@ -1,7 +1,9 @@
+'use client';
+
 import { useState } from 'react';
 import { Search } from '@/shared/ui/Search';
 
-export const PropertySearchBar = () => {
+export default function PropertysPage() {
   const [query, setQuery] = useState('');
 
   return (
@@ -14,4 +16,4 @@ export const PropertySearchBar = () => {
       }}
     />
   );
-};
+}
