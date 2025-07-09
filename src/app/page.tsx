@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { DocumentUploadDialog } from '@/feature/documentUpload/components/Dialog';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -12,6 +13,8 @@ export default function Home() {
           </li>
           <li>Save and see your changes instantly.</li>
         </ol>
+
+        <DocumentUploadDialog open />
 
         <div className={styles.ctas}>
           <a
