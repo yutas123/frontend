@@ -1,14 +1,17 @@
-import styles from './page.module.css';
+import { useState } from 'react';
+import { Search } from '@/shared/ui/Search';
 
-export default function Propertys() {
+export const PropertySearchBar = () => {
+  const [query, setQuery] = useState('');
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <h1 className={styles.title}>Properties</h1>
-        <p className={styles.description}>
-          物件情報を管理するページです。
-        </p>
-      </main>
-    </div>
+    <Search
+      placeholder='物件名・担当者名などで検索'
+      searchValue={query}
+      onSearch={(value) => {
+        setQuery(value);
+        // 🔍 検索処理をトリガー：usePropertyList に渡すなど
+      }}
+    />
   );
-}
+};
