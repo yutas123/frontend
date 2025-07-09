@@ -1,6 +1,10 @@
 import type { PageViewport, PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import type { StoreApi } from 'zustand';
 
+export interface PDFViewerProps {
+  pdfUrl: string;
+}
+
 export interface PDFPageInfo {
   pageNumber: number;
   viewport: PageViewport;

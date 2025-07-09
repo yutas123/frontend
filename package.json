@@ -8,6 +8,7 @@
     "build": "next build",
     "preview": "bun run scripts/preview-server.ts",
     "storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook dev -p 6006",
+    "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook build",
     "chromatic": "bunx chromatic --project-token=chpt_592f2720a6f40d8",
     "mock:api": "prism mock src/shared/libs/api/openapi.yaml --port 4010",
     "generate:api": "openapi-typescript src/shared/libs/api/openapi.yaml -o src/shared/libs/api/types/schema.ts",
