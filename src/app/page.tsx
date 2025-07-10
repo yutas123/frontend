@@ -1,8 +1,14 @@
+'use client';
+
+import { Button } from '@mui/material';
 import Image from 'next/image';
+import { useState } from 'react';
 import { DocumentUploadDialog } from '@/feature/documentUpload/components/Dialog';
 import styles from './page.module.css';
 
 export default function Home() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -14,7 +20,20 @@ export default function Home() {
           <li>Save and see your changes instantly.</li>
         </ol>
 
-        <DocumentUploadDialog open />
+        <Button
+          onClick={() => {
+            setIsDialogOpen(true);
+          }}
+        >
+          書類アップロードダイアログ
+        </Button>
+        {isDialogOpen && (
+          <DocumentUploadDialog
+            onClose={() => {
+              setIsDialogOpen(false);
+            }}
+          />
+        )}
 
         <div className={styles.ctas}>
           <a
