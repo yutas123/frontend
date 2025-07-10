@@ -1,8 +1,8 @@
-import ReactQueryProvider from '@/shared/libs/react-query/components/ReactQuery';
-import ThemeRegistry from '@/shared/ui/ThemeRegistry';
-import { darkTheme, theme } from '@/shared/ui/libs/theme';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import ReactQueryProvider from '@/shared/libs/react-query/components/ReactQuery';
+import { darkTheme, theme } from '@/shared/ui/libs/theme';
+import ThemeRegistry from '@/shared/ui/ThemeRegistry';
 import './globals.css';
 
 const geistSans = Geist({
