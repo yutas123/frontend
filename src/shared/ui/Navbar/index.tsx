@@ -1,4 +1,4 @@
-import { AppBar, type AppBarProps, Box, Toolbar } from '@mui/material';
+import { AppBar, type AppBarProps, Box, Link, Toolbar } from '@mui/material';
 import type React from 'react';
 
 const APP_BAR_HEIGHT = 40;
@@ -32,7 +32,9 @@ export const Navbar: React.FC<NavbarProps> = (props) => {
           },
         })}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>{logo}</Box>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Link href='/'>{logo}</Link>
+        </Box>
 
         <Box sx={{ pl: 2 }}>{navbarItem}</Box>
 

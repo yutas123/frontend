@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import ReactQueryProvider from '@/shared/libs/react-query/components/ReactQuery';
-import { darkTheme, theme } from '@/shared/ui/libs/theme';
 import ThemeRegistry from '@/shared/ui/ThemeRegistry';
+import { theme } from '@/shared/ui/theme';
 import './globals.css';
 
 const geistSans = Geist({
@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <ThemeRegistry theme={theme} darkTheme={darkTheme}>
+        <ThemeRegistry theme={theme}>
           <ReactQueryProvider>{children}</ReactQueryProvider>
         </ThemeRegistry>
       </body>

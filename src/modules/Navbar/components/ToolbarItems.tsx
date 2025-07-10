@@ -11,7 +11,7 @@ export const ToolbarItems: React.FC = () => {
   const toolbarItems = [
     <LanguageMenuButton key='language' />,
     <NotificationMenuButton key='notifications' />,
-    <LoginMenu />,
+    <LoginMenu key='login' />,
   ];
 
   return <>{toolbarItems}</>;
