@@ -1,34 +1,28 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { Close as CloseIcon } from '@mui/icons-material';
 import {
-  Drawer,
   Box,
-  Typography,
   Button,
-  FormGroup,
-  FormControlLabel,
   Checkbox,
-  TextField,
   Chip,
   Divider,
+  Drawer,
+  FormControlLabel,
+  FormGroup,
   IconButton,
+  TextField,
+  Typography,
 } from '@mui/material';
-import { Close as CloseIcon } from '@mui/icons-material';
+import { useEffect, useState } from 'react';
 import type { FilterDrawerProps, PropertyFilter } from '../../types/property';
 
 const PRIMARY_USES = ['住宅', '事務所', '物流', '商業', 'ホテル・旅館', '公共施設', '複合', 'その他'];
-const INFORMATION_SOURCES = ['直接', '社内', '紹介'];
+const INFORMATION_SOURCES = ['直接', '社内', '仲介'];
 const STATUSES = ['保有中', '検討中', '検討断念', '売却済'];
 const DROP_REASONS = ['価格', '立地', '他決', 'その他'];
 
-export function FilterDrawer({ 
-  open, 
-  onClose, 
-  onApplyFilter, 
-  onClearFilter,
-  currentFilter 
-}: FilterDrawerProps) {
+export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, currentFilter }: FilterDrawerProps) {
   const [localFilter, setLocalFilter] = useState<PropertyFilter>(currentFilter);
   const [tagInput, setTagInput] = useState('');
 
@@ -36,39 +30,33 @@ export function FilterDrawer({
     setLocalFilter(currentFilter);
   }, [currentFilter]);
 
-  const handleCheckboxChange = (
-    key: keyof PropertyFilter,
-    value: string,
-    checked: boolean
-  ) => {
-    setLocalFilter(prev => {
+  const handleCheckboxChange = (key: keyof PropertyFilter, value: string, checked: boolean) => {
+    setLocalFilter((prev) => {
       const currentArray = (prev[key] as string[]) || [];
-      const newArray = checked
-        ? [...currentArray, value]
-        : currentArray.filter(item => item !== value);
-      
+      const newArray = checked ? [...currentArray, value] : currentArray.filter((item) => item !== value);
+
       return { ...prev, [key]: newArray };
     });
   };
 
   const handleDateChange = (field: keyof PropertyFilter, value: string) => {
-    setLocalFilter(prev => ({ ...prev, [field]: value }));
+    setLocalFilter((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleTagAdd = (tag: string) => {
     if (tag && !localFilter.tags?.includes(tag)) {
-      setLocalFilter(prev => ({
+      setLocalFilter((prev) => ({
         ...prev,
-        tags: [...(prev.tags || []), tag]
+        tags: [...(prev.tags || []), tag],
       }));
     }
     setTagInput('');
   };
 
   const handleTagRemove = (tagToRemove: string) => {
-    setLocalFilter(prev => ({
+    setLocalFilter((prev) => ({
       ...prev,
-      tags: prev.tags?.filter(tag => tag !== tagToRemove) || []
+      tags: prev.tags?.filter((tag) => tag !== tagToRemove) || [],
     }));
   };
 
@@ -83,7 +71,7 @@ export function FilterDrawer({
 
   return (
     <Drawer
-      anchor="left"
+      anchor='left'
       open={open}
       onClose={onClose}
       PaperProps={{
@@ -92,12 +80,12 @@ export function FilterDrawer({
           bgcolor: 'grey.900',
           color: 'white',
           p: 2,
-        }
+        },
       }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-        <Typography variant="h6" sx={{ color: 'white' }}>
-          絞り込み
+        <Typography variant='h6' sx={{ color: 'white' }}>
+          絞り込み検索
         </Typography>
         <IconButton onClick={onClose} sx={{ color: 'white' }}>
           <CloseIcon />
@@ -105,13 +93,12 @@ export function FilterDrawer({
       </Box>
 
       <Box sx={{ maxHeight: 'calc(100vh - 150px)', overflowY: 'auto' }}>
-        {/* 主要用途 */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             主要用途
           </Typography>
           <FormGroup>
-            {PRIMARY_USES.map(use => (
+            {PRIMARY_USES.map((use) => (
               <FormControlLabel
                 key={use}
                 control={
@@ -130,13 +117,12 @@ export function FilterDrawer({
 
         <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
 
-        {/* 情報入手ルート */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             情報入手ルート
           </Typography>
           <FormGroup>
-            {INFORMATION_SOURCES.map(source => (
+            {INFORMATION_SOURCES.map((source) => (
               <FormControlLabel
                 key={source}
                 control={
@@ -155,13 +141,12 @@ export function FilterDrawer({
 
         <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
 
-        {/* ステータス */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             ステータス
           </Typography>
           <FormGroup>
-            {STATUSES.map(status => (
+            {STATUSES.map((status) => (
               <FormControlLabel
                 key={status}
                 control={
@@ -180,13 +165,12 @@ export function FilterDrawer({
 
         <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
 
-        {/* ドロップ理由 */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             ドロップ理由
           </Typography>
           <FormGroup>
-            {DROP_REASONS.map(reason => (
+            {DROP_REASONS.map((reason) => (
               <FormControlLabel
                 key={reason}
                 control={
@@ -207,13 +191,13 @@ export function FilterDrawer({
 
         {/* 検討開始日 */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             検討開始日
           </Typography>
-          <Box sx={{ display: 'flex', gap: 1, flexDirection: 'column' }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
             <TextField
-              size="small"
-              placeholder="YYYY/M/D"
+              size='small'
+              placeholder='YYYY/M/D'
               value={localFilter.studyStartDateFrom || ''}
               onChange={(e) => handleDateChange('studyStartDateFrom', e.target.value)}
               sx={{
@@ -226,9 +210,10 @@ export function FilterDrawer({
                 '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
               }}
             />
+            <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
             <TextField
-              size="small"
-              placeholder="YYYY/M/D"
+              size='small'
+              placeholder='YYYY/M/D'
               value={localFilter.studyStartDateTo || ''}
               onChange={(e) => handleDateChange('studyStartDateTo', e.target.value)}
               sx={{
@@ -248,13 +233,13 @@ export function FilterDrawer({
 
         {/* 購入日 */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             購入日
           </Typography>
-          <Box sx={{ display: 'flex', gap: 1, flexDirection: 'column' }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
             <TextField
-              size="small"
-              placeholder="YYYY/M/D"
+              size='small'
+              placeholder='YYYY/M/D'
               value={localFilter.purchaseDateFrom || ''}
               onChange={(e) => handleDateChange('purchaseDateFrom', e.target.value)}
               sx={{
@@ -267,9 +252,10 @@ export function FilterDrawer({
                 '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
               }}
             />
+            <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
             <TextField
-              size="small"
-              placeholder="YYYY/M/D"
+              size='small'
+              placeholder='YYYY/M/D'
               value={localFilter.purchaseDateTo || ''}
               onChange={(e) => handleDateChange('purchaseDateTo', e.target.value)}
               sx={{
@@ -289,12 +275,12 @@ export function FilterDrawer({
 
         {/* その他の項目 */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 1, color: 'white' }}>
+          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             その他の項目
           </Typography>
           <TextField
-            size="small"
-            placeholder="項目を入力してください"
+            size='small'
+            placeholder='単語を入力してください'
             value={localFilter.otherItems || ''}
             onChange={(e) => handleDateChange('otherItems', e.target.value)}
             fullWidth
@@ -313,24 +299,24 @@ export function FilterDrawer({
         {/* タグ */}
         <Box sx={{ mb: 3 }}>
           <Box sx={{ display: 'flex', gap: 1, mb: 1, flexWrap: 'wrap' }}>
-            {localFilter.tags?.map(tag => (
+            {localFilter.tags?.map((tag) => (
               <Chip
                 key={tag}
                 label={tag}
                 onDelete={() => handleTagRemove(tag)}
-                size="small"
-                variant="outlined"
+                size='small'
+                variant='outlined'
                 sx={{ color: 'white', borderColor: 'grey.600' }}
               />
             ))}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <TextField
-              size="small"
-              placeholder="タグを追加"
+              size='small'
+              placeholder='タグを追加'
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
-              onKeyPress={(e) => {
+              onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   handleTagAdd(tagInput);
                 }
@@ -347,8 +333,8 @@ export function FilterDrawer({
               }}
             />
             <Button
-              variant="outlined"
-              size="small"
+              variant='outlined'
+              size='small'
               onClick={() => handleTagAdd(tagInput)}
               sx={{ color: 'white', borderColor: 'grey.600' }}
             >
@@ -360,18 +346,10 @@ export function FilterDrawer({
 
       {/* ボタン */}
       <Box sx={{ display: 'flex', gap: 1, mt: 'auto', pt: 2 }}>
-        <Button
-          variant="outlined"
-          onClick={handleClear}
-          sx={{ flex: 1, color: 'white', borderColor: 'grey.600' }}
-        >
+        <Button variant='outlined' onClick={handleClear} sx={{ flex: 1, color: 'white', borderColor: 'grey.600' }}>
           クリア
         </Button>
-        <Button
-          variant="contained"
-          onClick={handleApply}
-          sx={{ flex: 1 }}
-        >
+        <Button variant='contained' onClick={handleApply} sx={{ flex: 1 }}>
           絞り込む
         </Button>
       </Box>
