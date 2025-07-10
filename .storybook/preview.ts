@@ -6,16 +6,13 @@ import '@fontsource/roboto/700.css';
 import { withThemeFromJSXProvider } from '@storybook/addon-themes';
 import type { Preview } from '@storybook/nextjs-vite';
 import '../src/app/globals.css';
-import { darkTheme, theme } from '../src/shared/ui/libs/theme';
 import ThemeProvider from '../src/shared/ui/Theme/Provider';
+import { darkTheme, theme } from '../src/shared/ui/theme';
 
 const preview: Preview = {
   decorators: [
     withThemeFromJSXProvider({
-      themes: {
-        light: theme,
-        dark: darkTheme,
-      },
+      themes: { light: theme },
       defaultTheme: 'light',
       Provider: ThemeProvider,
     }),

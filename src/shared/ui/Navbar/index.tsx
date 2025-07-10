@@ -1,30 +1,25 @@
-import { ArrowDropDown, Language, Notifications } from '@mui/icons-material';
-import { AppBar, Badge, Box, Button, IconButton, Toolbar } from '@mui/material';
+import { AppBar, type AppBarProps, Box, Link, Toolbar } from '@mui/material';
 import type React from 'react';
-import LoginAvatar from '@/modules/auth/components/LoginAvatar';
-import { NavbarButton } from '@/shared/ui/Navbar/Button';
 
 const APP_BAR_HEIGHT = 40;
 
-export interface NavbarItem {
-  title: string;
-  icon: React.ReactNode;
-  active: boolean;
-  link: string;
-}
-
 export interface NavbarProps {
-  navbarItem: NavbarItem[];
+  logo: React.ReactNode;
+  navbarItem: React.ReactNode[];
+  toolbar: React.ReactNode[];
+  appBarProps?: AppBarProps;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ navbarItem }) => {
+export const Navbar: React.FC<NavbarProps> = (props) => {
+  const { logo, navbarItem, toolbar, appBarProps } = props;
   return (
     <AppBar
-      position='static'
+      position='fixed'
       elevation={0}
+      {...appBarProps}
       sx={{
         backgroundColor: 'secondary.main',
-        padding: '0 24px',
+        px: (theme) => theme.spacing(3),
         minHeight: APP_BAR_HEIGHT,
       }}
     >
@@ -37,55 +32,15 @@ export const Navbar: React.FC<NavbarProps> = ({ navbarItem }) => {
           },
         })}
       >
-        <Box
-          sx={{
-            backgroundColor: '#EBEBEB',
-            height: 24,
-            width: 69,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        ></Box>
-
-        <Box sx={{ pl: 2 }}>
-          {navbarItem.map((item) => (
-            <NavbarButton key={item.title} icon={item.icon} active={item.active} link={item.link}>
-              {item.title}
-            </NavbarButton>
-          ))}
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Link href='/'>{logo}</Link>
         </Box>
+
+        <Box sx={{ pl: 2 }}>{navbarItem}</Box>
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pr: 2 }}>
-          <Button
-            startIcon={<Language />}
-            endIcon={<ArrowDropDown />}
-            sx={{
-              color: 'common.white',
-              textTransform: 'none',
-              '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.08)' },
-            }}
-          >
-            {'Language'}
-          </Button>
-          <IconButton sx={{ color: 'common.white' }}>
-            <Badge
-              color='primary'
-              variant='dot'
-              sx={{
-                '& .MuiBadge-dot': {
-                  top: 3,
-                  right: 3,
-                },
-              }}
-            >
-              <Notifications />
-            </Badge>
-          </IconButton>
-          <LoginAvatar />
-        </Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: (theme) => theme.spacing(2.625) }}>{toolbar}</Box>
       </Toolbar>
     </AppBar>
   );
