@@ -6,19 +6,43 @@ import { Search } from '@/shared/ui/Search';
 import { Title } from '@/shared/ui/Title';
 import { PropertyTable } from '@/feature/property/components/PropertyTable';
 import { mockProperties } from '@/feature/property/data/mockData';
-import type { Property } from '@/feature/property/types/property';
+import type { Property, PropertyFilter } from '@/feature/property/types/property';
 
 export default function PropertysPage() {
   const [query, setQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [sortColumn, setSortColumn] = useState<keyof Property>('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [activeFilter, setActiveFilter] = useState<PropertyFilter>({});
 
   const pageSize = 10;
-  const filteredProperties = mockProperties.filter(property =>
-    property.name.toLowerCase().includes(query.toLowerCase()) ||
-    property.personInCharge.toLowerCase().includes(query.toLowerCase())
-  );
+  
+  // フィルタリング処理
+  const filteredProperties = mockProperties.filter(property => {
+    // 検索クエリでフィルタ
+    const matchesSearch = 
+      property.name.toLowerCase().includes(query.toLowerCase()) ||
+      property.personInCharge.toLowerCase().includes(query.toLowerCase());
+    
+    // 主要用途でフィルタ
+    const matchesPrimaryUse = !activeFilter.primaryUses?.length || 
+      activeFilter.primaryUses.includes(property.primaryUse);
+    
+    // 情報入手ルートでフィルタ
+    const matchesInfoSource = !activeFilter.informationSources?.length ||
+      activeFilter.informationSources.includes(property.informationSource);
+    
+    // ステータスでフィルタ
+    const matchesStatus = !activeFilter.statuses?.length ||
+      activeFilter.statuses.includes(property.status);
+    
+    // ドロップ理由でフィルタ
+    const matchesDropReason = !activeFilter.dropReasons?.length ||
+      activeFilter.dropReasons.includes(property.dropReason);
+    
+    return matchesSearch && matchesPrimaryUse && matchesInfoSource && 
+           matchesStatus && matchesDropReason;
+  });
 
   // ソート処理
   const sortedProperties = [...filteredProperties].sort((a, b) => {
@@ -51,6 +75,11 @@ export default function PropertysPage() {
   const handlePropertyClick = (property: Property) => {
     console.log('Property clicked:', property);
     // TODO: Navigate to property detail page
+  };
+
+  const handleFilterChange = (filter: PropertyFilter) => {
+    setActiveFilter(filter);
+    setCurrentPage(1); // Reset to first page when filtering
   };
 
   return (
@@ -86,6 +115,7 @@ export default function PropertysPage() {
         onPageChange={handlePageChange}
         sortColumn={sortColumn}
         sortDirection={sortDirection}
+        onFilterChange={handleFilterChange}
       />
     </Box>
   );

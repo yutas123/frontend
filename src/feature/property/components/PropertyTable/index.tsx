@@ -1,10 +1,12 @@
 'use client';
 
 import React from 'react';
-import { Chip, Box } from '@mui/material';
+import { Chip, Box, Button } from '@mui/material';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Pagination } from '@/shared/ui/Pagination';
-import type { Property, PropertyTableColumn, PropertyTableProps } from '../../types/property';
+import { FilterDrawer } from '../FilterDrawer';
+import { usePropertyFilter } from '../../hooks/usePropertyFilter';
+import type { Property, PropertyTableColumn, PropertyTableProps, PropertyFilter } from '../../types/property';
 
 const formatDate = (dateString: string): string => {
   if (!dateString || dateString === '無') return '無';
@@ -125,13 +127,48 @@ export function PropertyTable({
   onPageChange,
   sortColumn,
   sortDirection,
+  onFilterChange,
 }: PropertyTableProps) {
+  const {
+    filter,
+    isDrawerOpen,
+    openDrawer,
+    closeDrawer,
+    applyFilter,
+    clearFilter,
+  } = usePropertyFilter();
+
   const handleRowClick = (property: Property) => {
     onPropertyClick?.(property);
   };
 
+  const handleApplyFilter = (newFilter: PropertyFilter) => {
+    applyFilter(newFilter);
+    onFilterChange?.(newFilter);
+  };
+
+  const handleClearFilter = () => {
+    clearFilter();
+    onFilterChange?.({});
+  };
+
   return (
     <Box sx={{ width: '100%' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={openDrawer}
+          sx={{
+            minWidth: 'auto',
+            p: 0.5,
+            borderColor: 'grey.400',
+            color: 'grey.700',
+          }}
+        >
+          ☰
+        </Button>
+      </Box>
       <DataTable
         columns={propertyTableColumns}
         data={properties}
@@ -149,6 +186,13 @@ export function PropertyTable({
           onPageChange={onPageChange}
         />
       )}
+      <FilterDrawer
+        open={isDrawerOpen}
+        onClose={closeDrawer}
+        onApplyFilter={handleApplyFilter}
+        onClearFilter={handleClearFilter}
+        currentFilter={filter}
+      />
     </Box>
   );
 }

@@ -20,9 +20,24 @@ export interface Property {
 
 export interface PropertyFilter {
   searchQuery?: string;
-  status?: Property['status'];
-  primaryUse?: string;
-  personInCharge?: string;
+  primaryUses?: string[];
+  informationSources?: string[];
+  statuses?: Property['status'][];
+  dropReasons?: string[];
+  studyStartDateFrom?: string;
+  studyStartDateTo?: string;
+  purchaseDateFrom?: string;
+  purchaseDateTo?: string;
+  otherItems?: string;
+  tags?: string[];
+}
+
+export interface FilterDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  onApplyFilter: (filter: PropertyFilter) => void;
+  onClearFilter: () => void;
+  currentFilter: PropertyFilter;
 }
 
 export interface PropertyTableColumn {
@@ -43,6 +58,7 @@ export interface PropertyTableProps {
   onPageChange?: (page: number) => void;
   sortColumn?: keyof Property;
   sortDirection?: 'asc' | 'desc';
+  onFilterChange?: (filter: PropertyFilter) => void;
 }
 
 export interface PropertyPagination {
