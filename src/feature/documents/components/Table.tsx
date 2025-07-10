@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@mui/material';
 import { useState } from 'react';
-import { useSelection } from '@/feature/documents/hooks/useSelection';
+import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 
 // TODO : 型要調整
 interface TableProps {
@@ -33,7 +33,7 @@ interface DocumentRow {
 }
 
 export const Table = ({ data, propertyId }: TableProps) => {
-  const { toggleId, isSelected, isAllSelected, setSelectedIds, clear } = useSelection();
+  const { toggleId, selectedIds, isAllSelected, setSelectedIds, clear } = useSelectionActions();
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
 
@@ -51,7 +51,7 @@ export const Table = ({ data, propertyId }: TableProps) => {
     return `/documents?propertyId=${propertyId}&folder=${folderId}`;
   };
 
-  // TODO: MUIアイコンとスタイル調整
+  // TODO: MUIアイコンとスタイル調整,ヘッダーをDataGridに変える
   return (
     <TableContainer>
       <MuiTable>
@@ -76,7 +76,7 @@ export const Table = ({ data, propertyId }: TableProps) => {
           {data.map((item) => (
             <TableRow key={item.documentId} hover>
               <TableCell padding='checkbox'>
-                <Checkbox checked={isSelected(item.documentId)} onChange={() => toggleId(item.documentId)} />
+                <Checkbox checked={selectedIds.includes(item.documentId)} onChange={() => toggleId(item.documentId)} />
               </TableCell>
               <TableCell>{item.type === 'folder' ? 'フォルダ' : 'ファイル'}</TableCell>
               <TableCell>

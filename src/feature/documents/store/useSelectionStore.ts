@@ -1,7 +1,7 @@
-import { create } from 'zustand';
+import { createStore } from 'zustand';
 import { devtools } from 'zustand/middleware';
 
-interface SelectionState {
+export interface SelectionState {
   selectedIds: string[];
   toggleId: (id: string) => void;
   setSelectedIds: (ids: string[]) => void;
@@ -10,22 +10,24 @@ interface SelectionState {
   isAllSelected: (total: number) => boolean;
 }
 
-//開発完了後、devtools削除
-export const useSelectionStore = create<SelectionState>()(
-  devtools((set, get) => ({
-    selectedIds: [],
-    toggleId: (id) => {
-      const selected = get().selectedIds;
-      set({
-        selectedIds: selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id],
-      });
-    },
-    setSelectedIds: (ids) => set({ selectedIds: ids }),
-    clear: () => set({ selectedIds: [] }),
-    isSelected: (id) => get().selectedIds.includes(id),
-    isAllSelected: (total) => {
-      const selected = get().selectedIds;
-      return selected.length > 0 && selected.length === total;
-    },
-  }))
-);
+export const createSelectionStore = () =>
+  createStore<SelectionState>()(
+    devtools((set, get) => ({
+      selectedIds: [],
+      toggleId: (id) => {
+        const ids = get().selectedIds;
+        set({
+          selectedIds: ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
+        });
+      },
+      setSelectedIds: (ids) => set({ selectedIds: ids }),
+      clear: () => set({ selectedIds: [] }),
+      isSelected: (id) => get().selectedIds.includes(id),
+      isAllSelected: (total) => {
+        const selected = get().selectedIds;
+        return selected.length === total && total > 0;
+      },
+    }))
+  );
+
+// 開発後devtools削除
