@@ -2,12 +2,54 @@ import type z from 'zod';
 import type { propertyRegistrationSchema } from '@/feature/property/types/schema';
 
 export interface Property {
-  label: string;
-  value: string;
+  id: string;
+  name: string; // 物件名
+  projectName: string; // プロジェクト名
+  primaryUse: string; // 主要用途
+  location: string; // 所在地
+  personInCharge: string; // 担当者名
+  informationSource: string; // 情報入手ルート
+  status: 'pending' | 'reviewing' | 'approved' | 'rejected' | 'sold'; // ステータス
+  studyStartDate: string; // 検討開始日
+  negotiationPeriod: string; // 交渉期間
+  purchaseDate: string; // 購入日
+  dropReason: string; // ドロップ理由
+  inspectionIssues: string; // 定期点検指摘事項
+  missingDocuments: string; // 不足書類
 }
 
 export interface PropertyFilter {
   searchQuery?: string;
+  status?: Property['status'];
+  primaryUse?: string;
+  personInCharge?: string;
+}
+
+export interface PropertyTableColumn {
+  id: keyof Property;
+  label: string;
+  minWidth?: number;
+  sortable?: boolean;
+  format?: (value: string) => React.ReactNode;
+}
+
+export interface PropertyTableProps {
+  properties: Property[];
+  onPropertyClick?: (property: Property) => void;
+  onSort?: (column: keyof Property, direction: 'asc' | 'desc') => void;
+  currentPage?: number;
+  totalCount?: number;
+  pageSize?: number;
+  onPageChange?: (page: number) => void;
+  sortColumn?: keyof Property;
+  sortDirection?: 'asc' | 'desc';
+}
+
+export interface PropertyPagination {
+  currentPage: number;
+  totalCount: number;
+  pageSize: number;
+  totalPages: number;
 }
 
 export interface RegisteredProperty extends Property {
