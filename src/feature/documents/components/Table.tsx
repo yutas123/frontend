@@ -15,9 +15,9 @@ import {
   TableRow,
 } from '@mui/material';
 import { useState } from 'react';
-import { useSelectionActions } from '../store/useSelectionStore';
+import { useSelection } from '@/feature/documents/hooks/useSelection';
 
-//TODO : 型要調整
+// TODO : 型要調整
 interface TableProps {
   data: DocumentRow[];
   propertyId: string;
@@ -33,7 +33,7 @@ interface DocumentRow {
 }
 
 export const Table = ({ data, propertyId }: TableProps) => {
-  const { toggleId, isSelected, isAllSelected, setSelectedIds, clear } = useSelectionActions();
+  const { toggleId, isSelected, isAllSelected, setSelectedIds, clear } = useSelection();
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
 
@@ -51,6 +51,7 @@ export const Table = ({ data, propertyId }: TableProps) => {
     return `/documents?propertyId=${propertyId}&folder=${folderId}`;
   };
 
+  // TODO: MUIアイコンとスタイル調整
   return (
     <TableContainer>
       <MuiTable>
@@ -86,7 +87,7 @@ export const Table = ({ data, propertyId }: TableProps) => {
                 ) : (
                   item.name
                 )}
-                <IconButton size='small' onClick={(e) => handleMenuOpen(e, item.documentId)} sx={{ ml: 1 }}>
+                <IconButton size='small' onClick={(e) => handleMenuOpen(e, item.documentId)}>
                   <MoreVertIcon fontSize='small' />
                 </IconButton>
                 <Menu anchorEl={menuAnchorEl} open={Boolean(menuAnchorEl)} onClose={handleMenuClose}>

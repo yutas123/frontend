@@ -3,7 +3,6 @@
 import { Breadcrumbs, Link as MuiLink } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
 import { Table } from '@/feature/documents/components/Table';
-import { SelectionProvider } from '@/feature/documents/store/useSelectionStore';
 
 function createData(
   documentId: string,
@@ -52,7 +51,7 @@ export default function DocumentPage() {
   // TODO: テーブルにnested folder id 渡す
   // TODO: コンポーネント化
   return (
-    <SelectionProvider>
+    <>
       <Breadcrumbs aria-label='breadcrumb'>
         <MuiLink href={`/documents?propertyId=${propertyId}`}>書類一覧</MuiLink>
         {folderId !== 'root' && (
@@ -60,6 +59,6 @@ export default function DocumentPage() {
         )}
       </Breadcrumbs>
       <Table data={data} propertyId={propertyId} />
-    </SelectionProvider>
+    </>
   );
 }
