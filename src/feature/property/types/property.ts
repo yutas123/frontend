@@ -61,6 +61,9 @@ export interface PropertyTableProps {
   sortDirection?: 'asc' | 'desc';
   onFilterChange?: (filter: PropertyFilter) => void;
   onPersonInChargeChange?: (propertyId: string, newPersonInCharge: string) => void;
+  onInformationSourceChange?: (propertyId: string, newInformationSource: string) => void;
+  onStatusChange?: (propertyId: string, newStatus: Property['status']) => void;
+  onDropReasonChange?: (propertyId: string, newDropReason: string) => void;
 }
 
 export interface PropertyPagination {

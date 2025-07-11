@@ -91,6 +91,36 @@ export default function PropertysPage() {
     );
   };
 
+  const handleInformationSourceChange = (propertyId: string, newInformationSource: string) => {
+    setProperties(prev => 
+      prev.map(property => 
+        property.id === propertyId 
+          ? { ...property, informationSource: newInformationSource }
+          : property
+      )
+    );
+  };
+
+  const handleStatusChange = (propertyId: string, newStatus: Property['status']) => {
+    setProperties(prev => 
+      prev.map(property => 
+        property.id === propertyId 
+          ? { ...property, status: newStatus }
+          : property
+      )
+    );
+  };
+
+  const handleDropReasonChange = (propertyId: string, newDropReason: string) => {
+    setProperties(prev => 
+      prev.map(property => 
+        property.id === propertyId 
+          ? { ...property, dropReason: newDropReason }
+          : property
+      )
+    );
+  };
+
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
@@ -117,6 +147,9 @@ export default function PropertysPage() {
         sortDirection={sortDirection}
         onFilterChange={handleFilterChange}
         onPersonInChargeChange={handlePersonInChargeChange}
+        onInformationSourceChange={handleInformationSourceChange}
+        onStatusChange={handleStatusChange}
+        onDropReasonChange={handleDropReasonChange}
       />
     </Box>
   );

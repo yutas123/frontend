@@ -4,11 +4,14 @@ import { Box, Button, Chip } from '@mui/material';
 import type React from 'react';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Pagination } from '@/shared/ui/Pagination';
-import { getUniquePersonsInCharge } from '../../data/mockData';
+import { getUniquePersonsInCharge, getUniqueInformationSources, getAvailableStatuses, getUniqueDropReasons } from '../../data/mockData';
 import { usePropertyFilter } from '../../hooks/usePropertyFilter';
 import type { Property, PropertyFilter, PropertyTableColumn, PropertyTableProps } from '../../types/property';
 import { FilterDrawer } from '../FilterDrawer';
 import { PersonInChargeSelect } from '../PersonInChargeSelect';
+import { InformationSourceSelect } from '../InformationSourceSelect';
+import { StatusSelect } from '../StatusSelect';
+import { DropReasonSelect } from '../DropReasonSelect';
 
 const formatDate = (dateString: string): string => {
   if (!dateString || dateString === '無') return '無';
@@ -127,15 +130,33 @@ export function PropertyTable({
   sortDirection,
   onFilterChange,
   onPersonInChargeChange,
+  onInformationSourceChange,
+  onStatusChange,
+  onDropReasonChange,
 }: PropertyTableProps) {
   const { filter, isDrawerOpen, openDrawer, closeDrawer, applyFilter, clearFilter } = usePropertyFilter();
   
-  // 担当者リストを取得
+  // 各フィールドの選択肢を取得
   const personsInCharge = getUniquePersonsInCharge();
+  const informationSources = getUniqueInformationSources();
+  const availableStatuses = getAvailableStatuses();
+  const dropReasons = getUniqueDropReasons();
 
-  // 担当者変更ハンドラー
+  // 各フィールドの変更ハンドラー
   const handlePersonInChargeChange = (propertyId: string, newPersonInCharge: string) => {
     onPersonInChargeChange?.(propertyId, newPersonInCharge);
+  };
+
+  const handleInformationSourceChange = (propertyId: string, newInformationSource: string) => {
+    onInformationSourceChange?.(propertyId, newInformationSource);
+  };
+
+  const handleStatusChange = (propertyId: string, newStatus: Property['status']) => {
+    onStatusChange?.(propertyId, newStatus);
+  };
+
+  const handleDropReasonChange = (propertyId: string, newDropReason: string) => {
+    onDropReasonChange?.(propertyId, newDropReason);
   };
 
   // カラム定義を動的に生成
@@ -148,6 +169,42 @@ export function PropertyTable({
             value={property.personInCharge}
             onChange={(newValue) => handlePersonInChargeChange(property.id, newValue)}
             options={personsInCharge}
+          />
+        ),
+      };
+    }
+    if (column.id === 'informationSource') {
+      return {
+        ...column,
+        renderCell: (property: Property) => (
+          <InformationSourceSelect
+            value={property.informationSource}
+            onChange={(newValue) => handleInformationSourceChange(property.id, newValue)}
+            options={informationSources}
+          />
+        ),
+      };
+    }
+    if (column.id === 'status') {
+      return {
+        ...column,
+        renderCell: (property: Property) => (
+          <StatusSelect
+            value={property.status}
+            onChange={(newValue) => handleStatusChange(property.id, newValue)}
+            options={availableStatuses}
+          />
+        ),
+      };
+    }
+    if (column.id === 'dropReason') {
+      return {
+        ...column,
+        renderCell: (property: Property) => (
+          <DropReasonSelect
+            value={property.dropReason}
+            onChange={(newValue) => handleDropReasonChange(property.id, newValue)}
+            options={dropReasons}
           />
         ),
       };

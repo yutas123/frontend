@@ -170,3 +170,24 @@ export const getUniquePersonsInCharge = (): string[] => {
   const allPersons = mockProperties.map((property) => property.personInCharge).filter(Boolean);
   return [...new Set(allPersons)].sort();
 };
+
+// 情報入手ルートリストをユニークに抽出
+export const getUniqueInformationSources = (): string[] => {
+  const allSources = mockProperties.map((property) => property.informationSource).filter(Boolean);
+  const uniqueSources = [...new Set(allSources)].sort();
+  // 空の選択肢も追加
+  return ['', ...uniqueSources];
+};
+
+// ステータスリスト（定義済みの型に基づく）
+export const getAvailableStatuses = (): Property['status'][] => {
+  return ['pending', 'reviewing', 'approved', 'rejected', 'sold'];
+};
+
+// ドロップ理由リストをユニークに抽出
+export const getUniqueDropReasons = (): string[] => {
+  const allReasons = mockProperties.map((property) => property.dropReason).filter(Boolean);
+  const uniqueReasons = [...new Set(allReasons)].sort();
+  // 空の選択肢も追加
+  return ['', ...uniqueReasons];
+};
