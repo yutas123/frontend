@@ -1,0 +1,183 @@
+# PDFViewer モジュール テスト仕様書
+# PDF閲覧機能の基本的なテストケースを定義
+
+module: pdfViewer
+description: PDF閲覧機能の基本的なテストカバレッジ
+
+tests:
+  - name: SiderBar.spec.tsx
+    description: PDFサイドバーのUI動作テスト
+    target: components/SiderBar.tsx
+    type: component
+    test_cases:
+      - name: サイドバー開閉テスト
+        description: サイドバーの開閉状態による表示/非表示の切り替え
+        scenarios:
+          - case: サイドバーが開いている場合
+            expected: サイドバーが画面に表示される
+            test_method: |
+              - sidebarOpen=true でモック設定
+              - PDFProvider でラップして PDFSidebar を描画
+              - .MuiDrawer-root 要素が存在することを確認
+            test_implementation: |
+              vi.mocked(usePDFSidebar).mockReturnValue({ sidebarOpen: true, ... })
+              render(<PDFProvider><PDFSidebar /></PDFProvider>)
+              expect(document.querySelector('.MuiDrawer-root')).toBeTruthy()
+          - case: サイドバーが閉じている場合  
+            expected: サイドバーが画面から非表示になる
+            test_method: |
+              - sidebarOpen=false でモック設定
+              - PDFProvider でラップして PDFSidebar を描画
+              - .MuiDrawer-paper 要素の visibility スタイルが hidden であることを確認
+            test_implementation: |
+              vi.mocked(usePDFSidebar).mockReturnValue({ sidebarOpen: false, ... })
+              render(<PDFProvider><PDFSidebar /></PDFProvider>)
+              const drawerPaper = document.querySelector('.MuiDrawer-paper')
+              expect(window.getComputedStyle(drawerPaper).visibility).toBe('hidden')
+        dependencies:
+          - usePDFSidebar hook (モック)
+          - usePDF hook (モック)
+          - usePDFPage hook (モック)
+          - usePDFScale hook (モック)
+          - usePDFThumbnailViewer hook (モック)
+        mock_strategy: |
+          各フックを vi.mock() で完全にモック化し、
+          beforeEach で vi.clearAllMocks() を実行してテスト間の独立性を確保
+
+  - name: usePDF.spec.ts
+    description: PDF読み込みとページ切り替えの基本ロジックテスト
+    target: hooks/usePDF.ts
+    type: hook
+    test_cases:
+      - name: PDF読み込み成功テスト
+        description: PDF文書の読み込みが成功した場合の状態管理
+        scenarios:
+          - case: 正常なPDFファイルの読み込み
+            expected: |
+              - ローディング状態が正しく管理される
+              - PDFドキュメントが正しく設定される
+              - ページ数が正しく設定される
+              - 初期ページが1ページ目に設定される
+              - エラー状態がクリアされる
+            test_method: loadPdfDocument をモックして成功レスポンスを返し、各状態更新関数の呼び出しを確認
+      - name: PDF読み込み失敗テスト
+        description: PDF文書の読み込みが失敗した場合のエラーハンドリング
+        scenarios:
+          - case: 無効なPDFファイルの読み込み
+            expected: |
+              - ローディング状態が正しく管理される
+              - エラーメッセージが正しく設定される
+              - エラー状態が false に戻る
+            test_method: loadPdfDocument をモックしてエラーを投げ、エラー状態の設定を確認
+        dependencies:
+          - usePDFContext hook
+          - usePDFPage hook
+          - usePDFScale hook
+          - pdfLoader utility
+
+  - name: Viewer.spec.tsx
+    description: PDF ビューアーの基本表示テスト
+    target: components/Viewer.tsx
+    type: component
+    test_cases:
+      - name: PDF 読み込み表示テスト
+        description: PDF ファイルを読み込んでキャンバスが表示されることを確認
+        scenarios:
+          - case: 正常な PDF ファイルを読み込む
+            expected: canvas 要素が DOM に追加される
+            test_method: |
+              - PDFProvider でラップして Viewer を描画
+              - canvas 要素の存在を確認
+            test_implementation: |
+              const pdfUrl = '/compressed.tracemonkey-pldi-08.pdf'
+              const { container } = render(
+                <PDFProvider>
+                  <Viewer pdfUrl={pdfUrl} />
+                </PDFProvider>
+              )
+              expect(container.querySelector('canvas')).toBeInTheDocument()
+      - name: サイドバー開閉機能テスト
+        description: クリック操作によるサイドバー開閉の統合テスト
+        scenarios:
+          - case: サイドバーのトグル動作
+            expected: |
+              - 初期状態でサイドバーが表示されている
+              - トグルボタンクリック後にサイドバーが非表示になる
+            test_method: |
+              - PDFProvider でラップして Viewer を描画
+              - 初期状態でサイドバーが表示されていることを確認
+              - トグルボタンをクリック
+              - サイドバーが非表示になることを確認
+            test_implementation: |
+              const { container } = render(
+                <PDFProvider>
+                  <Viewer pdfUrl={pdfUrl} />
+                </PDFProvider>
+              )
+              const drawer = container.querySelector('[data-id-spec="pdf-sidebar-drawer"] .MuiPaper-root')
+              await expect.element(drawer).toBeInTheDocument()
+              expect(window.getComputedStyle(drawer).visibility).not.toBe('hidden')
+              
+              const toggleButton = container.querySelector('[data-id-spec="toggle-sidebar-button"]')
+              toggleButton.click()
+              await new Promise(resolve => setTimeout(resolve, 350))
+              await expect.poll(() => window.getComputedStyle(drawer).visibility).toBe('hidden')
+        dependencies:
+          - PDFProvider
+          - usePDF hook
+          - usePDFContext hook
+          - 統合テスト環境（実際のコンポーネント間の相互作用）
+        testing_strategy: |
+          実際のコンポーネントを使用した統合テスト
+          モックを最小限に抑えて実際のユーザー操作をシミュレート
+
+coverage_target:
+  components: 
+    - SiderBar基本表示機能
+    - 開閉状態による表示制御
+    - サイドバーの統合テスト（実際のUI動作）
+    - Viewer基本表示機能
+    - PDFファイル読み込み表示
+    - コンポーネント間の相互作用テスト
+  hooks:
+    - PDF読み込み機能
+    - エラーハンドリング
+    - 状態管理の基本フロー
+  integration:
+    - PDFProvider を使用したコンテキスト管理
+    - 実際のDOM操作による統合テスト
+    - ユーザー操作シミュレーション
+
+testing_framework:
+  - Vitest
+  - "vitest-browser-react"
+  - "@vitest/browser (playwright provider)"
+  - "vitest-browser-react-hooks"
+
+testing_strategy_summary: |
+  このテストスイートは2つの異なるアプローチを採用：
+  1. **SiderBar.spec.tsx**: 完全なモック戦略
+     - 全てのhookをモック化
+     - 単体テストに特化
+     - 高速な実行と安定性を重視
+  2. **Viewer.spec.tsx**: 統合テスト戦略
+     - 実際のコンポーネントを使用
+     - 実際のユーザー操作をシミュレート
+     - コンポーネント間の相互作用を検証
+
+test_execution_notes: |
+  - SiderBar.spec.tsx: beforeEach で vi.clearAllMocks() を実行
+  - Viewer.spec.tsx: 非同期操作に対して適切な待機時間を設定
+  - DOM操作には data-id-spec 属性を使用してセレクタを安定化
+  - CSS transitions に対応するため setTimeout(resolve, 350) を使用
+
+notes: |
+  このテストは基本的なケースをカバーしています。
+  実際のプロダクションでは以下の拡張が推奨されます：
+  - ページ切り替え機能の詳細テスト
+  - ズーム機能のテスト
+  - サムネイル生成のテスト
+  - キーボードショートカットのテスト
+  - エラー境界のテスト
+  - パフォーマンステスト
+  - アクセシビリティテスト

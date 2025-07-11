@@ -1,7 +1,5 @@
-import { Business, Person, Search } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { usePathname } from 'next/navigation';
-import { useMemo } from 'react';
+import InstanceSlot from '@/shared/storybook/components/InstanceSlot';
 import { createUIComponentMeta } from '@/shared/storybook/constants/ui';
 import { Navbar as NavbarComponent } from '@/shared/ui/Navbar';
 
@@ -17,41 +15,38 @@ const meta: Meta<typeof NavbarComponent> = {
   },
 
   tags: ['autodocs'],
-  argTypes: {},
+  argTypes: {
+    logo: {
+      control: false,
+      description: 'Logo component to display in the navbar',
+    },
+    navbarItem: {
+      control: false,
+      description: 'Array of navigation items (React nodes)',
+    },
+    toolbar: {
+      control: false,
+      description: 'Array of toolbar items (React nodes)',
+    },
+  },
 } satisfies Meta<typeof NavbarComponent>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const NavbarWrapper = (args: any) => {
-  const pathname = usePathname();
-  const navbarItem = useMemo(() => {
-    return [
-      {
-        title: '横断検索',
-        icon: <Search fontSize='small' />,
-        active: pathname === '/search',
-        link: '/search',
-      },
-      {
-        title: '物件一覧',
-        icon: <Business fontSize='small' />,
-        active: pathname === '/property',
-        link: '/property',
-      },
-      {
-        title: 'テナント一覧',
-        icon: <Person fontSize='small' />,
-        active: pathname === '/lease',
-        link: '/lease',
-      },
-    ];
-  }, []);
-
-  return <NavbarComponent navbarItem={navbarItem} />;
-};
-
 export const Navbar: Story = {
-  render: (args) => <NavbarWrapper {...args} />,
+  args: {
+    logo: <InstanceSlot sx={{ height: 24, width: 69 }} />,
+    navbarItem: [
+      <InstanceSlot key='nav-1' sx={{ minWidth: 120 }} />,
+      <InstanceSlot key='nav-2' sx={{ minWidth: 120 }} />,
+      <InstanceSlot key='nav-3' sx={{ minWidth: 120 }} />,
+    ],
+    toolbar: [
+      <InstanceSlot key='tool-1' sx={{ minWidth: 80 }} />,
+      <InstanceSlot key='tool-2' sx={{ minWidth: 40 }} />,
+      <InstanceSlot key='tool-3' sx={{ minWidth: 40 }} />,
+    ],
+  },
 };

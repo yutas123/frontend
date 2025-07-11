@@ -3,12 +3,7 @@ import tsconfig from 'vite-tsconfig-paths';
 import preserveDirectives from './src/shared/storybook/plugins/preserveDirectives';
 
 const viteConfig: UserConfig = {
-  plugins: [
-    tsconfig({
-      root: __dirname,
-    }),
-    preserveDirectives(),
-  ],
+  plugins: [preserveDirectives(), tsconfig()],
 };
 
 export default defineConfig(viteConfig);
