@@ -1,6 +1,18 @@
-import styles from './page.module.css';
+'use client';
 
-// LV01: 超基礎版 - ハードコードされたデータと基本的なテーブル表示
+import { 
+  Box, 
+  Typography, 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableContainer, 
+  TableHead, 
+  TableRow, 
+  Paper 
+} from '@mui/material';
+
+// LV02: Material-UI導入版 - HTMLテーブルをMaterial-UIに置き換え
 export default function PropertysPage() {
   // ハードコードされた物件データ（3件のみ）
   const properties = [
@@ -25,27 +37,52 @@ export default function PropertysPage() {
   ];
 
   return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>物件一覧</h1>
+    <Box sx={{ p: 3, maxWidth: 1200, mx: 'auto' }}>
+      <Typography 
+        variant="h4" 
+        component="h1" 
+        sx={{ 
+          mb: 3, 
+          color: '#333', 
+          fontWeight: 600 
+        }}
+      >
+        物件一覧
+      </Typography>
       
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th className={styles.th}>物件名</th>
-            <th className={styles.th}>主要用途</th>
-            <th className={styles.th}>担当者名</th>
-          </tr>
-        </thead>
-        <tbody>
-          {properties.map((property) => (
-            <tr key={property.id} className={styles.tr}>
-              <td className={styles.td}>{property.name}</td>
-              <td className={styles.td}>{property.primaryUse}</td>
-              <td className={styles.td}>{property.personInCharge}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      <TableContainer component={Paper} sx={{ boxShadow: 2 }}>
+        <Table>
+          <TableHead>
+            <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                物件名
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                主要用途
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                担当者名
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {properties.map((property) => (
+              <TableRow 
+                key={property.id}
+                sx={{ 
+                  '&:hover': { 
+                    backgroundColor: '#fafafa' 
+                  } 
+                }}
+              >
+                <TableCell>{property.name}</TableCell>
+                <TableCell>{property.primaryUse}</TableCell>
+                <TableCell>{property.personInCharge}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </Box>
   );
 }
