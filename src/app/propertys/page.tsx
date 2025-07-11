@@ -2,11 +2,11 @@
 
 import { Box, Button } from '@mui/material';
 import { useState } from 'react';
-import { Search } from '@/shared/ui/Search';
-import { Title } from '@/shared/ui/Title';
 import { PropertyTable } from '@/feature/property/components/PropertyTable';
 import { mockProperties } from '@/feature/property/data/mockData';
 import type { Property, PropertyFilter } from '@/feature/property/types/property';
+import { Search } from '@/shared/ui/Search';
+import { Title } from '@/shared/ui/Title';
 
 export default function PropertysPage() {
   const [query, setQuery] = useState('');
@@ -16,39 +16,37 @@ export default function PropertysPage() {
   const [activeFilter, setActiveFilter] = useState<PropertyFilter>({});
 
   const pageSize = 10;
-  
+
   // フィルタリング処理
-  const filteredProperties = mockProperties.filter(property => {
+  const filteredProperties = mockProperties.filter((property) => {
     // 検索クエリでフィルタ
-    const matchesSearch = 
+    const matchesSearch =
       property.name.toLowerCase().includes(query.toLowerCase()) ||
       property.personInCharge.toLowerCase().includes(query.toLowerCase());
-    
+
     // 主要用途でフィルタ
-    const matchesPrimaryUse = !activeFilter.primaryUses?.length || 
-      activeFilter.primaryUses.includes(property.primaryUse);
-    
+    const matchesPrimaryUse =
+      !activeFilter.primaryUses?.length || activeFilter.primaryUses.includes(property.primaryUse);
+
     // 情報入手ルートでフィルタ
-    const matchesInfoSource = !activeFilter.informationSources?.length ||
-      activeFilter.informationSources.includes(property.informationSource);
-    
+    const matchesInfoSource =
+      !activeFilter.informationSources?.length || activeFilter.informationSources.includes(property.informationSource);
+
     // ステータスでフィルタ
-    const matchesStatus = !activeFilter.statuses?.length ||
-      activeFilter.statuses.includes(property.status);
-    
+    const matchesStatus = !activeFilter.statuses?.length || activeFilter.statuses.includes(property.status);
+
     // ドロップ理由でフィルタ
-    const matchesDropReason = !activeFilter.dropReasons?.length ||
-      activeFilter.dropReasons.includes(property.dropReason);
-    
-    return matchesSearch && matchesPrimaryUse && matchesInfoSource && 
-           matchesStatus && matchesDropReason;
+    const matchesDropReason =
+      !activeFilter.dropReasons?.length || activeFilter.dropReasons.includes(property.dropReason);
+
+    return matchesSearch && matchesPrimaryUse && matchesInfoSource && matchesStatus && matchesDropReason;
   });
 
   // ソート処理
   const sortedProperties = [...filteredProperties].sort((a, b) => {
     const aValue = String(a[sortColumn]).toLowerCase();
     const bValue = String(b[sortColumn]).toLowerCase();
-    
+
     if (aValue < bValue) {
       return sortDirection === 'asc' ? -1 : 1;
     }
