@@ -46,6 +46,7 @@ export interface PropertyTableColumn {
   minWidth?: number;
   sortable?: boolean;
   format?: (value: string) => React.ReactNode;
+  renderCell?: (row: Property) => React.ReactNode;
 }
 
 export interface PropertyTableProps {
@@ -59,6 +60,7 @@ export interface PropertyTableProps {
   sortColumn?: keyof Property;
   sortDirection?: 'asc' | 'desc';
   onFilterChange?: (filter: PropertyFilter) => void;
+  onPersonInChargeChange?: (propertyId: string, newPersonInCharge: string) => void;
 }
 
 export interface PropertyPagination {

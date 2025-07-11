@@ -55,7 +55,7 @@ export const mockProperties: Property[] = [
     projectName: '－',
     primaryUse: '商業',
     location: '東京都千代田区大手町...',
-    personInCharge: '田中ゆうき',
+    personInCharge: '田中ゆうき2',
     informationSource: '',
     status: 'pending',
     studyStartDate: '2025/12/10',
@@ -164,3 +164,9 @@ export const mockProperties: Property[] = [
 ];
 
 export const mockTotalCount = 230;
+
+// 担当者リストをユニークに抽出
+export const getUniquePersonsInCharge = (): string[] => {
+  const allPersons = mockProperties.map((property) => property.personInCharge).filter(Boolean);
+  return [...new Set(allPersons)].sort();
+};

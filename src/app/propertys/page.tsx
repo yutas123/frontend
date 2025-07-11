@@ -14,11 +14,12 @@ export default function PropertysPage() {
   const [sortColumn, setSortColumn] = useState<keyof Property>('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [activeFilter, setActiveFilter] = useState<PropertyFilter>({});
+  const [properties, setProperties] = useState<Property[]>(mockProperties);
 
   const pageSize = 10;
 
   // フィルタリング処理
-  const filteredProperties = mockProperties.filter((property) => {
+  const filteredProperties = properties.filter((property) => {
     // 検索クエリでフィルタ
     const matchesSearch =
       property.name.toLowerCase().includes(query.toLowerCase()) ||
@@ -80,6 +81,16 @@ export default function PropertysPage() {
     setCurrentPage(1); // Reset to first page when filtering
   };
 
+  const handlePersonInChargeChange = (propertyId: string, newPersonInCharge: string) => {
+    setProperties(prev => 
+      prev.map(property => 
+        property.id === propertyId 
+          ? { ...property, personInCharge: newPersonInCharge }
+          : property
+      )
+    );
+  };
+
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
@@ -105,6 +116,7 @@ export default function PropertysPage() {
         sortColumn={sortColumn}
         sortDirection={sortDirection}
         onFilterChange={handleFilterChange}
+        onPersonInChargeChange={handlePersonInChargeChange}
       />
     </Box>
   );

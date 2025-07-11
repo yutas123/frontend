@@ -20,6 +20,7 @@ export interface DataTableColumn<T> {
   minWidth?: number;
   sortable?: boolean;
   format?: (value: string) => React.ReactNode;
+  renderCell?: (row: T) => React.ReactNode;
 }
 
 export interface DataTableProps<T> {
@@ -114,7 +115,9 @@ export function DataTable<T extends Record<string, any>>({
                       maxWidth: column.minWidth,
                     }}
                   >
-                    {column.format
+                    {column.renderCell
+                      ? column.renderCell(row)
+                      : column.format
                       ? column.format(String(row[column.id]))
                       : String(row[column.id])}
                   </TableCell>

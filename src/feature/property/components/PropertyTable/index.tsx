@@ -4,9 +4,11 @@ import { Box, Button, Chip } from '@mui/material';
 import type React from 'react';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Pagination } from '@/shared/ui/Pagination';
+import { getUniquePersonsInCharge } from '../../data/mockData';
 import { usePropertyFilter } from '../../hooks/usePropertyFilter';
 import type { Property, PropertyFilter, PropertyTableColumn, PropertyTableProps } from '../../types/property';
 import { FilterDrawer } from '../FilterDrawer';
+import { PersonInChargeSelect } from '../PersonInChargeSelect';
 
 const formatDate = (dateString: string): string => {
   if (!dateString || dateString === '無') return '無';
@@ -29,7 +31,7 @@ const formatStatus = (status: Property['status']): React.ReactNode => {
   return <Chip label={statusInfo.label} color={statusInfo.color} size='small' variant='outlined' />;
 };
 
-export const propertyTableColumns: PropertyTableColumn[] = [
+const basePropertyTableColumns: PropertyTableColumn[] = [
   {
     id: 'name',
     label: '物件名',
@@ -124,8 +126,34 @@ export function PropertyTable({
   sortColumn,
   sortDirection,
   onFilterChange,
+  onPersonInChargeChange,
 }: PropertyTableProps) {
   const { filter, isDrawerOpen, openDrawer, closeDrawer, applyFilter, clearFilter } = usePropertyFilter();
+  
+  // 担当者リストを取得
+  const personsInCharge = getUniquePersonsInCharge();
+
+  // 担当者変更ハンドラー
+  const handlePersonInChargeChange = (propertyId: string, newPersonInCharge: string) => {
+    onPersonInChargeChange?.(propertyId, newPersonInCharge);
+  };
+
+  // カラム定義を動的に生成
+  const propertyTableColumns: PropertyTableColumn[] = basePropertyTableColumns.map(column => {
+    if (column.id === 'personInCharge') {
+      return {
+        ...column,
+        renderCell: (property: Property) => (
+          <PersonInChargeSelect
+            value={property.personInCharge}
+            onChange={(newValue) => handlePersonInChargeChange(property.id, newValue)}
+            options={personsInCharge}
+          />
+        ),
+      };
+    }
+    return column;
+  });
 
   const handleRowClick = (property: Property) => {
     onPropertyClick?.(property);
