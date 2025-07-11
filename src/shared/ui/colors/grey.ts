@@ -12,7 +12,7 @@ const grey = {
   A100: '#f5f5f5',
   A200: '#eeeeee',
   A400: '#bdbdbd',
-  A700: '#616161'
+  A700: '#616161',
 } as const;
 
 export default grey;
