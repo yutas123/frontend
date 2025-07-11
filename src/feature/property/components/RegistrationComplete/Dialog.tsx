@@ -5,9 +5,10 @@ import type React from 'react';
 
 interface RegistrationCompleteDialogProps {
   open: boolean;
+  onClose: () => void;
 }
 
-export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open }) => {
+export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, onClose }) => {
   const onClickUpload = () => {};
 
   return (
@@ -34,7 +35,9 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
         })}
       >
         <Stack direction='row' spacing={2}>
-          <Button variant='outlined'>スキップ</Button>
+          <Button variant='outlined' onClick={onClose}>
+            スキップ
+          </Button>
           <Button variant='contained' onClick={onClickUpload}>
             アップロード
           </Button>
