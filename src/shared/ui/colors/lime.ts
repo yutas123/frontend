@@ -12,7 +12,7 @@ const lime = {
   A100: '#f4ff81',
   A200: '#eeff41',
   A400: '#c6ff00',
-  A700: '#aeea00'
+  A700: '#aeea00',
 } as const;
 
 export default lime;

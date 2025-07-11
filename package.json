@@ -12,6 +12,7 @@
     "chromatic": "bunx chromatic --project-token=chpt_592f2720a6f40d8",
     "mock:api": "prism mock src/shared/libs/api/openapi.yaml --port 4010",
     "generate:api": "openapi-typescript src/shared/libs/api/openapi.yaml -o src/shared/libs/api/types/schema.ts",
+    "sync:swagger": "bun run scripts/sync-swagger.ts",
     "type-check": "tsc --noEmit",
     "lint": "bunx --bun biome check",
     "lint:fix": "bunx --bun biome check --write",
