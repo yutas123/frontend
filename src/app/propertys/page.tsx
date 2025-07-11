@@ -10,13 +10,19 @@ import {
   TableHead, 
   TableRow, 
   Paper,
-  Chip
+  Chip,
+  TextField,
+  IconButton
 } from '@mui/material';
 import type React from 'react';
+import { useState } from 'react';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 
-// LV04: ステータス表示とフォーマット - Chipコンポーネントと日付フォーマット
+// LV07: ページネーション - データ分割とページング実装
 import type { Property } from '@/feature/property/types/property-lv04';
-import { properties } from '@/feature/property/data/mockData-lv04';
+import { properties } from '@/feature/property/data/mockData-lv07';
+import { Pagination } from '@/shared/ui/Pagination';
 
 // 日付フォーマット関数
 const formatDate = (dateString: string): string => {
@@ -49,6 +55,61 @@ const formatStatus = (status: Property['status']): React.ReactNode => {
 };
 
 export default function PropertysPage() {
+  // LV07: 検索、ソート、ページネーション状態管理
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortColumn, setSortColumn] = useState<keyof Property>('name');
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 5; // LV07: 5件ずつ表示でページネーションを実感しやすく
+
+  // 検索フィルタリング処理
+  const filteredProperties = properties.filter((property) => {
+    return (
+      property.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      property.personInCharge.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  });
+
+  // ソート処理
+  const sortedProperties = [...filteredProperties].sort((a, b) => {
+    const aValue = String(a[sortColumn]).toLowerCase();
+    const bValue = String(b[sortColumn]).toLowerCase();
+
+    if (aValue < bValue) {
+      return sortDirection === 'asc' ? -1 : 1;
+    }
+    if (aValue > bValue) {
+      return sortDirection === 'asc' ? 1 : -1;
+    }
+    return 0;
+  });
+
+  // ページネーション用にデータを分割
+  const startIndex = (currentPage - 1) * pageSize;
+  const endIndex = startIndex + pageSize;
+  const paginatedProperties = sortedProperties.slice(startIndex, endIndex);
+
+  // ソート処理ハンドラー
+  const handleSort = (column: keyof Property) => {
+    if (column === sortColumn) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortColumn(column);
+      setSortDirection('asc');
+    }
+  };
+
+  // ページ変更ハンドラー
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  // 検索時にページを1に戻す
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
   return (
     <Box sx={{ p: 3, maxWidth: 1200, mx: 'auto' }}>
       <Typography 
@@ -62,39 +123,180 @@ export default function PropertysPage() {
       >
         物件一覧
       </Typography>
+
+      {/* LV07: 検索フィールド */}
+      <Box sx={{ mb: 3 }}>
+        <TextField
+          fullWidth
+          placeholder="物件名または担当者名で検索..."
+          value={searchQuery}
+          onChange={(e) => handleSearchChange(e.target.value)}
+          variant="outlined"
+          size="small"
+          sx={{ maxWidth: 400 }}
+        />
+      </Box>
       
       <TableContainer component={Paper} sx={{ boxShadow: 2 }}>
         <Table>
           <TableHead>
             <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                物件名
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('name')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  物件名
+                  {sortColumn === 'name' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                プロジェクト名
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('projectName')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  プロジェクト名
+                  {sortColumn === 'projectName' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                主要用途
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('primaryUse')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  主要用途
+                  {sortColumn === 'primaryUse' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                所在地
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('location')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  所在地
+                  {sortColumn === 'location' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                担当者名
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('personInCharge')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  担当者名
+                  {sortColumn === 'personInCharge' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                ステータス
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('status')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  ステータス
+                  {sortColumn === 'status' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                検討開始日
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('studyStartDate')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  検討開始日
+                  {sortColumn === 'studyStartDate' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
-                購入日
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  color: '#666',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  '&:hover': { backgroundColor: '#eeeeee' }
+                }}
+                onClick={() => handleSort('purchaseDate')}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  購入日
+                  {sortColumn === 'purchaseDate' && (
+                    <IconButton size="small" sx={{ p: 0 }}>
+                      {sortDirection === 'asc' ? <ArrowUpwardIcon fontSize="small" /> : <ArrowDownwardIcon fontSize="small" />}
+                    </IconButton>
+                  )}
+                </Box>
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {properties.map((property: Property) => (
+            {paginatedProperties.map((property: Property) => (
               <TableRow 
                 key={property.id}
                 sx={{ 
@@ -116,6 +318,14 @@ export default function PropertysPage() {
           </TableBody>
         </Table>
       </TableContainer>
+
+      {/* LV07: ページネーション */}
+      <Pagination
+        currentPage={currentPage}
+        totalCount={sortedProperties.length}
+        pageSize={pageSize}
+        onPageChange={handlePageChange}
+      />
     </Box>
   );
 }
