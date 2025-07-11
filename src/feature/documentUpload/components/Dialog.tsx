@@ -30,7 +30,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
     setStatus(STATUS.IN_PROGRESS);
     // ダミー処理
     for (let i = 0; i < files.length; i++) {
-      await new Promise((resolve) => setTimeout(resolve, Math.random() * 11 * 1000));
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 5 * 1000));
       updateProgress(i, 100);
     }
     setStatus(STATUS.COMPLETED);
@@ -41,11 +41,11 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
       return <SelectFile addFiles={addFiles} />;
     }
     if (status === STATUS.IN_PROGRESS) {
-      return <Typography variant='body2'>アップロード中です</Typography>;
+      return <Typography variant='body_sm_Regular'>アップロード中です</Typography>;
     }
     if (status === STATUS.COMPLETED) {
       return (
-        <Typography variant='body2' align='center'>
+        <Typography variant='body_sm_Regular' align='center'>
           アップロードが完了しました
           <br />
           書類解析中です
@@ -77,7 +77,9 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
 
   return (
     <Dialog open maxWidth='sm' fullWidth>
-      <DialogTitle>書類アップロード</DialogTitle>
+      <DialogTitle>
+        <Typography variant='body_m_Bold'>書類アップロード</Typography>
+      </DialogTitle>
 
       <DialogContent dividers>
         <Stack spacing={1} alignItems='center'>
