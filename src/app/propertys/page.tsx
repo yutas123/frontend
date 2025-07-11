@@ -10,11 +10,13 @@ import {
   TableHead, 
   TableRow, 
   Paper,
-  Chip
+  Chip,
+  TextField
 } from '@mui/material';
 import type React from 'react';
+import { useState } from 'react';
 
-// LV04: ステータス表示とフォーマット - Chipコンポーネントと日付フォーマット
+// LV05: 検索機能 - useState と配列操作による検索実装
 import type { Property } from '@/feature/property/types/property-lv04';
 import { properties } from '@/feature/property/data/mockData-lv04';
 
@@ -49,6 +51,17 @@ const formatStatus = (status: Property['status']): React.ReactNode => {
 };
 
 export default function PropertysPage() {
+  // LV05: 検索状態管理
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // 検索フィルタリング処理
+  const filteredProperties = properties.filter((property) => {
+    return (
+      property.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      property.personInCharge.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  });
+
   return (
     <Box sx={{ p: 3, maxWidth: 1200, mx: 'auto' }}>
       <Typography 
@@ -62,6 +75,19 @@ export default function PropertysPage() {
       >
         物件一覧
       </Typography>
+
+      {/* LV05: 検索フィールド */}
+      <Box sx={{ mb: 3 }}>
+        <TextField
+          fullWidth
+          placeholder="物件名または担当者名で検索..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          variant="outlined"
+          size="small"
+          sx={{ maxWidth: 400 }}
+        />
+      </Box>
       
       <TableContainer component={Paper} sx={{ boxShadow: 2 }}>
         <Table>
@@ -94,7 +120,7 @@ export default function PropertysPage() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {properties.map((property: Property) => (
+            {filteredProperties.map((property: Property) => (
               <TableRow 
                 key={property.id}
                 sx={{ 
