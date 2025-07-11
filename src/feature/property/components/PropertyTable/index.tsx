@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
-import { Chip, Box, Button } from '@mui/material';
+import { Box, Button, Chip } from '@mui/material';
+import type React from 'react';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Pagination } from '@/shared/ui/Pagination';
-import { FilterDrawer } from '../FilterDrawer';
 import { usePropertyFilter } from '../../hooks/usePropertyFilter';
-import type { Property, PropertyTableColumn, PropertyTableProps, PropertyFilter } from '../../types/property';
+import type { Property, PropertyFilter, PropertyTableColumn, PropertyTableProps } from '../../types/property';
+import { FilterDrawer } from '../FilterDrawer';
 
 const formatDate = (dateString: string): string => {
   if (!dateString || dateString === '無') return '無';
@@ -14,7 +14,10 @@ const formatDate = (dateString: string): string => {
 };
 
 const formatStatus = (status: Property['status']): React.ReactNode => {
-  const statusMap: Record<Property['status'], { label: string; color: 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' }> = {
+  const statusMap: Record<
+    Property['status'],
+    { label: string; color: 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' }
+  > = {
     pending: { label: '保有中', color: 'info' },
     reviewing: { label: '検討中', color: 'warning' },
     approved: { label: '承認済', color: 'success' },
@@ -23,14 +26,7 @@ const formatStatus = (status: Property['status']): React.ReactNode => {
   };
 
   const statusInfo = statusMap[status];
-  return (
-    <Chip
-      label={statusInfo.label}
-      color={statusInfo.color}
-      size="small"
-      variant="outlined"
-    />
-  );
+  return <Chip label={statusInfo.label} color={statusInfo.color} size='small' variant='outlined' />;
 };
 
 export const propertyTableColumns: PropertyTableColumn[] = [
@@ -129,14 +125,7 @@ export function PropertyTable({
   sortDirection,
   onFilterChange,
 }: PropertyTableProps) {
-  const {
-    filter,
-    isDrawerOpen,
-    openDrawer,
-    closeDrawer,
-    applyFilter,
-    clearFilter,
-  } = usePropertyFilter();
+  const { filter, isDrawerOpen, openDrawer, closeDrawer, applyFilter, clearFilter } = usePropertyFilter();
 
   const handleRowClick = (property: Property) => {
     onPropertyClick?.(property);
@@ -156,8 +145,8 @@ export function PropertyTable({
     <Box sx={{ width: '100%' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
         <Button
-          variant="outlined"
-          size="small"
+          variant='outlined'
+          size='small'
           onClick={openDrawer}
           sx={{
             minWidth: 'auto',
@@ -176,15 +165,10 @@ export function PropertyTable({
         onSort={onSort}
         sortColumn={sortColumn}
         sortDirection={sortDirection}
-        emptyMessage="物件データが見つかりません"
+        emptyMessage='物件データが見つかりません'
       />
       {onPageChange && (
-        <Pagination
-          currentPage={currentPage}
-          totalCount={totalCount}
-          pageSize={pageSize}
-          onPageChange={onPageChange}
-        />
+        <Pagination currentPage={currentPage} totalCount={totalCount} pageSize={pageSize} onPageChange={onPageChange} />
       )}
       <FilterDrawer
         open={isDrawerOpen}

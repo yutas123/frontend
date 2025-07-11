@@ -92,16 +92,7 @@ export default function PropertysPage() {
             setCurrentPage(1); // Reset to first page when searching
           }}
         />
-        <Button
-          variant='contained'
-          sx={{
-            '&:hover': {
-              backgroundColor: 'primary.dark',
-            },
-          }}
-        >
-          新規登録
-        </Button>
+        <Button variant='contained'>物件登録</Button>
       </Box>
       <PropertyTable
         properties={paginatedProperties}
