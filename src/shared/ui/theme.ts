@@ -1,0 +1,356 @@
+'use client';
+
+import '@mui/material/styles';
+import { buttonBaseClasses, svgIconClasses, tableCellClasses } from '@mui/material';
+import { linkClasses } from '@mui/material/Link';
+import { alpha, createTheme, type ThemeOptions } from '@mui/material/styles';
+import { typographyClasses } from '@mui/material/Typography';
+import {
+  amber,
+  blue,
+  blueGrey,
+  brown,
+  common,
+  cyan,
+  deepOrange,
+  deepPurple,
+  green,
+  grey,
+  indigo,
+  lightBlue,
+  lightGreen,
+  lime,
+  orange,
+  pink,
+  primaryBlue,
+  purple,
+  red,
+  secondaryBlueGray,
+  teal,
+  yellow,
+} from './colors';
+
+declare module '@mui/material/styles' {
+  interface TypeText {
+    unfilled: string;
+  }
+  interface Palette {
+    amber: typeof amber;
+    blue: typeof blue;
+    blueGrey: typeof blueGrey;
+    brown: typeof brown;
+    cyan: typeof cyan;
+    deepOrange: typeof deepOrange;
+    deepPurple: typeof deepPurple;
+    green: typeof green;
+    indigo: typeof indigo;
+    lightBlue: typeof lightBlue;
+    lightGreen: typeof lightGreen;
+    lime: typeof lime;
+    orange: typeof orange;
+    pink: typeof pink;
+    purple: typeof purple;
+    red: typeof red;
+    teal: typeof teal;
+    yellow: typeof yellow;
+    primaryBlue: typeof primaryBlue;
+    secondaryBlueGray: typeof secondaryBlueGray;
+  }
+  interface PaletteOptions {
+    amber?: typeof amber;
+    blue?: typeof blue;
+    blueGrey?: typeof blueGrey;
+    brown?: typeof brown;
+    cyan?: typeof cyan;
+    deepOrange?: typeof deepOrange;
+    deepPurple?: typeof deepPurple;
+    green?: typeof green;
+    indigo?: typeof indigo;
+    lightBlue?: typeof lightBlue;
+    lightGreen?: typeof lightGreen;
+    lime?: typeof lime;
+    orange?: typeof orange;
+    pink?: typeof pink;
+    purple?: typeof purple;
+    red?: typeof red;
+    teal?: typeof teal;
+    yellow?: typeof yellow;
+    primaryBlue?: typeof primaryBlue;
+    secondaryBlueGray?: typeof secondaryBlueGray;
+  }
+  interface TypographyVariants {
+    body_sm_Regular: React.CSSProperties;
+    body_sm_Bold: React.CSSProperties;
+    body_m_Regular: React.CSSProperties;
+    body_m_Bold: React.CSSProperties;
+    title_sm_Regular: React.CSSProperties;
+    title_sm_Bold: React.CSSProperties;
+    title_m_Regular: React.CSSProperties;
+    title_m_Bold: React.CSSProperties;
+    title_l_Regular: React.CSSProperties;
+    title_l_Bold: React.CSSProperties;
+    caption: React.CSSProperties;
+  }
+  interface TypographyVariantsOptions {
+    body_sm_Regular: React.CSSProperties;
+    body_sm_Bold: React.CSSProperties;
+    body_m_Regular: React.CSSProperties;
+    body_m_Bold: React.CSSProperties;
+    title_sm_Regular: React.CSSProperties;
+    title_sm_Bold: React.CSSProperties;
+    title_m_Regular: React.CSSProperties;
+    title_m_Bold: React.CSSProperties;
+    title_l_Regular: React.CSSProperties;
+    title_l_Bold: React.CSSProperties;
+    caption: React.CSSProperties;
+  }
+  interface BreakpointOverrides {
+    max: true;
+  }
+}
+
+declare module '@mui/material/Typography' {
+  interface TypographyPropsVariantOverrides {
+    body_sm_Regular: true;
+    body_sm_Bold: true;
+    body_m_Regular: true;
+    body_m_Bold: true;
+    title_sm_Regular: true;
+    title_sm_Bold: true;
+    title_m_Regular: true;
+    title_m_Bold: true;
+    title_l_Regular: true;
+    title_l_Bold: true;
+    caption: true;
+  }
+}
+
+declare module '@mui/material/Radio' {
+  interface RadioPropsSizeOverrides {
+    large: true;
+  }
+}
+
+const action = '#272A30';
+
+export const themeObject: ThemeOptions = {
+  palette: {
+    mode: 'light',
+    primary: {
+      main: primaryBlue[700],
+      light: primaryBlue[400],
+      dark: primaryBlue[900],
+      contrastText: '#FFFFFF',
+    },
+    secondary: {
+      main: secondaryBlueGray[700],
+      light: secondaryBlueGray[800],
+      dark: secondaryBlueGray[900],
+      contrastText: '#FFFFFF',
+    },
+    text: {
+      unfilled: 'rgba(0, 0, 0, 0.5)',
+    },
+    action: {
+      active: alpha(action, 0.4),
+      hover: alpha(action, 0.04),
+      selected: alpha(action, 0.08),
+      focus: alpha(action, 0.12),
+      disabled: alpha(action, 0.38),
+      disabledBackground: alpha(action, 0.08),
+    },
+    amber,
+    blue,
+    blueGrey,
+    brown,
+    common,
+    cyan,
+    deepOrange,
+    deepPurple,
+    green,
+    grey,
+    indigo,
+    lightBlue,
+    lightGreen,
+    lime,
+    orange,
+    pink,
+    primaryBlue,
+    purple,
+    red,
+    secondaryBlueGray,
+    teal,
+    yellow,
+  },
+  typography: {
+    body_sm_Regular: {
+      fontSize: '0.875rem',
+      fontWeight: 400,
+    },
+    body_sm_Bold: {
+      fontSize: '0.875rem',
+      fontWeight: 700,
+    },
+    body_m_Regular: {
+      fontSize: '1rem',
+      fontWeight: 400,
+    },
+    body_m_Bold: {
+      fontSize: '1rem',
+      fontWeight: 700,
+    },
+    title_sm_Regular: {
+      fontSize: '1.125rem',
+      fontWeight: 400,
+    },
+    title_sm_Bold: {
+      fontSize: '1.125rem',
+      fontWeight: 700,
+    },
+    title_m_Regular: {
+      fontSize: '1.25rem',
+      fontWeight: 400,
+    },
+    title_m_Bold: {
+      fontSize: '1.25rem',
+      fontWeight: 700,
+    },
+    title_l_Regular: {
+      fontSize: '1.5rem',
+      fontWeight: 400,
+    },
+    title_l_Bold: {
+      fontSize: '1.5rem',
+      fontWeight: 700,
+    },
+    caption: {
+      fontSize: '0.875rem',
+      fontWeight: 400,
+    },
+  },
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+      max: 1028,
+    },
+  },
+  components: {
+    MuiIcon: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[400] : '#FFFFFF',
+        }),
+      },
+    },
+    MuiAvatar: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.palette.mode === 'light' ? theme.palette.grey[400] : theme.palette.grey[600],
+        }),
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        head: ({ theme }) => ({
+          backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[50] : '#2a2a2a',
+          color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[600] : '#FFFFFF',
+          fontWeight: 400,
+          fontSize: '0.75rem',
+        }),
+      },
+    },
+    MuiTableHead: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          [`& .${tableCellClasses.head}`]: {
+            backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[200] : '#FFFFFF',
+            color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[600] : '#FFFFFF',
+            fontWeight: 400,
+            fontSize: '0.75rem',
+          },
+        }),
+      },
+    },
+    MuiSnackbarContent: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.palette.mode === 'light' ? '#212121' : '#FFFFFF',
+        }),
+      },
+    },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: ({ theme }) => ({
+          backgroundColor: theme.palette.mode === 'light' ? alpha('#323232', 0.9) : alpha('#616161', 0.9),
+        }),
+        arrow: ({ theme }) => ({
+          color: theme.palette.mode === 'light' ? alpha('#323232', 0.9) : alpha('#616161', 0.9),
+        }),
+      },
+    },
+    MuiBreadcrumbs: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          [`& .${typographyClasses.root}`]: {
+            color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[700] : '#FFFFFF',
+          },
+          [`& .${linkClasses.root}`]: {
+            color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[500] : '#FFFFFF',
+          },
+          [`& .${buttonBaseClasses.root} .${svgIconClasses.root}`]: {
+            fill: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[500] : '#FFFFFF',
+          },
+        }),
+        separator: ({ theme }) => ({
+          color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[500] : '#FFFFFF',
+        }),
+      },
+    },
+  },
+};
+
+export const darkThemeObject: ThemeOptions = {
+  ...themeObject,
+  palette: {
+    mode: 'dark',
+    primary: {
+      main: primaryBlue[200],
+      light: primaryBlue[400],
+      dark: primaryBlue[50],
+      contrastText: 'rgba(255, 255, 255, 0.87)',
+    },
+    secondary: {
+      main: secondaryBlueGray[200],
+      light: secondaryBlueGray[400],
+      dark: secondaryBlueGray[50],
+      contrastText: 'rgba(255, 255, 255, 0.87)',
+    },
+    error: {
+      main: red[500],
+      light: red[700],
+      dark: red[300],
+    },
+    warning: {
+      main: orange[400],
+      light: orange[700],
+      dark: orange[300],
+    },
+    info: {
+      main: lightBlue[400],
+      light: lightBlue[700],
+      dark: lightBlue[300],
+    },
+    success: {
+      main: green[400],
+      light: green[700],
+      dark: green[300],
+    },
+  },
+};
+
+export const theme = createTheme(themeObject);
+export const darkTheme = createTheme(darkThemeObject);

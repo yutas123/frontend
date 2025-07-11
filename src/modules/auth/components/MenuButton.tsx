@@ -1,14 +1,13 @@
 'use client';
 
-import { Login, Logout, Person } from '@mui/icons-material';
-import { Avatar, CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
+import { Login, Logout, Menu as MenuIcon, Person } from '@mui/icons-material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useState } from 'react';
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore';
 
-const SIZE = 32;
-const UserAvatar = () => {
+const MenuButton = () => {
   const router = useRouter();
   const { user, isAuthenticated, login, logout } = useAuthStore();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -27,7 +26,7 @@ const UserAvatar = () => {
   const handleLogin = async () => {
     await login();
     handleClose();
-    router.push('/property');
+    router.push('/propertys');
   };
 
   const handleLogout = () => {
@@ -37,17 +36,8 @@ const UserAvatar = () => {
 
   return (
     <>
-      <IconButton onClick={handleClick} sx={{ p: 0 }}>
-        <Avatar
-          sx={{
-            width: SIZE,
-            height: SIZE,
-            bgcolor: isAuthenticated ? 'primary.main' : 'grey.500',
-          }}
-          src={user?.avatar}
-        >
-          {user?.name ? user.name.charAt(0).toUpperCase() : <Person sx={{ fontSize: SIZE * 0.625 }} />}
-        </Avatar>
+      <IconButton key='menu' sx={{ color: 'common.white' }} onClick={handleClick}>
+        <MenuIcon />
       </IconButton>
       <Menu
         anchorEl={anchorEl}
@@ -91,4 +81,4 @@ const UserAvatar = () => {
   );
 };
 
-export default UserAvatar;
+export default MenuButton;
