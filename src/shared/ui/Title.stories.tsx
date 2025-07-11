@@ -30,12 +30,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Title: Story = {
   args: {
-    leftSlot: [
-      <InstanceSlot key='left-1' sx={{ minWidth: 80 }} />,
-    ],
-    centerSlot: [
-      <InstanceSlot key='center-1' sx={{ minWidth: 200, minHeight: 32 }} />,
-    ],
+    leftSlot: [<InstanceSlot key='left-1' sx={{ minWidth: 80 }} />],
+    centerSlot: [<InstanceSlot key='center-1' sx={{ minWidth: 200, minHeight: 32 }} />],
     rightSlot: [
       <InstanceSlot key='right-1' sx={{ minWidth: 60 }} />,
       <InstanceSlot key='right-2' sx={{ minWidth: 60 }} />,

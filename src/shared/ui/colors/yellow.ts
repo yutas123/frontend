@@ -12,7 +12,7 @@ const yellow = {
   A100: '#ffff8d',
   A200: '#ffff00',
   A400: '#ffea00',
-  A700: '#ffd600'
+  A700: '#ffd600',
 } as const;
 
 export default yellow;

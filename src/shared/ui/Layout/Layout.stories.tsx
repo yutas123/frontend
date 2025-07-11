@@ -76,28 +76,18 @@ const NavbarComponent = (args: Story['args']) => {
   const pathname = usePathname();
   const navbarItem = useMemo(() => {
     return [
-      <NavbarButton
-        key="search"
-        icon={<Search fontSize='small' />}
-        active={pathname === '/search'}
-        link='/search'
-      >
+      <NavbarButton key='search' icon={<Search fontSize='small' />} active={pathname === '/search'} link='/search'>
         横断検索
       </NavbarButton>,
       <NavbarButton
-        key="property"
+        key='property'
         icon={<Business fontSize='small' />}
         active={pathname === '/property'}
         link='/property'
       >
         物件一覧
       </NavbarButton>,
-      <NavbarButton
-        key="lease"
-        icon={<Person fontSize='small' />}
-        active={pathname === '/lease'}
-        link='/lease'
-      >
+      <NavbarButton key='lease' icon={<Person fontSize='small' />} active={pathname === '/lease'} link='/lease'>
         テナント一覧
       </NavbarButton>,
     ];
