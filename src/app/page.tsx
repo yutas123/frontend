@@ -1,7 +1,26 @@
+'use client';
+
 import Image from 'next/image';
+import React, { useState } from 'react';
+import { BasicInfoDialog } from '@/feature/basicInfoDialog/components/Dialog';
 import styles from './page.module.css';
 
 export default function Home() {
+  const [dialogOpen, setDialogOpen] = React.useState(true);
+  const [mode, setMode] = useState<'view' | 'edit' | null>('view');
+
+  // TODO：APIからデータを取得
+  const [data, setData] = React.useState({
+    propertyName: '新宿ビルディング',
+    projectName: '開発計画2025',
+    owner: '佐藤',
+    remarks: '備考なし',
+    source: 2,
+    status: 1,
+    dropReason: 3,
+    lastUpdated: new Date().toISOString(),
+  });
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -12,6 +31,22 @@ export default function Home() {
           </li>
           <li>Save and see your changes instantly.</li>
         </ol>
+
+        <BasicInfoDialog
+          open={dialogOpen}
+          mode={mode}
+          data={data}
+          onClose={() => setDialogOpen(false)}
+          onEdit={() => setMode('edit')}
+          onCancelEdit={() => setMode('view')}
+          onSave={(updated) => {
+            setData({
+              ...updated,
+              lastUpdated: new Date().toISOString(),
+            });
+            setMode('view');
+          }}
+        />
 
         <div className={styles.ctas}>
           <a
