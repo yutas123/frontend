@@ -12,30 +12,11 @@ import {
   Paper 
 } from '@mui/material';
 
-// LV02: Material-UI導入版 - HTMLテーブルをMaterial-UIに置き換え
-export default function PropertysPage() {
-  // ハードコードされた物件データ（3件のみ）
-  const properties = [
-    {
-      id: '1',
-      name: '三井物産ビル',
-      primaryUse: '住宅',
-      personInCharge: '田中ゆうき'
-    },
-    {
-      id: '2',
-      name: '大手町パークビル',
-      primaryUse: '事務所',
-      personInCharge: '五十嵐な'
-    },
-    {
-      id: '3',
-      name: '大手町ビル',
-      primaryUse: '倉庫・工場',
-      personInCharge: '田中ゆうき'
-    }
-  ];
+// LV03: データ分離とTypeScript - 型定義と外部データファイル使用
+import type { Property } from '@/feature/property/types/property-lv03';
+import { properties } from '@/feature/property/data/mockData-lv03';
 
+export default function PropertysPage() {
   return (
     <Box sx={{ p: 3, maxWidth: 1200, mx: 'auto' }}>
       <Typography 
@@ -58,15 +39,24 @@ export default function PropertysPage() {
                 物件名
               </TableCell>
               <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                プロジェクト名
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
                 主要用途
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                所在地
               </TableCell>
               <TableCell sx={{ fontWeight: 600, color: '#666' }}>
                 担当者名
               </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                ステータス
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {properties.map((property) => (
+            {properties.map((property: Property) => (
               <TableRow 
                 key={property.id}
                 sx={{ 
@@ -76,8 +66,11 @@ export default function PropertysPage() {
                 }}
               >
                 <TableCell>{property.name}</TableCell>
+                <TableCell>{property.projectName}</TableCell>
                 <TableCell>{property.primaryUse}</TableCell>
+                <TableCell>{property.location}</TableCell>
                 <TableCell>{property.personInCharge}</TableCell>
+                <TableCell>{property.status}</TableCell>
               </TableRow>
             ))}
           </TableBody>
