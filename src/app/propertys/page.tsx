@@ -9,12 +9,44 @@ import {
   TableContainer, 
   TableHead, 
   TableRow, 
-  Paper 
+  Paper,
+  Chip
 } from '@mui/material';
+import type React from 'react';
 
-// LV03: データ分離とTypeScript - 型定義と外部データファイル使用
-import type { Property } from '@/feature/property/types/property-lv03';
-import { properties } from '@/feature/property/data/mockData-lv03';
+// LV04: ステータス表示とフォーマット - Chipコンポーネントと日付フォーマット
+import type { Property } from '@/feature/property/types/property-lv04';
+import { properties } from '@/feature/property/data/mockData-lv04';
+
+// 日付フォーマット関数
+const formatDate = (dateString: string): string => {
+  if (!dateString || dateString === '-') return '-';
+  return dateString;
+};
+
+// ステータス表示用のフォーマット関数
+const formatStatus = (status: Property['status']): React.ReactNode => {
+  const statusMap: Record<
+    Property['status'], 
+    { label: string; color: 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' }
+  > = {
+    pending: { label: '保有中', color: 'info' },
+    reviewing: { label: '検討中', color: 'warning' },
+    approved: { label: '承認済', color: 'success' },
+    rejected: { label: '却下', color: 'error' },
+    sold: { label: '売却済', color: 'success' },
+  };
+
+  const statusInfo = statusMap[status];
+  return (
+    <Chip 
+      label={statusInfo.label} 
+      color={statusInfo.color} 
+      size="small" 
+      variant="outlined" 
+    />
+  );
+};
 
 export default function PropertysPage() {
   return (
@@ -53,6 +85,12 @@ export default function PropertysPage() {
               <TableCell sx={{ fontWeight: 600, color: '#666' }}>
                 ステータス
               </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                検討開始日
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: '#666' }}>
+                購入日
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -70,7 +108,9 @@ export default function PropertysPage() {
                 <TableCell>{property.primaryUse}</TableCell>
                 <TableCell>{property.location}</TableCell>
                 <TableCell>{property.personInCharge}</TableCell>
-                <TableCell>{property.status}</TableCell>
+                <TableCell>{formatStatus(property.status)}</TableCell>
+                <TableCell>{formatDate(property.studyStartDate)}</TableCell>
+                <TableCell>{formatDate(property.purchaseDate)}</TableCell>
               </TableRow>
             ))}
           </TableBody>
