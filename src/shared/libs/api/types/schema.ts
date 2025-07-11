@@ -4,85 +4,728 @@
  */
 
 export interface paths {
-  '/properties': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/properties/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 物件検索
+         * @description 指定された条件で物件を検索します。
+         */
+        get: operations["PropertyController_searchProperties"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /**
-     * Get list of properties
-     * @description Retrieve a list of all available properties
-     */
-    get: operations['getProperties'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/api/v1/properties/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 物件詳細取得
+         * @description 指定されたIDの物件詳細を取得します。
+         */
+        get: operations["PropertyController_getProperty"];
+        /**
+         * 物件更新
+         * @description 指定されたIDの物件情報を更新します。
+         */
+        put: operations["PropertyController_updateProperty"];
+        post?: never;
+        /**
+         * 物件削除
+         * @description 指定されたIDの物件を論理削除します。
+         */
+        delete: operations["PropertyController_deleteProperty"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/properties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 物件登録
+         * @description 名前を指定して新しい物件を登録します。
+         */
+        post: operations["PropertyController_createProperty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/import/{propertyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 書類解析結果取込
+         * @description 指定された物件の書類解析結果を取り込みます。
+         */
+        post: operations["AnalysisController_importAnalysis"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{documentId}/rename": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * 書類リネーム
+         * @description 指定されたIDの書類のファイル名を変更します。
+         */
+        put: operations["DocumentController_renameDocument"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    Property: {
-      /**
-       * @description Display name of the property
-       * @example 物件A
-       */
-      label: string;
-      /**
-       * @description Unique identifier for the property
-       * @example property-a
-       */
-      value: string;
+    schemas: {
+        PropertySummaryResponse: {
+            /**
+             * @description 物件ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            id: string;
+            /**
+             * @description 物件名
+             * @example タワーマンション東京
+             */
+            name: string;
+            /**
+             * @description 物件ステータス
+             * @example available
+             */
+            status: string;
+            /**
+             * @description 取得ルート
+             * @example BANK
+             */
+            acquisitionRoute: string;
+            /**
+             * @description 備考
+             * @example 特別な取引条件あり
+             */
+            note?: string;
+            /**
+             * Format: date-time
+             * @description 作成日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            createdAt: string;
+        };
+        SearchPropertyResponse: {
+            /** @description 物件リスト */
+            items: components["schemas"]["PropertySummaryResponse"][];
+            /**
+             * @description 総件数
+             * @example 150
+             */
+            total: number;
+            /**
+             * @description 現在のページ番号
+             * @example 1
+             */
+            page: number;
+            /**
+             * @description 1ページあたりの件数
+             * @example 20
+             */
+            limit: number;
+            /**
+             * @description 総ページ数
+             * @example 8
+             */
+            totalPages: number;
+            /**
+             * @description 次のページがあるかどうか
+             * @example true
+             */
+            hasNext: boolean;
+            /**
+             * @description 前のページがあるかどうか
+             * @example false
+             */
+            hasPrevious: boolean;
+        };
+        GetPropertyResponse: {
+            /**
+             * @description 物件ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            id: string;
+            /**
+             * @description テナントID
+             * @example tenant-123
+             */
+            tenantId: string;
+            /**
+             * @description 物件名
+             * @example タワーマンション東京
+             */
+            name: string;
+            /**
+             * @description 物件ステータス
+             * @example available
+             * @enum {string}
+             */
+            status: "available" | "pending" | "sold" | "rented";
+            /**
+             * @description 取得ルート
+             * @example BANK
+             * @enum {string}
+             */
+            acquisitionRoute: "BANK";
+            /**
+             * Format: date-time
+             * @description 評価開始日
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            evaluationStart?: string;
+            /**
+             * Format: date-time
+             * @description 取引期限
+             * @example 2024-12-31T00:00:00.000Z
+             */
+            dealDeadline?: string;
+            /**
+             * Format: date-time
+             * @description 購入日
+             * @example 2024-06-15T00:00:00.000Z
+             */
+            purchaseDate?: string;
+            /**
+             * @description 取下理由
+             * @example 価格条件不一致
+             */
+            dropReason?: string;
+            /**
+             * @description 備考
+             * @example 特別な取引条件あり
+             */
+            note?: string;
+            /**
+             * Format: date-time
+             * @description 削除日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            deletedAt?: string;
+            /**
+             * Format: date-time
+             * @description 作成日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description 更新日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            updatedAt?: string;
+            /**
+             * @description 作成者タイプ
+             * @example USER
+             */
+            createdByType: string;
+            /**
+             * @description 作成者
+             * @example user-123
+             */
+            createdBy: string;
+            /**
+             * @description 更新者タイプ
+             * @example USER
+             */
+            updatedByType: string;
+            /**
+             * @description 更新者
+             * @example user-456
+             */
+            updatedBy: string;
+            /**
+             * @description 住所
+             * @example 東京都港区六本木1-1-1
+             */
+            location?: string;
+        };
+        CreatePropertyRequest: {
+            /**
+             * @description 物件名
+             * @example 新宿タワーマンション
+             */
+            name: string;
+            /**
+             * @description 物件ステータス
+             * @example available
+             * @enum {string}
+             */
+            status?: "available" | "pending" | "sold" | "rented";
+            /**
+             * @description 取得ルート
+             * @example BANK
+             * @enum {string}
+             */
+            acquisitionRoute?: "BANK";
+            /**
+             * @description 評価開始日
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            evaluationStart?: string;
+            /**
+             * @description 取引期限
+             * @example 2024-12-31T00:00:00.000Z
+             */
+            dealDeadline?: string;
+            /**
+             * @description 購入日
+             * @example 2024-06-15T00:00:00.000Z
+             */
+            purchaseDate?: string;
+            /**
+             * @description 取下理由
+             * @example 価格条件不一致
+             */
+            dropReason?: string;
+            /**
+             * @description 備考
+             * @example 特別な取引条件あり
+             */
+            note?: string;
+        };
+        UpdatePropertyRequest: {
+            /**
+             * @description 物件名
+             * @example 新宿タワーマンション
+             */
+            name?: string;
+            /**
+             * @description 物件ステータス
+             * @example available
+             * @enum {string}
+             */
+            status?: "available" | "pending" | "sold" | "rented";
+            /**
+             * @description 取得ルート
+             * @example BANK
+             * @enum {string}
+             */
+            acquisitionRoute?: "BANK";
+            /**
+             * @description 備考
+             * @example 特別な取引条件あり
+             */
+            note?: string;
+        };
+        RenameDocumentRequest: {
+            /**
+             * @description 新しいファイル名
+             * @example renamed-document.pdf
+             */
+            fileName: string;
+        };
+        GetDocumentResponse: {
+            /**
+             * @description 書類ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            id: string;
+            /**
+             * @description 物件ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            propertyId: string;
+            /**
+             * @description テナントID
+             * @example tenant-123
+             */
+            tenantId: string;
+            /**
+             * @description ファイル名
+             * @example document.pdf
+             */
+            fileName: string;
+            /**
+             * @description ファイルパス
+             * @example /uploads/documents/document.pdf
+             */
+            filePath: string;
+            /**
+             * @description 備考
+             * @example 重要な契約書類
+             */
+            note: string;
+            /**
+             * Format: date-time
+             * @description 作成日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description 更新日時
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            updatedAt: string;
+        };
     };
-    Error: {
-      /**
-       * @description Error message
-       * @example プロパティの取得に失敗しました
-       */
-      message: string;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  getProperties: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    PropertyController_searchProperties: {
+        parameters: {
+            query?: {
+                /** @description 物件名での検索 */
+                name?: string;
+                /** @description 物件ステータス */
+                status?: "available" | "pending" | "sold" | "rented";
+                /** @description 取得ルート */
+                acquisitionRoute?: "BANK";
+                /** @description ページ番号（1から開始） */
+                page?: number;
+                /** @description 1ページあたりの件数 */
+                limit?: number;
+            };
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 検索結果 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchPropertyResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    PropertyController_getProperty: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path: {
+                /** @description 物件ID */
+                id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['Property'][];
+        requestBody?: never;
+        responses: {
+            /** @description 物件詳細 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetPropertyResponse"];
+                };
+            };
+            /** @description 物件が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-      };
-      /** @description Internal server error */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Error'];
-        };
-      };
     };
-  };
+    PropertyController_updateProperty: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path: {
+                /** @description 物件ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePropertyRequest"];
+            };
+        };
+        responses: {
+            /** @description 物件が正常に更新されました */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetPropertyResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 物件が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PropertyController_deleteProperty: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path: {
+                /** @description 物件ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 物件が正常に削除されました */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 物件が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PropertyController_createProperty: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePropertyRequest"];
+            };
+        };
+        responses: {
+            /** @description 物件が正常に登録されました */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetPropertyResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AnalysisController_importAnalysis: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path: {
+                /** @description 物件ID */
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 解析結果が正常に取り込まれました */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DocumentController_renameDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path: {
+                documentId: string;
+                /** @description 書類ID */
+                id: unknown;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameDocumentRequest"];
+            };
+        };
+        responses: {
+            /** @description 書類が正常にリネームされました */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetDocumentResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 書類が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
 }
