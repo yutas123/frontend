@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
 import { Layout as LayoutComponent } from '@/shared/ui/Layout';
 import { Navbar } from '@/shared/ui/Navbar';
+import { NavbarButton } from '@/shared/ui/Navbar/Button';
 
 const meta: Meta<typeof LayoutComponent> = {
   title: 'UI/Layout',
@@ -75,29 +76,25 @@ const NavbarComponent = (args: Story['args']) => {
   const pathname = usePathname();
   const navbarItem = useMemo(() => {
     return [
-      {
-        title: '横断検索',
-        icon: <Search fontSize='small' />,
-        active: pathname === '/search',
-        link: '/search',
-      },
-      {
-        title: '物件一覧',
-        icon: <Business fontSize='small' />,
-        active: pathname === '/property',
-        link: '/property',
-      },
-      {
-        title: 'テナント一覧',
-        icon: <Person fontSize='small' />,
-        active: pathname === '/lease',
-        link: '/lease',
-      },
+      <NavbarButton key='search' icon={<Search fontSize='small' />} active={pathname === '/search'} link='/search'>
+        横断検索
+      </NavbarButton>,
+      <NavbarButton
+        key='property'
+        icon={<Business fontSize='small' />}
+        active={pathname === '/property'}
+        link='/property'
+      >
+        物件一覧
+      </NavbarButton>,
+      <NavbarButton key='lease' icon={<Person fontSize='small' />} active={pathname === '/lease'} link='/lease'>
+        テナント一覧
+      </NavbarButton>,
     ];
   }, [pathname]);
 
   return (
-    <LayoutComponent {...args} navbar={<Navbar navbarItem={navbarItem} />}>
+    <LayoutComponent {...args} navbar={<Navbar navbarItem={navbarItem} logo={<span>LOGO</span>} toolbar={[]} />}>
       <SampleContent />
     </LayoutComponent>
   );
