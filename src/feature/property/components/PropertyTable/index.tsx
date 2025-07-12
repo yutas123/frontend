@@ -3,7 +3,7 @@
 import { Box, Button, Chip } from '@mui/material';
 import type React from 'react';
 import { DataTable } from '@/shared/ui/DataTable';
-import { Pagination } from '@/shared/ui/Pagination';
+import { Pagination } from '../Pagination';
 import { usePropertyFilter } from '../../hooks/usePropertyFilter';
 import type { Property, PropertyFilter, PropertyTableColumn, PropertyTableProps } from '../../types/property';
 import { FilterDrawer } from '../FilterDrawer';
