@@ -14,8 +14,13 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import dayjs from 'dayjs';
+import 'dayjs/locale/ja';
 import { useEffect, useState } from 'react';
-import type { FilterDrawerProps, PropertyFilter } from '../../types/property';
+import type { FilterDrawerProps, Property, PropertyFilter } from '../../types/property';
 
 const PRIMARY_USES = ['住宅', '事務所', '物流', '商業', 'ホテル・旅館', '公共施設', '複合', 'その他'];
 const INFORMATION_SOURCES = ['直接', '社内', '仲介'];
@@ -41,6 +46,22 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
 
   const handleDateChange = (field: keyof PropertyFilter, value: string) => {
     setLocalFilter((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleDatePickerChange = (field: keyof PropertyFilter, value: dayjs.Dayjs | null) => {
+    const formattedDate = value ? value.format('YYYY/M/D') : '';
+    setLocalFilter((prev) => ({ ...prev, [field]: formattedDate }));
+  };
+
+  const parseDate = (dateString: string | undefined): dayjs.Dayjs | null => {
+    if (!dateString) return null;
+    try {
+      // YYYY/M/D または YYYY/MM/DD 形式をサポート
+      const parsed = dayjs(dateString, 'YYYY/M/D');
+      return parsed.isValid() ? parsed : null;
+    } catch {
+      return null;
+    }
   };
 
   const handleTagAdd = (tag: string) => {
@@ -151,7 +172,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                 key={status}
                 control={
                   <Checkbox
-                    checked={localFilter.statuses?.includes(status as any) || false}
+                    checked={localFilter.statuses?.includes(status as Property['status']) || false}
                     onChange={(e) => handleCheckboxChange('statuses', status, e.target.checked)}
                     sx={{ color: 'white', '&.Mui-checked': { color: 'primary.main' } }}
                   />
@@ -194,81 +215,67 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
           <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             検討開始日
           </Typography>
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <TextField
-              size='small'
-              placeholder='YYYY/M/D'
-              value={localFilter.studyStartDateFrom || ''}
-              onChange={(e) => handleDateChange('studyStartDateFrom', e.target.value)}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'grey.600' },
-                  '&:hover fieldset': { borderColor: 'grey.500' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-                },
-                '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-              }}
-            />
-            <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
-            <TextField
-              size='small'
-              placeholder='YYYY/M/D'
-              value={localFilter.studyStartDateTo || ''}
-              onChange={(e) => handleDateChange('studyStartDateTo', e.target.value)}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'grey.600' },
-                  '&:hover fieldset': { borderColor: 'grey.500' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-                },
-                '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-              }}
-            />
-          </Box>
+          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+              <DatePicker
+                value={parseDate(localFilter.studyStartDateFrom)}
+                onChange={(value) => handleDatePickerChange('studyStartDateFrom', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+              <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
+              <DatePicker
+                value={parseDate(localFilter.studyStartDateTo)}
+                onChange={(value) => handleDatePickerChange('studyStartDateTo', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+            </Box>
+          </LocalizationProvider>
         </Box>
-
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
 
         {/* 購入日 */}
         <Box sx={{ mb: 3 }}>
           <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
             購入日
           </Typography>
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <TextField
-              size='small'
-              placeholder='YYYY/M/D'
-              value={localFilter.purchaseDateFrom || ''}
-              onChange={(e) => handleDateChange('purchaseDateFrom', e.target.value)}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'grey.600' },
-                  '&:hover fieldset': { borderColor: 'grey.500' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-                },
-                '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-              }}
-            />
-            <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
-            <TextField
-              size='small'
-              placeholder='YYYY/M/D'
-              value={localFilter.purchaseDateTo || ''}
-              onChange={(e) => handleDateChange('purchaseDateTo', e.target.value)}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'grey.600' },
-                  '&:hover fieldset': { borderColor: 'grey.500' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-                },
-                '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-              }}
-            />
-          </Box>
+          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+              <DatePicker
+                value={parseDate(localFilter.purchaseDateFrom)}
+                onChange={(value) => handleDatePickerChange('purchaseDateFrom', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+              <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
+              <DatePicker
+                value={parseDate(localFilter.purchaseDateTo)}
+                onChange={(value) => handleDatePickerChange('purchaseDateTo', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+            </Box>
+          </LocalizationProvider>
         </Box>
 
         <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
@@ -284,15 +291,6 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
             value={localFilter.otherItems || ''}
             onChange={(e) => handleDateChange('otherItems', e.target.value)}
             fullWidth
-            sx={{
-              '& .MuiOutlinedInput-root': {
-                color: 'white',
-                '& fieldset': { borderColor: 'grey.600' },
-                '&:hover fieldset': { borderColor: 'grey.500' },
-                '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-              },
-              '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-            }}
           />
         </Box>
 
