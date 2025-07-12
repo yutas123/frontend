@@ -157,6 +157,14 @@ export function PropertyTable({
         >
           ☰
         </Button>
+        {onPageChange && (
+          <Pagination
+            currentPage={currentPage}
+            totalCount={totalCount}
+            pageSize={pageSize}
+            onPageChange={onPageChange}
+          />
+        )}
       </Box>
       <DataTable
         columns={propertyTableColumns}
@@ -167,9 +175,6 @@ export function PropertyTable({
         sortDirection={sortDirection}
         emptyMessage='物件データが見つかりません'
       />
-      {onPageChange && (
-        <Pagination currentPage={currentPage} totalCount={totalCount} pageSize={pageSize} onPageChange={onPageChange} />
-      )}
       <FilterDrawer
         open={isDrawerOpen}
         onClose={closeDrawer}
