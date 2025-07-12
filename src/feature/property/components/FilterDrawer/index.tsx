@@ -95,27 +95,19 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
       anchor='left'
       open={open}
       onClose={onClose}
-      PaperProps={{
-        sx: {
-          width: 300,
-          bgcolor: 'grey.900',
-          color: 'white',
-          p: 2,
-        },
-      }}
     >
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-        <Typography variant='h6' sx={{ color: 'white' }}>
+      <Box>
+        <Typography variant='h6'>
           絞り込み検索
         </Typography>
-        <IconButton onClick={onClose} sx={{ color: 'white' }}>
+        <IconButton onClick={onClose}>
           <CloseIcon />
         </IconButton>
       </Box>
 
-      <Box sx={{ maxHeight: 'calc(100vh - 150px)', overflowY: 'auto' }}>
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+      <Box>
+        <Box>
+          <Typography variant='subtitle2'>
             主要用途
           </Typography>
           <FormGroup>
@@ -126,20 +118,18 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.primaryUses?.includes(use) || false}
                     onChange={(e) => handleCheckboxChange('primaryUses', use, e.target.checked)}
-                    sx={{ color: 'white', '&.Mui-checked': { color: 'primary.main' } }}
                   />
                 }
                 label={use}
-                sx={{ color: 'white' }}
               />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
+        <Divider />
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box>
+          <Typography variant='subtitle2'>
             情報入手ルート
           </Typography>
           <FormGroup>
@@ -150,20 +140,18 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.informationSources?.includes(source) || false}
                     onChange={(e) => handleCheckboxChange('informationSources', source, e.target.checked)}
-                    sx={{ color: 'white', '&.Mui-checked': { color: 'primary.main' } }}
                   />
                 }
                 label={source}
-                sx={{ color: 'white' }}
               />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
+        <Divider  />
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box >
+          <Typography variant='subtitle2' >
             ステータス
           </Typography>
           <FormGroup>
@@ -174,20 +162,18 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.statuses?.includes(status as Property['status']) || false}
                     onChange={(e) => handleCheckboxChange('statuses', status, e.target.checked)}
-                    sx={{ color: 'white', '&.Mui-checked': { color: 'primary.main' } }}
-                  />
+                                      />
                 }
                 label={status}
-                sx={{ color: 'white' }}
-              />
+                              />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
+        <Divider  />
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box >
+          <Typography variant='subtitle2' >
             ドロップ理由
           </Typography>
           <FormGroup>
@@ -198,25 +184,23 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.dropReasons?.includes(reason) || false}
                     onChange={(e) => handleCheckboxChange('dropReasons', reason, e.target.checked)}
-                    sx={{ color: 'white', '&.Mui-checked': { color: 'primary.main' } }}
-                  />
+                                      />
                 }
                 label={reason}
-                sx={{ color: 'white' }}
-              />
+                              />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
+        <Divider  />
 
         {/* 検討開始日 */}
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box >
+          <Typography variant='subtitle2' >
             検討開始日
           </Typography>
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Box >
               <DatePicker
                 value={parseDate(localFilter.studyStartDateFrom)}
                 onChange={(value) => handleDatePickerChange('studyStartDateFrom', value)}
@@ -228,7 +212,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   },
                 }}
               />
-              <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
+              <Typography >~</Typography>
               <DatePicker
                 value={parseDate(localFilter.studyStartDateTo)}
                 onChange={(value) => handleDatePickerChange('studyStartDateTo', value)}
@@ -245,12 +229,12 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
         </Box>
 
         {/* 購入日 */}
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box >
+          <Typography variant='subtitle2' >
             購入日
           </Typography>
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Box >
               <DatePicker
                 value={parseDate(localFilter.purchaseDateFrom)}
                 onChange={(value) => handleDatePickerChange('purchaseDateFrom', value)}
@@ -262,7 +246,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   },
                 }}
               />
-              <Typography sx={{ color: 'white', mx: 1 }}>~</Typography>
+              <Typography >~</Typography>
               <DatePicker
                 value={parseDate(localFilter.purchaseDateTo)}
                 onChange={(value) => handleDatePickerChange('purchaseDateTo', value)}
@@ -278,11 +262,11 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
           </LocalizationProvider>
         </Box>
 
-        <Divider sx={{ bgcolor: 'grey.700', my: 2 }} />
+        <Divider  />
 
         {/* その他の項目 */}
-        <Box sx={{ mb: 3 }}>
-          <Typography variant='subtitle2' sx={{ mb: 1, color: 'white' }}>
+        <Box >
+          <Typography variant='subtitle2' >
             その他の項目
           </Typography>
           <TextField
@@ -295,8 +279,8 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
         </Box>
 
         {/* タグ */}
-        <Box sx={{ mb: 3 }}>
-          <Box sx={{ display: 'flex', gap: 1, mb: 1, flexWrap: 'wrap' }}>
+        <Box >
+          <Box >
             {localFilter.tags?.map((tag) => (
               <Chip
                 key={tag}
@@ -304,11 +288,10 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                 onDelete={() => handleTagRemove(tag)}
                 size='small'
                 variant='outlined'
-                sx={{ color: 'white', borderColor: 'grey.600' }}
-              />
+                              />
             ))}
           </Box>
-          <Box sx={{ display: 'flex', gap: 1 }}>
+          <Box >
             <TextField
               size='small'
               placeholder='タグを追加'
@@ -319,23 +302,12 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   handleTagAdd(tagInput);
                 }
               }}
-              sx={{
-                flex: 1,
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'grey.600' },
-                  '&:hover fieldset': { borderColor: 'grey.500' },
-                  '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-                },
-                '& .MuiInputBase-input::placeholder': { color: 'grey.400' },
-              }}
             />
             <Button
               variant='outlined'
               size='small'
               onClick={() => handleTagAdd(tagInput)}
-              sx={{ color: 'white', borderColor: 'grey.600' }}
-            >
+                          >
               追加
             </Button>
           </Box>
@@ -343,11 +315,11 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
       </Box>
 
       {/* ボタン */}
-      <Box sx={{ display: 'flex', gap: 1, mt: 'auto', pt: 2 }}>
-        <Button variant='outlined' onClick={handleClear} sx={{ flex: 1, color: 'white', borderColor: 'grey.600' }}>
+      <Box>
+        <Button variant='outlined' onClick={handleClear}>
           クリア
         </Button>
-        <Button variant='contained' onClick={handleApply} sx={{ flex: 1 }}>
+        <Button variant='contained' onClick={handleApply}>
           絞り込む
         </Button>
       </Box>
