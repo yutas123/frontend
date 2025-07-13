@@ -1,6 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
+import TableWrapper from '@/feature/documents/components/TableWrapper';
 
 /**
  * 書類一覧画面
@@ -15,6 +16,7 @@ export default function PropertyDocumentsPage() {
     <div>
       <h1>書類一覧</h1>
       <p>物件ID: {propertyId}</p>
+      <TableWrapper />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { createContext, useContext, useRef } from 'react';
 import { type StoreApi, useStore } from 'zustand';
-import { createSelectionStore, type SelectionState } from '../store/useSelectionStore';
+import { createSelectionStore, type SelectionState } from '../stores/useSelectionStore';
 
 type SelectionStoreType = StoreApi<SelectionState>;
 
@@ -9,7 +9,7 @@ const SelectionStoreContext = createContext<SelectionStoreType | null>(null);
 export const SelectionProvider = ({ children }: { children: React.ReactNode }) => {
   const storeRef = useRef<SelectionStoreType | null>(null);
   if (!storeRef.current) {
-    storeRef.current = createSelectionStore(); // Make sure this is stable
+    storeRef.current = createSelectionStore();
   }
 
   return <SelectionStoreContext.Provider value={storeRef.current}>{children}</SelectionStoreContext.Provider>;
@@ -22,11 +22,8 @@ export const useSelection = <T,>(selector: (state: SelectionState) => T): T => {
 };
 
 export const useSelectionActions = () => {
-  const toggleId = useSelection((s) => s.toggleId);
-  const isAllSelected = useSelection((s) => s.isAllSelected);
-  const setSelectedIds = useSelection((s) => s.setSelectedIds);
-  const clear = useSelection((s) => s.clear);
   const selectedIds = useSelection((s) => s.selectedIds);
+  const setSelectedIds = useSelection((s) => s.setSelectedIds);
 
-  return { toggleId, selectedIds, isAllSelected, setSelectedIds, clear };
+  return { selectedIds, setSelectedIds };
 };
