@@ -20,8 +20,8 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
             padding: theme.spacing(2.5, 3),
           })}
         >
-          <Typography variant='body_m_Bold'>物件登録が完了しました</Typography>
-          <Typography variant='body_m_Regular' align='center'>
+          <Typography variant='body_md_bold'>物件登録が完了しました</Typography>
+          <Typography variant='body_md_regular' align='center'>
             解析書類がある場合、続けて書類をアップロードできます。アップロードをしますか？
           </Typography>
         </Stack>
