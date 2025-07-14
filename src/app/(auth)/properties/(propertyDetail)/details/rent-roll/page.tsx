@@ -1,7 +1,7 @@
-import RentRoll from '@/feature/propertiesDeatils/components/RentRoll';
+import RentrollTable from '@/feature/propertiesDetails/components/columnMapTable/RentrollTable';
 
 const RentRollPage = () => {
-  return <RentRoll />;
+  return <RentrollTable />;
 };
 
 export default RentRollPage;
