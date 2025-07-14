@@ -1,5 +1,5 @@
 import { Person } from '@mui/icons-material';
-import { Button, type ButtonProps } from '@mui/material';
+import { Button, type ButtonProps, buttonClasses } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import type React from 'react';
 
@@ -24,7 +24,8 @@ export const NavbarButton: React.FC<NavButtonProps> = ({
       startIcon={icon}
       sx={{
         color: 'common.white',
-        padding: '8px 18px 8px 22px',
+        px: (theme) => theme.spacing(2.25),
+        py: (theme) => theme.spacing(1),
         borderRadius: '0px',
         backgroundColor: active ? 'primary.main' : 'transparent',
         '&:hover': {
@@ -33,7 +34,7 @@ export const NavbarButton: React.FC<NavButtonProps> = ({
         '&:active': {
           backgroundColor: active ? 'primary.dark' : 'grey.700',
         },
-        '&.Mui-disabled': {
+        [`&.${buttonClasses.disabled}`]: {
           backgroundColor: 'action.disabledBackground',
           color: 'action.disabled',
         },

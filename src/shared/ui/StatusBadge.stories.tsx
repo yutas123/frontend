@@ -8,29 +8,12 @@ const meta: Meta<StatusBadgeProps> = {
   ...createUIComponentMeta('statusBadge'),
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: { type: 'select' },
-      options: ['filled', 'outlined'],
-      description: 'バッジの種類',
-      table: {
-        type: { summary: 'StatusBadgeVariant' },
-        defaultValue: { summary: 'filled' },
-      },
-    },
     text: {
       control: { type: 'text' },
       description: 'バッジのテキスト',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Badge' },
-      },
-    },
-    showIcon: {
-      control: { type: 'boolean' },
-      description: 'アイコンの表示',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'true' },
+        defaultValue: { summary: '' },
       },
     },
     size: {
@@ -40,6 +23,15 @@ const meta: Meta<StatusBadgeProps> = {
       table: {
         type: { summary: 'StatusBadgeSize' },
         defaultValue: { summary: 'medium' },
+      },
+    },
+    color: {
+      control: { type: 'select' },
+      options: ['default', 'blue', 'grey'],
+      description: 'バッジの色',
+      table: {
+        type: { summary: 'StatusBadgeColor' },
+        defaultValue: { summary: 'default' },
       },
     },
   },
@@ -52,9 +44,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     text: 'Badge',
-    showIcon: true,
     size: 'medium',
-    variant: 'filled',
+    color: 'default',
   },
   render: (args) => <StatusBadge {...args} />,
 };
