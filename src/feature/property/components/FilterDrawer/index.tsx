@@ -1,0 +1,314 @@
+'use client';
+
+import { Close as CloseIcon } from '@mui/icons-material';
+import {
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  Divider,
+  Drawer,
+  FormControlLabel,
+  FormGroup,
+  IconButton,
+  TextField,
+  Typography,
+} from '@mui/material';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import dayjs from 'dayjs';
+import 'dayjs/locale/ja';
+import { useEffect, useState } from 'react';
+import type { FilterDrawerProps, Property, PropertyFilter } from '../../types/property';
+
+const PRIMARY_USES = ['住宅', '事務所', '物流', '商業', 'ホテル・旅館', '公共施設', '複合', 'その他'];
+const INFORMATION_SOURCES = ['直接', '社内', '仲介'];
+const STATUSES = ['保有中', '検討中', '検討断念', '売却済'];
+const DROP_REASONS = ['価格', '立地', '他決', 'その他'];
+
+export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, currentFilter }: FilterDrawerProps) {
+  const [localFilter, setLocalFilter] = useState<PropertyFilter>(currentFilter);
+  const [tagInput, setTagInput] = useState('');
+
+  useEffect(() => {
+    setLocalFilter(currentFilter);
+  }, [currentFilter]);
+
+  const handleCheckboxChange = (key: keyof PropertyFilter, value: string, checked: boolean) => {
+    setLocalFilter((prev) => {
+      const currentArray = (prev[key] as string[]) || [];
+      const newArray = checked ? [...currentArray, value] : currentArray.filter((item) => item !== value);
+
+      return { ...prev, [key]: newArray };
+    });
+  };
+
+  const handleDateChange = (field: keyof PropertyFilter, value: string) => {
+    setLocalFilter((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleDatePickerChange = (field: keyof PropertyFilter, value: dayjs.Dayjs | null) => {
+    const formattedDate = value ? value.format('YYYY/M/D') : '';
+    setLocalFilter((prev) => ({ ...prev, [field]: formattedDate }));
+  };
+
+  const parseDate = (dateString: string | undefined): dayjs.Dayjs | null => {
+    if (!dateString) return null;
+    try {
+      // YYYY/M/D または YYYY/MM/DD 形式をサポート
+      const parsed = dayjs(dateString, 'YYYY/M/D');
+      return parsed.isValid() ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const handleTagAdd = (tag: string) => {
+    if (tag && !localFilter.tags?.includes(tag)) {
+      setLocalFilter((prev) => ({
+        ...prev,
+        tags: [...(prev.tags || []), tag],
+      }));
+    }
+    setTagInput('');
+  };
+
+  const handleTagRemove = (tagToRemove: string) => {
+    setLocalFilter((prev) => ({
+      ...prev,
+      tags: prev.tags?.filter((tag) => tag !== tagToRemove) || [],
+    }));
+  };
+
+  const handleApply = () => {
+    onApplyFilter(localFilter);
+  };
+
+  const handleClear = () => {
+    setLocalFilter({});
+    onClearFilter();
+  };
+
+  return (
+    <Drawer
+      anchor='left'
+      open={open}
+      onClose={onClose}
+    >
+      <Box>
+        <Typography variant='h6'>
+          絞り込み検索
+        </Typography>
+        <IconButton onClick={onClose}>
+          <CloseIcon />
+        </IconButton>
+      </Box>
+
+      <Box>
+        <Box>
+          <Typography variant='subtitle2'>
+            主要用途
+          </Typography>
+          <FormGroup>
+            {PRIMARY_USES.map((use) => (
+              <FormControlLabel
+                key={use}
+                control={
+                  <Checkbox
+                    checked={localFilter.primaryUses?.includes(use) || false}
+                    onChange={(e) => handleCheckboxChange('primaryUses', use, e.target.checked)}
+                  />
+                }
+                label={use}
+              />
+            ))}
+          </FormGroup>
+        </Box>
+
+        <Divider />
+
+        <Box>
+          <Typography variant='subtitle2'>
+            情報入手ルート
+          </Typography>
+          <FormGroup>
+            {INFORMATION_SOURCES.map((source) => (
+              <FormControlLabel
+                key={source}
+                control={
+                  <Checkbox
+                    checked={localFilter.informationSources?.includes(source) || false}
+                    onChange={(e) => handleCheckboxChange('informationSources', source, e.target.checked)}
+                  />
+                }
+                label={source}
+              />
+            ))}
+          </FormGroup>
+        </Box>
+
+        <Divider  />
+
+        <Box >
+          <Typography variant='subtitle2' >
+            ステータス
+          </Typography>
+          <FormGroup>
+            {STATUSES.map((status) => (
+              <FormControlLabel
+                key={status}
+                control={
+                  <Checkbox
+                    checked={localFilter.statuses?.includes(status as Property['status']) || false}
+                    onChange={(e) => handleCheckboxChange('statuses', status, e.target.checked)}
+                                      />
+                }
+                label={status}
+                              />
+            ))}
+          </FormGroup>
+        </Box>
+
+        <Divider  />
+
+        <Box >
+          <Typography variant='subtitle2' >
+            ドロップ理由
+          </Typography>
+          <FormGroup>
+            {DROP_REASONS.map((reason) => (
+              <FormControlLabel
+                key={reason}
+                control={
+                  <Checkbox
+                    checked={localFilter.dropReasons?.includes(reason) || false}
+                    onChange={(e) => handleCheckboxChange('dropReasons', reason, e.target.checked)}
+                                      />
+                }
+                label={reason}
+                              />
+            ))}
+          </FormGroup>
+        </Box>
+
+        <Divider  />
+
+        {/* 検討開始日 */}
+        <Box >
+          <Typography variant='subtitle2' >
+            検討開始日
+          </Typography>
+          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
+            <Box >
+              <DatePicker
+                value={parseDate(localFilter.studyStartDateFrom)}
+                onChange={(value) => handleDatePickerChange('studyStartDateFrom', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+              <Typography >~</Typography>
+              <DatePicker
+                value={parseDate(localFilter.studyStartDateTo)}
+                onChange={(value) => handleDatePickerChange('studyStartDateTo', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+            </Box>
+          </LocalizationProvider>
+        </Box>
+
+        {/* 購入日 */}
+        <Box >
+          <Typography variant='subtitle2' >
+            購入日
+          </Typography>
+          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
+            <Box >
+              <DatePicker
+                value={parseDate(localFilter.purchaseDateFrom)}
+                onChange={(value) => handleDatePickerChange('purchaseDateFrom', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+              <Typography >~</Typography>
+              <DatePicker
+                value={parseDate(localFilter.purchaseDateTo)}
+                onChange={(value) => handleDatePickerChange('purchaseDateTo', value)}
+                format='yyyy/M/d'
+                slotProps={{
+                  textField: {
+                    size: 'small',
+                    placeholder: 'YYYY/M/D',
+                  },
+                }}
+              />
+            </Box>
+          </LocalizationProvider>
+        </Box>
+
+        <Divider  />
+
+        {/* タグ */}
+        <Box >
+          <Box >
+            {localFilter.tags?.map((tag) => (
+              <Chip
+                key={tag}
+                label={tag}
+                onDelete={() => handleTagRemove(tag)}
+                size='small'
+                variant='outlined'
+                              />
+            ))}
+          </Box>
+          <Box >
+            <TextField
+              size='small'
+              placeholder='タグを追加'
+              value={tagInput}
+              onChange={(e) => setTagInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  handleTagAdd(tagInput);
+                }
+              }}
+            />
+            <Button
+              variant='outlined'
+              size='small'
+              onClick={() => handleTagAdd(tagInput)}
+                          >
+              追加
+            </Button>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* ボタン */}
+      <Box>
+        <Button variant='outlined' onClick={handleClear}>
+          クリア
+        </Button>
+        <Button variant='contained' onClick={handleApply}>
+          絞り込む
+        </Button>
+      </Box>
+    </Drawer>
+  );
+}
