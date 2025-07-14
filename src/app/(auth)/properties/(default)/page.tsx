@@ -1,6 +1,6 @@
 'use client';
 
-import { PropertyListPage } from '@/feature/property/components/Property/ListPage';
+import { PropertyListPage } from '@/feature/properties/components/Property/ListPage';
 
 /**
  * 物件一覧画面
