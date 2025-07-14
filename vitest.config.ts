@@ -14,6 +14,7 @@ const vitestConfig = defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
+      '@mui/material/colors': path.resolve(__dirname, 'src/shared/ui/colors'),
     },
   },
   define: {

@@ -103,6 +103,10 @@ export const designUrls = {
       'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=1268-24533&m=dev',
     dateCalendar:
       'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=1174-11058&m=dev',
+    dataGrid:
+      'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=11039-148518&m=dev',
+    table:
+      'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=11033-145730&m=dev',
   },
   ui: {
     navbar:
@@ -115,6 +119,10 @@ export const designUrls = {
       'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=13683-105877&m=dev',
     title:
       'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=13842-89922&m=dev',
+    customButton:
+      'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=15868-96882&m=dev',
+    readOnly:
+      'https://www.figma.com/design/EJ2sA4zWfPbp12JT46k5ih/-%E7%B7%A8%E9%9B%86%E7%94%A8--MUI-for-Figma-v6.1.0---Material-UI?node-id=15936-93181&m=dev',
   },
 } as const;
 
