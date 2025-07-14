@@ -13,6 +13,7 @@ export interface SearchProps extends Omit<PaperProps, 'component'> {
   isExpanded?: boolean;
   placeholder?: string;
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  showIcon?: boolean;
 }
 
 export const Search: React.FC<SearchProps> = ({
@@ -22,6 +23,7 @@ export const Search: React.FC<SearchProps> = ({
   expand = false,
   isExpanded = true,
   color = 'default',
+  showIcon = true,
   ...props
 }) => {
   const [isItemExpanded, setIsItemExpanded] = useState(isExpanded);
@@ -98,7 +100,7 @@ export const Search: React.FC<SearchProps> = ({
           color === 'white' ? theme.palette.common.white : theme.palette.secondaryBlueGray['100'],
         color: (theme) => theme.palette.secondaryBlueGray['600'],
         borderRadius: 1,
-        height: 36.5,
+        height: 36,
         overflow: 'hidden',
         transition: (theme) =>
           theme.transitions.create(['width'], {
@@ -156,18 +158,20 @@ export const Search: React.FC<SearchProps> = ({
           }}
         />
       </Box>
-      <IconButton
-        type='button'
-        onClick={handleIconClick}
-        sx={{
-          width: 36,
-          height: 36,
-          color: (theme) => theme.palette.secondaryBlueGray['600'],
-        }}
-        aria-label='search'
-      >
-        <SearchIcon sx={{ color: '#666', fontSize: '18px' }} />
-      </IconButton>
+      {showIcon && (
+        <IconButton
+          type='button'
+          onClick={handleIconClick}
+          sx={{
+            width: 36,
+            height: 36,
+            color: (theme) => theme.palette.secondaryBlueGray['600'],
+          }}
+          aria-label='search'
+        >
+          <SearchIcon sx={{ color: '#666', fontSize: '18px' }} />
+        </IconButton>
+      )}
     </Paper>
   );
 };

@@ -294,8 +294,13 @@ export const themeObject: ThemeOptions = {
     },
     MuiButton: {
       styleOverrides: {
-        root: ({ _theme }) => ({
+        root: ({ theme, ownerState }) => ({
           boxShadow: 'none',
+          ...(ownerState.variant === 'outlined' && {
+            '&:not(.Mui-hover), &:not(.Mui-focusVisible), &:not(.Mui-active)': {
+              backgroundColor: theme.palette.common.white,
+            },
+          }),
         }),
       },
     },
