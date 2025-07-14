@@ -55,6 +55,13 @@ declare module '@mui/material/styles' {
     yellow: typeof yellow;
     primaryBlue: typeof primaryBlue;
     secondaryBlueGray: typeof secondaryBlueGray;
+    secondary_state: {
+      outlinedBorder: string;
+    };
+    border: {
+      enabled: string;
+      hover: string;
+    };
   }
   interface PaletteOptions {
     amber?: typeof amber;
@@ -77,31 +84,38 @@ declare module '@mui/material/styles' {
     yellow?: typeof yellow;
     primaryBlue?: typeof primaryBlue;
     secondaryBlueGray?: typeof secondaryBlueGray;
+    secondary_state?: {
+      outlinedBorder?: string;
+    };
+    border?: {
+      enabled: string;
+      hover: string;
+    };
   }
   interface TypographyVariants {
-    body_sm_Regular: React.CSSProperties;
-    body_sm_Bold: React.CSSProperties;
-    body_m_Regular: React.CSSProperties;
-    body_m_Bold: React.CSSProperties;
-    title_sm_Regular: React.CSSProperties;
-    title_sm_Bold: React.CSSProperties;
-    title_m_Regular: React.CSSProperties;
-    title_m_Bold: React.CSSProperties;
-    title_l_Regular: React.CSSProperties;
-    title_l_Bold: React.CSSProperties;
+    body_sm_regular: React.CSSProperties;
+    body_sm_bold: React.CSSProperties;
+    body_md_regular: React.CSSProperties;
+    body_md_bold: React.CSSProperties;
+    title_sm_regular: React.CSSProperties;
+    title_sm_bold: React.CSSProperties;
+    title_m_regular: React.CSSProperties;
+    title_m_bold: React.CSSProperties;
+    title_l_regular: React.CSSProperties;
+    title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
-    body_sm_Regular: React.CSSProperties;
-    body_sm_Bold: React.CSSProperties;
-    body_m_Regular: React.CSSProperties;
-    body_m_Bold: React.CSSProperties;
-    title_sm_Regular: React.CSSProperties;
-    title_sm_Bold: React.CSSProperties;
-    title_m_Regular: React.CSSProperties;
-    title_m_Bold: React.CSSProperties;
-    title_l_Regular: React.CSSProperties;
-    title_l_Bold: React.CSSProperties;
+    body_sm_regular: React.CSSProperties;
+    body_sm_bold: React.CSSProperties;
+    body_md_regular: React.CSSProperties;
+    body_md_bold: React.CSSProperties;
+    title_sm_regular: React.CSSProperties;
+    title_sm_bold: React.CSSProperties;
+    title_m_regular: React.CSSProperties;
+    title_m_bold: React.CSSProperties;
+    title_l_regular: React.CSSProperties;
+    title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
   }
   interface BreakpointOverrides {
@@ -111,16 +125,16 @@ declare module '@mui/material/styles' {
 
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
-    body_sm_Regular: true;
-    body_sm_Bold: true;
-    body_m_Regular: true;
-    body_m_Bold: true;
-    title_sm_Regular: true;
-    title_sm_Bold: true;
-    title_m_Regular: true;
-    title_m_Bold: true;
-    title_l_Regular: true;
-    title_l_Bold: true;
+    body_sm_regular: true;
+    body_sm_bold: true;
+    body_md_regular: true;
+    body_md_bold: true;
+    title_sm_regular: true;
+    title_sm_bold: true;
+    title_m_regular: true;
+    title_m_bold: true;
+    title_l_regular: true;
+    title_l_bold: true;
     caption: true;
   }
 }
@@ -148,6 +162,9 @@ export const themeObject: ThemeOptions = {
       dark: secondaryBlueGray[900],
       contrastText: '#FFFFFF',
     },
+    secondary_state: {
+      outlinedBorder: alpha('#373C45', 0.5),
+    },
     text: {
       unfilled: 'rgba(0, 0, 0, 0.5)',
     },
@@ -158,6 +175,10 @@ export const themeObject: ThemeOptions = {
       focus: alpha(action, 0.12),
       disabled: alpha(action, 0.38),
       disabledBackground: alpha(action, 0.08),
+    },
+    border: {
+      enabled: alpha('#000', 0.23),
+      hover: '#000000',
     },
     amber,
     blue,
@@ -182,50 +203,75 @@ export const themeObject: ThemeOptions = {
     teal,
     yellow,
   },
+  shape: {
+    borderRadius: 6,
+  },
   typography: {
-    body_sm_Regular: {
+    body_sm_regular: {
       fontSize: '0.875rem',
       fontWeight: 400,
+      lineHeight: '1.43',
+      letterSpacing: '0.17px',
     },
-    body_sm_Bold: {
+    body_sm_bold: {
       fontSize: '0.875rem',
       fontWeight: 700,
+      lineHeight: '1.43',
+      letterSpacing: '0.17px',
     },
-    body_m_Regular: {
+    body_md_regular: {
       fontSize: '1rem',
       fontWeight: 400,
+      lineHeight: '1.5',
+      letterSpacing: '0.15px',
     },
-    body_m_Bold: {
+    body_md_bold: {
       fontSize: '1rem',
       fontWeight: 700,
+      lineHeight: '1.5',
+      letterSpacing: '0.15px',
     },
-    title_sm_Regular: {
+    title_sm_regular: {
       fontSize: '1.125rem',
       fontWeight: 400,
+      lineHeight: '1.75',
+      letterSpacing: '0.15px',
     },
-    title_sm_Bold: {
+    title_sm_bold: {
       fontSize: '1.125rem',
       fontWeight: 700,
+      lineHeight: '1.75',
+      letterSpacing: '0.15px',
     },
-    title_m_Regular: {
+    title_m_regular: {
       fontSize: '1.25rem',
       fontWeight: 400,
+      lineHeight: '1.57',
+      letterSpacing: '0.1px',
     },
-    title_m_Bold: {
+    title_m_bold: {
       fontSize: '1.25rem',
       fontWeight: 700,
+      lineHeight: '1.57',
+      letterSpacing: '0.1px',
     },
-    title_l_Regular: {
+    title_l_regular: {
       fontSize: '1.5rem',
       fontWeight: 400,
+      lineHeight: '1.6',
+      letterSpacing: '0.15px',
     },
-    title_l_Bold: {
+    title_l_bold: {
       fontSize: '1.5rem',
       fontWeight: 700,
+      lineHeight: '1.6',
+      letterSpacing: '0.15px',
     },
     caption: {
       fontSize: '0.875rem',
       fontWeight: 400,
+      lineHeight: '1.66',
+      letterSpacing: '0.04px',
     },
   },
   breakpoints: {
@@ -243,6 +289,13 @@ export const themeObject: ThemeOptions = {
       styleOverrides: {
         root: ({ theme }) => ({
           color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[400] : '#FFFFFF',
+        }),
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: ({ _theme }) => ({
+          boxShadow: 'none',
         }),
       },
     },
@@ -328,6 +381,10 @@ export const darkThemeObject: ThemeOptions = {
       light: secondaryBlueGray[400],
       dark: secondaryBlueGray[50],
       contrastText: 'rgba(255, 255, 255, 0.87)',
+    },
+    border: {
+      enabled: alpha('#FFFFFF', 0.23),
+      hover: '#FFFFFF',
     },
     error: {
       main: red[500],

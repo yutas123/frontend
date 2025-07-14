@@ -1,33 +1,39 @@
-import { Check } from '@mui/icons-material';
 import { Chip, type ChipProps } from '@mui/material';
+import { amber, blue, grey } from '@mui/material/colors';
 import type React from 'react';
 
 export type StatusBadgeSize = 'small' | 'medium';
 
+export type StatusBadgeColor = 'default' | 'blue' | 'grey';
+
 export interface StatusBadgeProps extends Omit<ChipProps, 'color' | 'size'> {
-  showIcon?: boolean;
   text?: string;
   size?: StatusBadgeSize;
+  color?: StatusBadgeColor;
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({
-  showIcon = true,
-  text = 'Badge',
+  text = '',
   size = 'medium',
+  color = 'default',
   ...props
 }) => {
+  const colorMap = {
+    default: amber[100],
+    blue: blue[100],
+    grey: grey[300],
+  };
+
   return (
     <Chip
       {...props}
       variant='outlined'
       label={text}
-      icon={showIcon ? <Check fontSize={size === 'small' ? 'small' : 'medium'} /> : undefined}
       size={size}
       sx={{
         border: 'none',
-        borderRadius: 0,
-        backgroundColor: 'transparent',
-        gap: '4px',
+        borderRadius: '4px',
+        backgroundColor: colorMap[color],
       }}
     />
   );

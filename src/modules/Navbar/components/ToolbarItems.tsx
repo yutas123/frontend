@@ -1,7 +1,7 @@
 import type React from 'react';
 import NotificationMenuButton from '@/feature/Notification/components/MenuButton';
-import LoginMenu from '@/modules/auth/components/MenuButton';
 import { LanguageMenuButton } from '@/modules/i18n';
+import ToolbarMenu from './ToolbarMenu';
 
 /**
  * ツールバーアイテムコンポーネント
@@ -11,7 +11,7 @@ export const ToolbarItems: React.FC = () => {
   const toolbarItems = [
     <LanguageMenuButton key='language' />,
     <NotificationMenuButton key='notifications' />,
-    <LoginMenu key='login' />,
+    <ToolbarMenu key='toolbar-menu' />,
   ];
 
   return <>{toolbarItems}</>;

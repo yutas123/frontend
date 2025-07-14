@@ -13,7 +13,7 @@ export const Layout: React.FC<LayoutProps> = (props) => {
   const { children, navbar, sidebar } = props;
 
   return (
-    <Box sx={{ display: 'flex' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <AppBar
         position='fixed'
         elevation={0}
