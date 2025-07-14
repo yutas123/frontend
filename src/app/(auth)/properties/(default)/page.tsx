@@ -4,7 +4,7 @@ import { PropertyListPage } from '@/feature/properties/components/Property/ListP
 
 /**
  * 物件一覧画面
- * URL: /propertys/
+ * URL: /properties/
  * 仕様: PRP-01-01
  */
 export default function PropertysPage() {
