@@ -3,8 +3,8 @@
 import { Stack } from '@mui/system';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
+import type { TabItem } from '@/feature/propertiesDeatils/types';
 import TabButton from '@/shared/ui/TabButton';
-import type { TabItem } from '../types';
 
 const Header = () => {
   const router = useRouter();

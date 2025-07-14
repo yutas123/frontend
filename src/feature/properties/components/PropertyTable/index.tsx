@@ -2,11 +2,16 @@
 
 import { Box, Button, Chip } from '@mui/material';
 import type React from 'react';
+import { FilterDrawer } from '@/feature/properties/components/FilterDrawer';
+import { Pagination } from '@/feature/properties/components/Pagination';
+import { usePropertyFilter } from '@/feature/properties/hooks/usePropertyFilter';
+import type {
+  Property,
+  PropertyFilter,
+  PropertyTableColumn,
+  PropertyTableProps,
+} from '@/feature/properties/types/property';
 import { DataTable } from '@/shared/ui/DataTable';
-import { Pagination } from '../Pagination';
-import { usePropertyFilter } from '../../hooks/usePropertyFilter';
-import type { Property, PropertyFilter, PropertyTableColumn, PropertyTableProps } from '../../types/property';
-import { FilterDrawer } from '../FilterDrawer';
 
 const formatDate = (dateString: string): string => {
   if (!dateString || dateString === '無') return '無';

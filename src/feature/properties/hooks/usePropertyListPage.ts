@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { mockProperties } from '../data/mockData';
-import type { Property, PropertyFilter } from '../types/property';
+import { mockProperties } from '@/feature/properties/data/mockData';
+import type { Property, PropertyFilter } from '@/feature/properties/types/property';
 
 export function usePropertyListPage() {
   const [query, setQuery] = useState('');

@@ -1,10 +1,10 @@
 'use client';
 
 import { Box, Button, Typography } from '@mui/material';
+import { PropertyTable } from '@/feature/properties/components/PropertyTable';
+import { usePropertyListPage } from '@/feature/properties/hooks/usePropertyListPage';
 import { Search } from '@/shared/ui/Search';
 import { Title } from '@/shared/ui/Title';
-import { usePropertyListPage } from '../../hooks/usePropertyListPage';
-import { PropertyTable } from '../PropertyTable';
 
 export function PropertyListPage() {
   const {

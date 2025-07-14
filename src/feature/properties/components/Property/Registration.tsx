@@ -14,9 +14,9 @@ import {
 } from '@mui/material';
 import type React from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import type { PropertyRegistrationFormData } from '@/feature/property/types/property';
-import { INFORMATION_ROUTES, propertyRegistrationSchema } from '@/feature/property/types/schema';
-import { useProperty } from '../../hooks/useProperty';
+import { useProperty } from '@/feature/properties/hooks/useProperty';
+import type { PropertyRegistrationFormData } from '@/feature/properties/types/property';
+import { INFORMATION_ROUTES, propertyRegistrationSchema } from '@/feature/properties/types/schema';
 
 interface PropertyRegistrationProps {
   onSubmitSuccess?: () => void;

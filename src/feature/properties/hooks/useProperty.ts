@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
-import type { Property, PropertyRegistrationFormData } from '@/feature/property/types/property';
-import { propertyService } from '../services/propertyService';
-import { usePropertyStore } from '../stores/usePropertyStore';
+import { propertyService } from '@/feature/properties/services/propertyService';
+import { usePropertyStore } from '@/feature/properties/stores/usePropertyStore';
+import type { Property, PropertyRegistrationFormData } from '@/feature/properties/types/property';
 
 export function useProperty() {
   const {

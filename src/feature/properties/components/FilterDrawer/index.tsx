@@ -20,7 +20,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ja';
 import { useEffect, useState } from 'react';
-import type { FilterDrawerProps, Property, PropertyFilter } from '../../types/property';
+import type { FilterDrawerProps, Property, PropertyFilter } from '@/feature/properties/types/property';
 
 const PRIMARY_USES = ['住宅', '事務所', '物流', '商業', 'ホテル・旅館', '公共施設', '複合', 'その他'];
 const INFORMATION_SOURCES = ['直接', '社内', '仲介'];
@@ -44,7 +44,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
     });
   };
 
-  const handleDateChange = (field: keyof PropertyFilter, value: string) => {
+  const _handleDateChange = (field: keyof PropertyFilter, value: string) => {
     setLocalFilter((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -91,15 +91,9 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
   };
 
   return (
-    <Drawer
-      anchor='left'
-      open={open}
-      onClose={onClose}
-    >
+    <Drawer anchor='left' open={open} onClose={onClose}>
       <Box>
-        <Typography variant='h6'>
-          絞り込み検索
-        </Typography>
+        <Typography variant='h6'>絞り込み検索</Typography>
         <IconButton onClick={onClose}>
           <CloseIcon />
         </IconButton>
@@ -107,9 +101,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
 
       <Box>
         <Box>
-          <Typography variant='subtitle2'>
-            主要用途
-          </Typography>
+          <Typography variant='subtitle2'>主要用途</Typography>
           <FormGroup>
             {PRIMARY_USES.map((use) => (
               <FormControlLabel
@@ -129,9 +121,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
         <Divider />
 
         <Box>
-          <Typography variant='subtitle2'>
-            情報入手ルート
-          </Typography>
+          <Typography variant='subtitle2'>情報入手ルート</Typography>
           <FormGroup>
             {INFORMATION_SOURCES.map((source) => (
               <FormControlLabel
@@ -148,12 +138,10 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
           </FormGroup>
         </Box>
 
-        <Divider  />
+        <Divider />
 
-        <Box >
-          <Typography variant='subtitle2' >
-            ステータス
-          </Typography>
+        <Box>
+          <Typography variant='subtitle2'>ステータス</Typography>
           <FormGroup>
             {STATUSES.map((status) => (
               <FormControlLabel
@@ -162,20 +150,18 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.statuses?.includes(status as Property['status']) || false}
                     onChange={(e) => handleCheckboxChange('statuses', status, e.target.checked)}
-                                      />
+                  />
                 }
                 label={status}
-                              />
+              />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider  />
+        <Divider />
 
-        <Box >
-          <Typography variant='subtitle2' >
-            ドロップ理由
-          </Typography>
+        <Box>
+          <Typography variant='subtitle2'>ドロップ理由</Typography>
           <FormGroup>
             {DROP_REASONS.map((reason) => (
               <FormControlLabel
@@ -184,23 +170,21 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   <Checkbox
                     checked={localFilter.dropReasons?.includes(reason) || false}
                     onChange={(e) => handleCheckboxChange('dropReasons', reason, e.target.checked)}
-                                      />
+                  />
                 }
                 label={reason}
-                              />
+              />
             ))}
           </FormGroup>
         </Box>
 
-        <Divider  />
+        <Divider />
 
         {/* 検討開始日 */}
-        <Box >
-          <Typography variant='subtitle2' >
-            検討開始日
-          </Typography>
+        <Box>
+          <Typography variant='subtitle2'>検討開始日</Typography>
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
-            <Box >
+            <Box>
               <DatePicker
                 value={parseDate(localFilter.studyStartDateFrom)}
                 onChange={(value) => handleDatePickerChange('studyStartDateFrom', value)}
@@ -212,7 +196,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   },
                 }}
               />
-              <Typography >~</Typography>
+              <Typography>~</Typography>
               <DatePicker
                 value={parseDate(localFilter.studyStartDateTo)}
                 onChange={(value) => handleDatePickerChange('studyStartDateTo', value)}
@@ -229,12 +213,10 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
         </Box>
 
         {/* 購入日 */}
-        <Box >
-          <Typography variant='subtitle2' >
-            購入日
-          </Typography>
+        <Box>
+          <Typography variant='subtitle2'>購入日</Typography>
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
-            <Box >
+            <Box>
               <DatePicker
                 value={parseDate(localFilter.purchaseDateFrom)}
                 onChange={(value) => handleDatePickerChange('purchaseDateFrom', value)}
@@ -246,7 +228,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                   },
                 }}
               />
-              <Typography >~</Typography>
+              <Typography>~</Typography>
               <DatePicker
                 value={parseDate(localFilter.purchaseDateTo)}
                 onChange={(value) => handleDatePickerChange('purchaseDateTo', value)}
@@ -262,22 +244,16 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
           </LocalizationProvider>
         </Box>
 
-        <Divider  />
+        <Divider />
 
         {/* タグ */}
-        <Box >
-          <Box >
+        <Box>
+          <Box>
             {localFilter.tags?.map((tag) => (
-              <Chip
-                key={tag}
-                label={tag}
-                onDelete={() => handleTagRemove(tag)}
-                size='small'
-                variant='outlined'
-                              />
+              <Chip key={tag} label={tag} onDelete={() => handleTagRemove(tag)} size='small' variant='outlined' />
             ))}
           </Box>
-          <Box >
+          <Box>
             <TextField
               size='small'
               placeholder='タグを追加'
@@ -289,11 +265,7 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
                 }
               }}
             />
-            <Button
-              variant='outlined'
-              size='small'
-              onClick={() => handleTagAdd(tagInput)}
-                          >
+            <Button variant='outlined' size='small' onClick={() => handleTagAdd(tagInput)}>
               追加
             </Button>
           </Box>

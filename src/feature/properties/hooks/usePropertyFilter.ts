@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { PropertyFilter } from '../types/property';
+import type { PropertyFilter } from '@/feature/properties/types/property';
 
 export interface UsePropertyFilterReturn {
   filter: PropertyFilter;
@@ -33,7 +33,7 @@ export const usePropertyFilter = (): UsePropertyFilterReturn => {
   };
 
   const updateFilter = (partialFilter: Partial<PropertyFilter>) => {
-    setFilter(prev => ({ ...prev, ...partialFilter }));
+    setFilter((prev) => ({ ...prev, ...partialFilter }));
   };
 
   return {
