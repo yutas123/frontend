@@ -21,12 +21,31 @@ const rootDirectory = path.join(currentPath, root);
 const portArg = process.argv.find((a) => a.startsWith('--port='));
 const port = portArg ? Number(portArg.split('=')[1]) : Number(process.env.PREVIEW_PORT) || 4173;
 
-app.use(express.static(rootDirectory));
+// basePath を取得
+const basePath = process.env.NEXT_PUBLIC_APP_BASE_PATH || '';
+
+// 静的ファイルの配信設定
+if (basePath) {
+  // basePath が設定されている場合、basePath でアクセス可能にする
+  app.use(basePath, express.static(rootDirectory));
+  // ルートでのアクセスもリダイレクト
+  app.get('/', (req, res) => {
+    res.redirect(basePath + '/');
+  });
+} else {
+  // basePath が設定されていない場合は通常通り
+  app.use(express.static(rootDirectory));
+}
 
 // 起動
 const server = app.listen(port, () => {
   console.log(`Serving static files from ${rootDirectory}`);
-  console.log(`Server is running at http://localhost:${port}/`);
+  if (basePath) {
+    console.log(`Server is running at http://localhost:${port}${basePath}/`);
+    console.log(`Root redirect: http://localhost:${port}/ -> http://localhost:${port}${basePath}/`);
+  } else {
+    console.log(`Server is running at http://localhost:${port}/`);
+  }
 });
 
 // ポート重複などのエラーハンドリング

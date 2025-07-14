@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, readFileSync } from 'fs';
 
 // 環境変数の設定
 const SOURCE_SWAGGER_PATH = process.env.SOURCE_SWAGGER_PATH;
-const TARGET_PATH = '/Users/chink/github-pivot/mbai-38275964/frontend/src/shared/libs/api/openapi.yaml';
+const TARGET_PATH = process.env.TARGET_SWAGGER_PATH;
 
 /**
  * swagger.yamlファイルを別のリポジトリから同期する
@@ -20,6 +20,12 @@ function syncSwaggerFile() {
   if (!SOURCE_SWAGGER_PATH) {
     console.error('❌ Error: SOURCE_SWAGGER_PATH environment variable not set');
     console.log('💡 Please set environment variable: export SOURCE_SWAGGER_PATH=/full/path/to/swagger.yaml');
+    process.exit(1);
+  }
+
+  if (!TARGET_PATH) {
+    console.error('❌ Error: TARGET_SWAGGER_PATH environment variable not set');
+    console.log('💡 Please set environment variable: export TARGET_SWAGGER_PATH=/full/path/to/swagger.yaml');
     process.exit(1);
   }
 

@@ -3,7 +3,7 @@ paths:
   /api/v1/properties/search:
     get:
       description: 指定された条件で物件を検索します。
-      operationId: PropertyController_searchProperties
+      operationId: PropertiesController_searchProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -74,7 +74,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SearchPropertyResponse'
+                $ref: '#/components/schemas/SearchPropertiesResponse'
         '400':
           description: バリデーションエラー
         '500':
@@ -87,7 +87,7 @@ paths:
   /api/v1/properties/{id}:
     get:
       description: 指定されたIDの物件詳細を取得します。
-      operationId: PropertyController_getProperty
+      operationId: PropertiesController_getProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -118,7 +118,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertyResponse'
+                $ref: '#/components/schemas/GetPropertiesResponse'
         '404':
           description: 物件が見つかりません
         '500':
@@ -130,7 +130,7 @@ paths:
         - 物件
     put:
       description: 指定されたIDの物件情報を更新します。
-      operationId: PropertyController_updateProperty
+      operationId: PropertiesController_updateProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -160,14 +160,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePropertyRequest'
+              $ref: '#/components/schemas/UpdatePropertiesRequest'
       responses:
         '200':
           description: 物件が正常に更新されました
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertyResponse'
+                $ref: '#/components/schemas/GetPropertiesResponse'
         '400':
           description: バリデーションエラー
         '404':
@@ -181,7 +181,7 @@ paths:
         - 物件
     delete:
       description: 指定されたIDの物件を論理削除します。
-      operationId: PropertyController_deleteProperty
+      operationId: PropertiesController_deleteProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -221,7 +221,7 @@ paths:
   /api/v1/properties:
     post:
       description: 名前を指定して新しい物件を登録します。
-      operationId: PropertyController_createProperty
+      operationId: PropertiesController_createProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -244,14 +244,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreatePropertyRequest'
+              $ref: '#/components/schemas/CreatePropertiesRequest'
       responses:
         '201':
           description: 物件が正常に登録されました
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertyResponse'
+                $ref: '#/components/schemas/GetPropertiesResponse'
         '400':
           description: バリデーションエラー
         '500':
@@ -380,7 +380,7 @@ components:
       name: x-tenant-id
       description: テナントIDヘッダー（必須）
   schemas:
-    PropertySummaryResponse:
+    PropertiesSummaryResponse:
       type: object
       properties:
         id:
@@ -414,14 +414,14 @@ components:
         - status
         - acquisitionRoute
         - createdAt
-    SearchPropertyResponse:
+    SearchPropertiesResponse:
       type: object
       properties:
         items:
           description: 物件リスト
           type: array
           items:
-            $ref: '#/components/schemas/PropertySummaryResponse'
+            $ref: '#/components/schemas/PropertiesSummaryResponse'
         total:
           type: number
           description: 総件数
@@ -454,7 +454,7 @@ components:
         - totalPages
         - hasNext
         - hasPrevious
-    GetPropertyResponse:
+    GetPropertiesResponse:
       type: object
       properties:
         id:
@@ -553,7 +553,7 @@ components:
         - createdBy
         - updatedByType
         - updatedBy
-    CreatePropertyRequest:
+    CreatePropertiesRequest:
       type: object
       properties:
         name:
@@ -599,7 +599,7 @@ components:
           example: 特別な取引条件あり
       required:
         - name
-    UpdatePropertyRequest:
+    UpdatePropertiesRequest:
       type: object
       properties:
         name:

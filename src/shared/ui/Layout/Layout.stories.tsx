@@ -80,10 +80,10 @@ const NavbarComponent = (args: Story['args']) => {
         横断検索
       </NavbarButton>,
       <NavbarButton
-        key='property'
+        key='properties'
         icon={<Business fontSize='small' />}
-        active={pathname === '/property'}
-        link='/property'
+        active={pathname === '/properties'}
+        link='/properties'
       >
         物件一覧
       </NavbarButton>,

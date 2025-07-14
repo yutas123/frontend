@@ -24,12 +24,20 @@ const meta: Meta<SearchProps> = {
         defaultValue: { summary: 'Search' },
       },
     },
-    disabled: {
+    expand: {
       control: { type: 'boolean' },
-      description: '無効状態',
+      description: '展開状態',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
+      },
+    },
+    isExpanded: {
+      control: { type: 'boolean' },
+      description: '展開状態',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
       },
     },
     onSearch: {
@@ -52,4 +60,29 @@ export const Default: Story = {
     searchValue: '',
   },
   render: (args) => <Search {...args} />,
+};
+
+export const IconButton: Story = {
+  args: {
+    placeholder: 'クリックして展開',
+    searchValue: '',
+    expand: false,
+    isExpanded: false,
+  },
+  render: (args) => <Search {...args} />,
+};
+
+export const Comparison: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
+      <div>
+        <h3>展開済み (input=true)</h3>
+        <Search placeholder='入力してください' expand={true} isExpanded={true} />
+      </div>
+      <div>
+        <h3>アイコンボタン (input=false) - クリックして展開</h3>
+        <Search placeholder='クリックして展開' expand={false} isExpanded={false} />
+      </div>
+    </div>
+  ),
 };

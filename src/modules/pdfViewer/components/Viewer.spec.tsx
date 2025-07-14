@@ -5,7 +5,10 @@ import { Viewer } from './Viewer';
 
 describe('Viewer', () => {
   it('PDF ファイルを読み込んで、PDF ビューアーを表示することができる', async () => {
-    const pdfUrl = '/compressed.tracemonkey-pldi-08.pdf';
+    const pdfUrl =
+      process.env.NODE_ENV === 'development'
+        ? '/compressed.tracemonkey-pldi-08.pdf'
+        : `${process.env.NEXT_PUBLIC_APP_BASE_PATH}/compressed.tracemonkey-pldi-08.pdf`;
 
     const { container } = render(
       <PDFProvider>
@@ -18,7 +21,10 @@ describe('Viewer', () => {
 
   // サイドバー開閉テスト（クリックでトグル）
   it('クリック操作でサイドバーを開閉できる', async () => {
-    const pdfUrl = '/compressed.tracemonkey-pldi-08.pdf';
+    const pdfUrl =
+      process.env.NODE_ENV === 'development'
+        ? '/compressed.tracemonkey-pldi-08.pdf'
+        : `${process.env.NEXT_PUBLIC_APP_BASE_PATH}/compressed.tracemonkey-pldi-08.pdf`;
 
     const { container } = render(
       <PDFProvider>

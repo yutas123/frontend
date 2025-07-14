@@ -10,15 +10,14 @@ import { NavbarButton } from '@/shared/ui/Navbar/Button';
  */
 export const NavbarItems: React.FC = () => {
   const pathname = usePathname();
-  const isPathActive = useCallback((path: string): boolean => pathname === path, [pathname]);
-
+  const isPathActive = useCallback((path: string): boolean => pathname.startsWith(path), [pathname]);
   const navbarItems = useMemo(() => {
     return [
       <NavbarButton
-        key='propertys'
+        key='properties'
         icon={<Business fontSize='small' />}
-        active={isPathActive('/propertys')}
-        link='/propertys'
+        active={isPathActive('/properties')}
+        link='/properties'
       >
         物件一覧
       </NavbarButton>,
