@@ -18,10 +18,13 @@ export const createUIComponentParameters = (componentName: keyof typeof designUr
   },
 });
 
-export const createUIComponentMeta = (componentName: keyof typeof designUrls.ui) => ({
+export const createUIComponentMeta = (
+  componentName: keyof typeof designUrls.ui,
+  layout?: 'centered' | 'fullscreen'
+) => ({
   parameters: {
     ...createUIComponentParameters(componentName),
-    layout: 'centered',
+    layout: layout || 'centered',
   },
   globals: {
     backgrounds: { value: 'figma' },

@@ -20,23 +20,23 @@
 ### 物件管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| [PRP-01-01](spec/PRP-01-01.xlsx) | 物件一覧 | `/propertys/` | 2025/7/6 | 新規作成 | |
-| [PRP-02-01](spec/PRP-02-01.xlsx) | 物件詳細｜概要 | `/propertys/summary/?property_id=xxxxx` | 2025/7/6 | 新規作成 | |
-| [PRP-02-02](spec/PRP-02-02.xlsx) | 物件詳細｜詳細 | `/propertys/details/?property_id=xxxxx` | 2025/7/6 | 新規作成 | |
+| [PRP-01-01](spec/PRP-01-01.xlsx) | 物件一覧 | `/properties/` | 2025/7/6 | 新規作成 | |
+| [PRP-02-01](spec/PRP-02-01.xlsx) | 物件詳細｜概要 | `/properties/summary/?property_id=xxxxx` | 2025/7/6 | 新規作成 | |
+| [PRP-02-02](spec/PRP-02-02.xlsx) | 物件詳細｜詳細 | `/properties/details/?property_id=xxxxx` | 2025/7/6 | 新規作成 | |
 
 ### 検索機能
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| [SRC-01-01](spec/SRC-01-01.xlsx) | 全文検索 | `/propertys/search/` | 2025/7/6 | 項目追加 | |
+| [SRC-01-01](spec/SRC-01-01.xlsx) | 全文検索 | `/properties/search/` | 2025/7/6 | 項目追加 | |
 | [SRC-02-01](spec/SRC-02-01.xlsx) | AIアシスタント | `/ai-assistant/` | 2025/7/6 | 項目追加 | |
 
 ### 書類管理
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |
 |---|---|---|---|---|---|
-| [DOC-01-01](spec/DOC-01-01.xlsx) | 書類一覧 | `/propertys/documents/?property_id=xxxxx` | | | モーダル:<br>・DOC-01-02_書類アップロードモーダル<br>・DOC-01-03_書類移動モーダル |
-| [DOC-04-01](spec/DOC-04-01.xlsx) | リスク一覧 | `/propertys/risks/?property_id=xxxxx` | | | |
-| [DOC-03-01](spec/DOC-03-01.xlsx) | 不足書類一覧 | `/propertys/missing-documents/?property_id=xxxxx` | | | 「_」より「-」を使用する理由: [Google URL Structure](https://developers.google.com/search/docs/crawling-indexing/url-structure) |
-| [DOC-02-01](spec/DOC-02-01.xlsx) | 書類詳細 | `/propertys/documents/details/?property_id=xxxxx&document_id=xxxxx` | | | |
+| [DOC-01-01](spec/DOC-01-01.xlsx) | 書類一覧 | `/properties/documents/?property_id=xxxxx` | | | モーダル:<br>・DOC-01-02_書類アップロードモーダル<br>・DOC-01-03_書類移動モーダル |
+| [DOC-04-01](spec/DOC-04-01.xlsx) | リスク一覧 | `/properties/risks/?property_id=xxxxx` | | | |
+| [DOC-03-01](spec/DOC-03-01.xlsx) | 不足書類一覧 | `/properties/missing-documents/?property_id=xxxxx` | | | 「_」より「-」を使用する理由: [Google URL Structure](https://developers.google.com/search/docs/crawling-indexing/url-structure) |
+| [DOC-02-01](spec/DOC-02-01.xlsx) | 書類詳細 | `/properties/documents/details/?property_id=xxxxx&document_id=xxxxx` | | | |
 
 ### 必要書類
 | ID | 画面名 | URL | 最終更新日 | 更新内容 | 備考 |

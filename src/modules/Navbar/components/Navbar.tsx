@@ -12,8 +12,8 @@ import { ToolbarItems } from './ToolbarItems';
 export const Navbar: React.FC = () => {
   return (
     <SharedNavbar
-      navbarItem={[<NavbarItems key='navbar-items' />]}
       logo={<Logo />}
+      navbarItem={[<NavbarItems key='navbar-items' />]}
       toolbar={[<ToolbarItems key='toolbar-items' />]}
     />
   );

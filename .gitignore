@@ -52,3 +52,9 @@ __screenshots__
 
 # storybook
 storybook-static
+
+# ftp
+!scripts/ftp-upload.ts
+.ftpconfig
+.ftpconfig*
+.ftpconfig.*
