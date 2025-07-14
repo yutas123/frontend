@@ -1,4 +1,5 @@
-import { AppBar, type AppBarProps, Box, Link, Toolbar } from '@mui/material';
+import { AppBar, type AppBarProps, Box, Toolbar } from '@mui/material';
+import Link from 'next/link';
 import type React from 'react';
 
 const APP_BAR_HEIGHT = 40;

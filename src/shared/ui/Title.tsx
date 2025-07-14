@@ -16,20 +16,26 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
         alignItems: 'center',
         justifyContent: 'space-between',
         minHeight: '52px',
+        width: '100%',
+        backgroundColor: (theme) => theme.palette.secondaryBlueGray['50'],
+        py: (theme) => theme.spacing(1.75),
+        px: (theme) => theme.spacing(3),
         ...props.sx,
       }}
     >
       <Box
+        key='left-slot'
         sx={{
           display: 'flex',
           alignItems: 'center',
           gap: 1,
-          flex: '0 0 auto',
+          flexGrow: 0,
         }}
       >
         {leftSlot}
       </Box>
       <Box
+        key='center-slot'
         sx={{
           display: 'flex',
           alignItems: 'center',
@@ -40,13 +46,13 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
       >
         {centerSlot}
       </Box>
-
       <Box
+        key='right-slot'
         sx={{
           display: 'flex',
           alignItems: 'center',
           gap: 1,
-          flex: '0 0 auto',
+          flexGrow: 0,
         }}
       >
         {rightSlot}

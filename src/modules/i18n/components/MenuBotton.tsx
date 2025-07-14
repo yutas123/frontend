@@ -1,7 +1,7 @@
 'use client';
 
-import { ArrowDropDown, Check, Language } from '@mui/icons-material';
-import { Button, Menu, MenuItem, Typography } from '@mui/material';
+import { ArrowDropDown, Language } from '@mui/icons-material';
+import { Button, Menu, MenuItem, paperClasses, Typography } from '@mui/material';
 import type React from 'react';
 import { useState } from 'react';
 
@@ -9,7 +9,6 @@ import { useState } from 'react';
  * 利用可能な言語のリスト
  */
 const languages = [
-  { code: '', name: 'Language' },
   { code: 'ja', name: '日本語' },
   { code: 'en', name: 'English' },
 ] as const;
@@ -46,7 +45,7 @@ const LanguageMenuButton = () => {
       <Button startIcon={<Language />} endIcon={<ArrowDropDown />} onClick={handleClick} sx={{ color: 'common.white' }}>
         {/* TODO: Font size caption_Regular */}
         <Typography variant='body2' sx={{ display: { xs: 'none', sm: 'block' } }}>
-          {selectedLanguage.name}
+          Language
         </Typography>
       </Button>
       <Menu
@@ -54,6 +53,7 @@ const LanguageMenuButton = () => {
         open={open}
         onClose={handleClose}
         disableScrollLock={true}
+        elevation={8}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'right',
@@ -62,6 +62,11 @@ const LanguageMenuButton = () => {
           vertical: 'top',
           horizontal: 'right',
         }}
+        sx={{
+          [`& .${paperClasses.root}`]: {
+            minWidth: 243,
+          },
+        }}
       >
         {languages.map((language) => (
           <MenuItem
@@ -69,10 +74,7 @@ const LanguageMenuButton = () => {
             onClick={() => handleLanguageSelect(language)}
             selected={selectedLanguage.code === language.code}
           >
-            <Typography variant='body2' sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              {language.name}
-            </Typography>
-            {selectedLanguage.code === language.code && <Check sx={{ fontSize: 18, color: 'primary.main' }} />}
+            <Typography>{language.name}</Typography>
           </MenuItem>
         ))}
       </Menu>

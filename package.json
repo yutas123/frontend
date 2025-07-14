@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "setup:playwright": "bunx --bun playwright install",
-    "dev": "next dev --turbopack",
-    "build": "next build",
+    "dev": "bunx --bun next dev --turbopack",
+    "build": "bunx --bun next build",
+    "start": "bun run build && bun preview",
     "preview": "bun run scripts/preview-server.ts",
     "storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook dev -p 6006",
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook build",
