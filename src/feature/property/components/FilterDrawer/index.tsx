@@ -264,20 +264,6 @@ export function FilterDrawer({ open, onClose, onApplyFilter, onClearFilter, curr
 
         <Divider  />
 
-        {/* その他の項目 */}
-        <Box >
-          <Typography variant='subtitle2' >
-            その他の項目
-          </Typography>
-          <TextField
-            size='small'
-            placeholder='単語を入力してください'
-            value={localFilter.otherItems || ''}
-            onChange={(e) => handleDateChange('otherItems', e.target.value)}
-            fullWidth
-          />
-        </Box>
-
         {/* タグ */}
         <Box >
           <Box >

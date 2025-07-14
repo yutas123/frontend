@@ -28,7 +28,6 @@ export interface PropertyFilter {
   studyStartDateTo?: string;
   purchaseDateFrom?: string;
   purchaseDateTo?: string;
-  otherItems?: string;
   tags?: string[];
 }
 
