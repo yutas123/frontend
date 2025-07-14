@@ -44,7 +44,7 @@
 src/
 ├── app/                     # 🔹 Next.js App Router (Provider/Routing)
 │   ├── (auth)/              # 認証済みルートグループ
-│   │   └── property/        # 物件管理ページ
+│   │   └── properties/        # 物件管理ページ
 │   ├── (public)/            # パブリックルートグループ
 │   ├── layout.tsx           # グローバルレイアウト
 │   └── template.tsx         # テンプレート
@@ -56,7 +56,7 @@ src/
 │   │   ├── components/      # UI コンポーネント
 │   │   └── types/           # 型定義
 ├── feature/                 # 🔹 機能モジュール (ドメインベース)
-│   └── property/            # 物件管理機能
+│   └── properties/            # 物件管理機能
 │       ├── components/      # UI コンポーネント
 │       ├── hooks/           # ビジネスロジック Hook
 │       ├── stores/          # 状態管理
@@ -231,14 +231,14 @@ modules/[module-name]/
 ##### ✅ 推奨: API データフェッチ
 
 ```typescript
-// modules/property/hooks/useProperty.ts
+// modules/properties/hooks/useProperties.ts
 import { useQuery } from '@tanstack/react-query';
 import { propertyService } from '../services';
 
-export const useProperty = (id: string) => {
+export const useProperties = (id: string) => {
   return useQuery({
-    queryKey: ['property', id],
-    queryFn: () => propertyService.getProperty(id),
+    queryKey: ['properties', id],
+    queryFn: () => propertyService.getProperties(id),
     enabled: !!id,
   });
 };
@@ -247,21 +247,21 @@ export const useProperty = (id: string) => {
 ##### ✅ 推奨: モジュール内ローカル状態
 
 ```typescript
-// modules/property/hooks/usePropertyDialog.ts
-export const usePropertyDialog = () => {
+// modules/properties/hooks/usePropertiesDialog.ts
+export const usePropertiesDialog = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(
+  const [selectedProperties, setSelectedProperties] = useState<Properties | null>(
     null
   );
 
-  const openDialog = (property: Property) => {
-    setSelectedProperty(property);
+  const openDialog = (property: Properties) => {
+    setSelectedProperties(property);
     setIsOpen(true);
   };
 
   return {
     isOpen,
-    selectedProperty,
+    selectedProperties,
     openDialog,
     closeDialog: () => setIsOpen(false),
   };
@@ -416,7 +416,7 @@ const PdfPage = () => {
 
 ```typescript
 // ❌ グローバルにAPIデータをキャッシュ
-const useGlobalPropertyStore = create(set => ({
+const useGlobalPropertiesStore = create(set => ({
   properties: [],
   fetchProperties: async () => {
     const data = await propertyService.getProperties();
@@ -425,13 +425,13 @@ const useGlobalPropertyStore = create(set => ({
 }));
 
 // ❌ コンポーネント内で直接API呼び出し
-const PropertyList = () => {
+const PropertiesList = () => {
   const [properties, setProperties] = useState([]);
 
   useEffect(() => {
     propertyService.getProperties().then(setProperties); // カスタムHookで抽象化すべき
     // or
-    client.GET('/property');
+    client.GET('/properties');
   }, []);
 };
 
@@ -450,10 +450,10 @@ const PdfPage = () => {
 
 | 層/フォルダ   | 命名キーワード | 例                  |
 | ------------- | -------------- | ------------------- |
-| UI Components | `XxxComponent` | `PropertyList`      |
-| Container     | `XxxContainer` | `PropertyContainer` |
-| Hook          | `useXxx`       | `useProperty`       |
-| Store         | `useXxxStore`  | `usePropertyStore`  |
+| UI Components | `XxxComponent` | `PropertiesList`      |
+| Container     | `XxxContainer` | `PropertiesContainer` |
+| Hook          | `useXxx`       | `useProperties`       |
+| Store         | `useXxxStore`  | `usePropertiesStore`  |
 | Service       | `xxxService`   | `propertyService`   |
 
 ## 7. テスト戦略

@@ -1,3 +1,3 @@
 export { default as DefaultTitle } from './Default';
-export { default as PropertyDetailsTitle } from './PropertyDetails';
+export { default as PropertiesDetailsTitle } from './PropertiesDetails';
 export { default as SearchTitle } from './Search';
