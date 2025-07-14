@@ -7,6 +7,6 @@ import { PropertyListPage } from '@/feature/properties/components/Property/ListP
  * URL: /properties/
  * 仕様: PRP-01-01
  */
-export default function PropertysPage() {
+export default function PropertiesPage() {
   return <PropertyListPage />;
 }
