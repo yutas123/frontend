@@ -41,11 +41,11 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
       return <SelectFile addFiles={addFiles} />;
     }
     if (status === STATUS.IN_PROGRESS) {
-      return <Typography variant='body_sm_Regular'>アップロード中です</Typography>;
+      return <Typography variant='body_sm_regular'>アップロード中です</Typography>;
     }
     if (status === STATUS.COMPLETED) {
       return (
-        <Typography variant='body_sm_Regular' align='center'>
+        <Typography variant='body_sm_regular' align='center'>
           アップロードが完了しました
           <br />
           書類解析中です
@@ -78,7 +78,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
   return (
     <Dialog open maxWidth='sm' fullWidth>
       <DialogTitle>
-        <Typography variant='body_m_Bold'>書類アップロード</Typography>
+        <Typography variant='body_md_bold'>書類アップロード</Typography>
       </DialogTitle>
 
       <DialogContent dividers>

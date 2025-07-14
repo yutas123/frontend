@@ -46,7 +46,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
         onDragOver={(e) => e.preventDefault()}
       >
         <Stack alignItems='center' spacing={1}>
-          <Typography variant='body_sm_Regular'>こちらにドラッグ＆ドロップもしくは</Typography>
+          <Typography variant='body_sm_regular'>こちらにドラッグ＆ドロップもしくは</Typography>
           <Button
             variant='outlined'
             component='label'
