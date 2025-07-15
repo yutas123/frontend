@@ -1,6 +1,5 @@
 import type { Middleware } from 'openapi-fetch';
 import { useAuthStore } from '@/modules/auth/stores';
-import { useTenantStore } from '@/modules/tenant/stores';
 
 /**
  * 認証ミドルウェア - OpenAPI仕様に基づく必要なヘッダーを追加
@@ -11,10 +10,9 @@ const authMiddleware: Middleware = {
     try {
       const authState = useAuthStore.getState();
       const user = authState.user;
-      const tenantState = useTenantStore.getState();
 
-      if (tenantState.tenantId) {
-        request.headers.set('x-tenant-id', tenantState.tenantId);
+      if (user?.tenantId) {
+        request.headers.set('x-tenant-id', user.tenantId);
       }
       if (user?.actorType) {
         request.headers.set('x-actor-type', user.actorType);

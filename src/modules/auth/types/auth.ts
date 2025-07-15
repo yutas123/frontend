@@ -1,6 +1,7 @@
 export interface User {
   id: string;
   username: string;
+  tenantId: string;
   email: string;
   name: string;
   avatar?: string;

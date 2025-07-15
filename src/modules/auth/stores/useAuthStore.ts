@@ -7,6 +7,7 @@ import type { AuthResult, AuthState, User } from '@/modules/auth/types/auth';
 const mockUser: User = {
   id: '1',
   username: 'mock_user',
+  tenantId: '1',
   email: 'mock@example.com',
   name: 'Mock User',
   avatar: 'https://mui.com/static/images/avatar/1.jpg',
