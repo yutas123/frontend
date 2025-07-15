@@ -1,7 +1,7 @@
-import OperatingStatement from '@/feature/propertiesDeatils/components/OperatingStatement';
+import { OperatingStatementTable } from '@/feature/propertiesDetails/components/columnMapTable/OperatingStatementTable';
 
 const OperatingStatementPage = () => {
-  return <OperatingStatement />;
+  return <OperatingStatementTable />;
 };
 
 export default OperatingStatementPage;

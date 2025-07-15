@@ -1,7 +1,7 @@
-import Land from '@/feature/propertiesDeatils/components/Land';
+import LandTable from '@/feature/propertiesDetails/components/columnMapTable/LandTable';
 
 const LandPage = () => {
-  return <Land />;
+  return <LandTable />;
 };
 
 export default LandPage;

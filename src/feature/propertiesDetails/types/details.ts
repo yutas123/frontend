@@ -1,3 +1,14 @@
+// 仮 物件情報(土地)
+export interface LandDetailsResponse {
+  id: string;
+  item: string;
+  content: string;
+  remark: string;
+  reference: string;
+  lastUpdated: string; // ISO 8601
+  updater: string;
+}
+
 // 仮レントロール
 export interface RentrollDetailsResponse {
   id: string;

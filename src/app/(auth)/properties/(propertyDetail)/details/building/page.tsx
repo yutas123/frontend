@@ -1,7 +1,7 @@
-import Building from '@/feature/propertiesDeatils/components/Building';
+import { BuildingTable } from '@/feature/propertiesDetails/components/columnMapTable/BuildingTable';
 
 const BuildingPage = () => {
-  return <Building />;
+  return <BuildingTable />;
 };
 
 export default BuildingPage;

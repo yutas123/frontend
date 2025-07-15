@@ -2,7 +2,7 @@
 
 import { Box, Container } from '@mui/material';
 import type React from 'react';
-import { Header } from '@/feature/propertiesDeatils/components';
+import { Header } from '@/feature/propertiesDetails/components';
 import { PropertiesDetailsTitle } from '@/modules/appshell/Title/';
 
 const Template = ({ children }: { children: React.ReactNode }) => {

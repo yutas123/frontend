@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
 export default function SideNaviList() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const propertyId = searchParams.get('propertyId') || '';
+  const propertyId = searchParams.get('property_id') || '';
 
   // TODO: propertyId not found 処理
   useEffect(() => {
