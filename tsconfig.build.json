@@ -1,9 +1,16 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
   "exclude": [
     "node_modules",
     "dist",
-    "storybook-static", 
+    "storybook-static",
     ".next",
     "**/*.stories.ts",
     "**/*.stories.tsx",
