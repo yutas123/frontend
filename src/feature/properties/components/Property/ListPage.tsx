@@ -5,8 +5,10 @@ import { PropertyTable } from '@/feature/properties/components/PropertyTable';
 import { usePropertyListPage } from '@/feature/properties/hooks/usePropertyListPage';
 import { Search } from '@/shared/ui/Search';
 import { Title } from '@/shared/ui/Title';
+import { useHead } from '@/modules/head';
 
 export function PropertyListPage() {
+  const { meta } = useHead({ title: '物件一覧' });
   const {
     query,
     currentPage,
@@ -28,7 +30,7 @@ export function PropertyListPage() {
         sx={{ mb: 3 }}
         leftSlot={[
           <Typography key='title' variant='h5' component='h1'>
-            物件一覧
+            {meta.title}
           </Typography>,
         ]}
         centerSlot={[
