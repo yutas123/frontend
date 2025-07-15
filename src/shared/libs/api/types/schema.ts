@@ -15,7 +15,7 @@ export interface paths {
          * 物件検索
          * @description 指定された条件で物件を検索します。
          */
-        get: operations["PropertiesController_searchProperties"];
+        get: operations["PropertyController_searchProperties"];
         put?: never;
         post?: never;
         delete?: never;
@@ -35,18 +35,18 @@ export interface paths {
          * 物件詳細取得
          * @description 指定されたIDの物件詳細を取得します。
          */
-        get: operations["PropertiesController_getProperties"];
+        get: operations["PropertyController_getProperty"];
         /**
          * 物件更新
          * @description 指定されたIDの物件情報を更新します。
          */
-        put: operations["PropertiesController_updateProperties"];
+        put: operations["PropertyController_updateProperty"];
         post?: never;
         /**
          * 物件削除
          * @description 指定されたIDの物件を論理削除します。
          */
-        delete: operations["PropertiesController_deleteProperties"];
+        delete: operations["PropertyController_deleteProperty"];
         options?: never;
         head?: never;
         patch?: never;
@@ -65,7 +65,7 @@ export interface paths {
          * 物件登録
          * @description 名前を指定して新しい物件を登録します。
          */
-        post: operations["PropertiesController_createProperties"];
+        post: operations["PropertyController_createProperty"];
         delete?: never;
         options?: never;
         head?: never;
@@ -112,11 +112,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 書類アップロードURL発行
+         * @description 書類アップロードURLを発行します。物件IDとファイル名を指定します。
+         */
+        post: operations["DocumentController_publishDocumentUploadUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        PropertiesSummaryResponse: {
+        PropertySummaryResponse: {
             /**
              * @description 物件ID
              * @example 123e4567-e89b-12d3-a456-426614174000
@@ -149,9 +169,9 @@ export interface components {
              */
             createdAt: string;
         };
-        SearchPropertiesResponse: {
+        SearchPropertyResponse: {
             /** @description 物件リスト */
-            items: components["schemas"]["PropertiesSummaryResponse"][];
+            items: components["schemas"]["PropertySummaryResponse"][];
             /**
              * @description 総件数
              * @example 150
@@ -183,7 +203,7 @@ export interface components {
              */
             hasPrevious: boolean;
         };
-        GetPropertiesResponse: {
+        GetPropertyResponse: {
             /**
              * @description 物件ID
              * @example 123e4567-e89b-12d3-a456-426614174000
@@ -283,7 +303,7 @@ export interface components {
              */
             location?: string;
         };
-        CreatePropertiesRequest: {
+        CreatePropertyRequest: {
             /**
              * @description 物件名
              * @example 新宿タワーマンション
@@ -327,7 +347,7 @@ export interface components {
              */
             note?: string;
         };
-        UpdatePropertiesRequest: {
+        UpdatePropertyRequest: {
             /**
              * @description 物件名
              * @example 新宿タワーマンション
@@ -402,6 +422,20 @@ export interface components {
              */
             updatedAt: string;
         };
+        PublishDocumentUploadUrlRequest: {
+            /**
+             * @description 物件ID
+             * @example 11111111-1111-1111-1111-111111111111
+             */
+            propertyId: string;
+        };
+        PublishDocumentUploadUrlResponse: {
+            /**
+             * @description 書類アップロードURL
+             * @example https://account-name.dfs.core.windows.net/my-filesystem/sas-token
+             */
+            uploadUrl: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -411,7 +445,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    PropertiesController_searchProperties: {
+    PropertyController_searchProperties: {
         parameters: {
             query?: {
                 /** @description 物件名での検索 */
@@ -442,7 +476,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SearchPropertiesResponse"];
+                    "application/json": components["schemas"]["SearchPropertyResponse"];
                 };
             };
             /** @description バリデーションエラー */
@@ -461,7 +495,7 @@ export interface operations {
             };
         };
     };
-    PropertiesController_getProperties: {
+    PropertyController_getProperty: {
         parameters: {
             query?: never;
             header?: {
@@ -484,7 +518,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetPropertiesResponse"];
+                    "application/json": components["schemas"]["GetPropertyResponse"];
                 };
             };
             /** @description 物件が見つかりません */
@@ -503,7 +537,7 @@ export interface operations {
             };
         };
     };
-    PropertiesController_updateProperties: {
+    PropertyController_updateProperty: {
         parameters: {
             query?: never;
             header?: {
@@ -520,7 +554,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdatePropertiesRequest"];
+                "application/json": components["schemas"]["UpdatePropertyRequest"];
             };
         };
         responses: {
@@ -530,7 +564,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetPropertiesResponse"];
+                    "application/json": components["schemas"]["GetPropertyResponse"];
                 };
             };
             /** @description バリデーションエラー */
@@ -556,7 +590,7 @@ export interface operations {
             };
         };
     };
-    PropertiesController_deleteProperties: {
+    PropertyController_deleteProperty: {
         parameters: {
             query?: never;
             header?: {
@@ -596,7 +630,7 @@ export interface operations {
             };
         };
     };
-    PropertiesController_createProperties: {
+    PropertyController_createProperty: {
         parameters: {
             query?: never;
             header?: {
@@ -610,7 +644,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreatePropertiesRequest"];
+                "application/json": components["schemas"]["CreatePropertyRequest"];
             };
         };
         responses: {
@@ -620,7 +654,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetPropertiesResponse"];
+                    "application/json": components["schemas"]["GetPropertyResponse"];
                 };
             };
             /** @description バリデーションエラー */
@@ -714,6 +748,49 @@ export interface operations {
             };
             /** @description 書類が見つかりません */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DocumentController_publishDocumentUploadUrl: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishDocumentUploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description 書類アップロードURLが発行されました。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
