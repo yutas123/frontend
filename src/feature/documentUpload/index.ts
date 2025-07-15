@@ -2,4 +2,4 @@
 export { DocumentUploadDialog } from './components/Dialog';
 
 // Stores
-export { useFile } from './hooks/useDocumentUpload';
+export { useDocumentUpload } from './hooks/useDocumentUpload';

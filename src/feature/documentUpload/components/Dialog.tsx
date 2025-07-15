@@ -1,9 +1,13 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import type React from 'react';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useDocumentUpload } from '../hooks/useDocumentUpload';
+import type { UploadFile, UploadFileSchemaType } from '../types/documentUpload';
+import { uploadFileSchema } from '../types/schema';
 import { SelectedFileList } from './List';
 import { SelectFile } from './SelectFile';
 
@@ -19,11 +23,25 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
     COMPLETED: 'completed',
   };
 
-  const { files, removeFile, addFiles, clearFiles, uploadFiles } = useDocumentUpload();
   const [status, setStatus] = useState(STATUS.READY);
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+
+  const { control, setValue, trigger, reset, getFieldState, formState } = useForm<UploadFileSchemaType>({
+    resolver: zodResolver(uploadFileSchema),
+    defaultValues: { fileWithPath: [] },
+  });
+
+  const { handleOnChange, addFiles, handleRemoveFile, uploadFiles } = useDocumentUpload(
+    fileList,
+    setFileList,
+    setValue,
+    trigger,
+    getFieldState,
+    formState
+  );
 
   const onClickCancel = () => {
-    clearFiles();
+    reset();
     onClose();
   };
 
@@ -39,7 +57,17 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
 
   const dialogContent = () => {
     if (status === STATUS.READY) {
-      return <SelectFile addFiles={addFiles} />;
+      return (
+        <SelectFile
+          fileList={fileList}
+          setFileList={setFileList}
+          control={control}
+          trigger={trigger}
+          setFormValue={setValue}
+          handleOnChange={handleOnChange}
+          addFiles={addFiles}
+        />
+      );
     }
     if (status === STATUS.IN_PROGRESS) {
       return <Typography variant='body_sm_regular'>アップロード中です</Typography>;
@@ -68,7 +96,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
           <Button variant='outlined' onClick={onClickCancel} disabled={status !== STATUS.READY}>
             キャンセル
           </Button>
-          <Button variant='contained' onClick={onClickUpload} disabled={status !== STATUS.READY || !files.length}>
+          <Button variant='contained' onClick={onClickUpload} disabled={status !== STATUS.READY || !fileList.length}>
             アップロード
           </Button>
         </Stack>
@@ -85,7 +113,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
       <DialogContent dividers>
         <Stack spacing={1} alignItems='center'>
           {dialogContent()}
-          <SelectedFileList files={files} removeFile={removeFile} isReady={status === STATUS.READY} />
+          <SelectedFileList files={fileList} removeFile={handleRemoveFile} isReady={status === STATUS.READY} />
         </Stack>
       </DialogContent>
 

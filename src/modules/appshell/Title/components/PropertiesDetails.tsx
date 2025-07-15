@@ -3,6 +3,8 @@
 import { MoreHoriz } from '@mui/icons-material';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
+import { useState } from 'react';
+import { DocumentUploadDialog } from '@/feature/documentUpload';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
 import { Title } from '@/shared/ui/Title';
@@ -12,6 +14,17 @@ type PropertiesDetailsProps = {};
 const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
+
+  const [isOpenUploadDialog, setIsOpenUploadDialog] = useState<boolean>(false);
+  const onCloseUploadDialog = () => {
+    setIsOpenUploadDialog(false);
+  };
+  const onClickUploadButton = () => {
+    setIsOpenUploadDialog(true);
+  };
+  const mockData = {
+    propertyId: '11111111-1111-1111-1111-111111111111',
+  };
 
   const handleSearch = (value: string) => {
     router.push(`/properties/search?q=${value}`);
@@ -57,12 +70,15 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
       >
         基本情報
       </Button>
+      {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
     </Box>,
   ];
   const rightSlot = [
     <Search expand={true} isExpanded={false} key='right-0' color='white' onSearch={handleSearch} />,
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
-      <Button variant='contained'>書類アップロード</Button>
+      <Button variant='contained' onClick={onClickUploadButton}>
+        書類アップロード
+      </Button>
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
       <IconButton>

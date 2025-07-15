@@ -1,11 +1,10 @@
 import { createHmac } from 'node:crypto';
-import { BlockBlobClient } from '@azure/storage-blob';
 import { client } from '@/shared/libs/api';
-import type { SelectedFile } from '../types/documentUpload';
+import type { UploadFile } from '../types/documentUpload';
 
 // 検証用URLにファイルアップロード時使用
 // TODO: 関数ごと削除する
-const _requestUploadTest = async (file: SelectedFile) => {
+const _requestUploadTest = async (file: UploadFile) => {
   const accountName = 'streaiusertemplocal';
   const accountKey = 'lbRleAXZIXHpT9WELAmx2uq4szIM/R+JlANCb9lezm5Z81hFuf4JJSsO4/u+GeIVMnS4Zg0CMCW++AStv3QmhA==';
   const containerName = 'ct-real-estate-ai-user-temp-local';
@@ -98,24 +97,24 @@ export class DocumentUploadService {
     }
   }
 
-  async uploadFiles(sasUrl: string, file: SelectedFile, onProgress: (percent: number) => void): Promise<void> {
+  async uploadFiles(_sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
     try {
-      const blobName = encodeURIComponent(file.relativePath || file.file.name);
-      const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
+      // const blobName = encodeURIComponent(file.relativePath || file.file.name);
+      // const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
 
       // 検証用のURLだと動かない
-      await blockBlobClient.uploadData(file.file, {
-        blobHTTPHeaders: { blobContentType: file.file.type },
-        onProgress: (progress) => {
-          const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
-          onProgress(percent);
-        },
-      });
+      // await blockBlobClient.uploadData(file.file, {
+      //   blobHTTPHeaders: { blobContentType: file.file.type },
+      //   onProgress: (progress) => {
+      //     const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
+      //     onProgress(percent);
+      //   },
+      // });
 
       // 以下検証用コード
       // TODO: 削除する
-      // await _requestUploadTest(file);
-      // onProgress(100);
+      await _requestUploadTest(file);
+      onProgress(100);
     } catch (error) {
       // TODO: エラーハンドリング
       console.error('Upload error:', error);

@@ -1,41 +1,55 @@
-import { useState } from 'react';
 import type { FileWithPath } from 'react-dropzone';
+import type { FormState, UseFormGetFieldState, UseFormSetValue, UseFormTrigger } from 'react-hook-form';
 import { documentUploadService } from '../services/documentUploadService';
-import type { SelectedFile } from '../types/documentUpload';
+import type { UploadFile, UploadFileSchemaType } from '../types/documentUpload';
 
-export const useDocumentUpload = () => {
-  const [files, setFiles] = useState<SelectedFile[]>([]);
-
-  const removeFile = (index: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
+export const useDocumentUpload = (
+  fileList: UploadFile[],
+  setFileList: React.Dispatch<React.SetStateAction<UploadFile[]>>,
+  setFormValue: UseFormSetValue<UploadFileSchemaType>,
+  trigger: UseFormTrigger<UploadFileSchemaType>,
+  getFieldState: UseFormGetFieldState<UploadFileSchemaType>,
+  formState: FormState<UploadFileSchemaType>
+) => {
+  const handleOnChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    const files: FileWithPath[] = Array.from(e.target.files);
+    addFiles(files);
   };
 
-  const addFiles = (files: FileWithPath[]) => {
-    setFiles((prev) => [
-      ...prev,
-      ...files.map((file): SelectedFile => {
-        return {
-          file: file,
-          name: file.name,
-          hasUploaded: false,
-          progress: 0,
-          relativePath: file.relativePath || file.webkitRelativePath,
-        };
-      }),
-    ]);
+  const addFiles = async (files: FileWithPath[]) => {
+    setFormValue('fileWithPath', files, { shouldValidate: true });
+
+    const isValid = await trigger('fileWithPath');
+
+    if (!isValid) {
+      const { error } = getFieldState('fileWithPath', formState);
+      alert(error?.message ?? '不明なエラーです');
+      return;
+    }
+
+    const newFileList = files.map((file) => ({
+      file: file,
+      name: file.name,
+      hasUploaded: false,
+      relativePath: file.relativePath || file.webkitRelativePath,
+      progress: 0,
+    }));
+
+    setFileList((prev) => [...prev, ...newFileList]);
   };
 
-  const clearFiles = () => {
-    setFiles([]);
+  const handleRemoveFile = (index: number) => {
+    setFileList((prev) => prev.toSpliced(index, 1));
   };
 
   const uploadFiles = async (propertyId: string) => {
     try {
       await Promise.all(
-        files.map(async (file, index) => {
+        fileList.map(async (file, index) => {
           const sasUrl = await documentUploadService.getUploadUrl(propertyId);
           await documentUploadService.uploadFiles(sasUrl, file, (percent) => {
-            setFiles((prev) => {
+            setFileList((prev) => {
               prev[index].progress = percent;
               if (prev[index].progress === 100) {
                 prev[index].hasUploaded = true;
@@ -52,10 +66,9 @@ export const useDocumentUpload = () => {
   };
 
   return {
-    files,
-    removeFile,
+    handleOnChange,
     addFiles,
-    clearFiles,
+    handleRemoveFile,
     uploadFiles,
   };
 };

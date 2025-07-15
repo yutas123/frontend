@@ -2,29 +2,37 @@
 
 import { Folder, WarningAmberOutlined } from '@mui/icons-material';
 import { Button, Paper, Stack, Typography } from '@mui/material';
-import { useDropzone } from 'react-dropzone';
+import { type FileWithPath, useDropzone } from 'react-dropzone';
+import { type Control, type UseFormSetValue, type UseFormTrigger, useController } from 'react-hook-form';
+import type { UploadFile, UploadFileSchemaType } from '../types/documentUpload';
+import { uploadFileField } from '../types/schema';
 
 interface SelctFileProps {
-  addFiles: (files: Array<File>) => void;
+  fileList: UploadFile[];
+  setFileList: React.Dispatch<React.SetStateAction<UploadFile[]>>;
+  trigger: UseFormTrigger<UploadFileSchemaType>;
+  setFormValue: UseFormSetValue<UploadFileSchemaType>;
+  control: Control<UploadFileSchemaType>;
+  handleOnChange: (e: React.ChangeEvent<HTMLInputElement>) => Promise<void>;
+  addFiles: (files: FileWithPath[]) => Promise<void>;
 }
 
-export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
-  const acceptFileTypes = '.png,.jpg,.jpeg,.tif,.pdf,.rvt,.zip';
+export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setFormValue, handleOnChange, addFiles }) => {
+  const { field } = useController({
+    control,
+    name: 'fileWithPath',
+  });
 
-  const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      addFiles(Array.from(event.target.files));
-    }
-  };
-
-  const onDrop = (acceptedFiles: File[]) => {
-    console.log(acceptedFiles);
-    if (acceptedFiles) {
-      addFiles(Array.from(acceptedFiles));
-    }
-  };
-
-  const { getRootProps, getInputProps } = useDropzone({ onDrop, noClick: true });
+  const { getRootProps, getInputProps } = useDropzone({
+    onDrop: (acceptedFiles: FileWithPath[]) => {
+      console.log(acceptedFiles);
+      field.onChange(acceptedFiles);
+      addFiles(acceptedFiles);
+      setFormValue('fileWithPath', acceptedFiles);
+      trigger('fileWithPath');
+    },
+    noClick: true,
+  });
 
   return (
     <>
@@ -68,7 +76,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
                 webkitdirectory=''
                 directory=''
                 hidden
-                onChange={onFileChange}
+                onChange={handleOnChange}
               />
             </Button>
             <Button
@@ -80,7 +88,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
               }}
             >
               ファイルを選択
-              <input type='file' multiple hidden onChange={onFileChange} accept={acceptFileTypes} />
+              <input type='file' multiple hidden onChange={handleOnChange} accept={uploadFileField.type.toString()} />
             </Button>
           </Stack>
           <Typography variant='caption'>アップロード可能形式：zip / jpeg / png / pdf</Typography>
