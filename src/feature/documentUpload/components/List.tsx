@@ -22,9 +22,9 @@ export const SelectedFileList: React.FC<SelectedFileListProps> = ({ files, remov
     }
   };
 
-  const progressBar = (hasUploaded: boolean) => {
-    if (!isReady && !hasUploaded) {
-      return <LinearProgress />;
+  const progressBar = (file: SelectedFile) => {
+    if (!isReady && !file.hasUploaded) {
+      return <LinearProgress variant='determinate' value={file.progress} />;
     }
   };
 
@@ -35,8 +35,7 @@ export const SelectedFileList: React.FC<SelectedFileListProps> = ({ files, remov
           <ListItem secondaryAction={secondaryAction(index, file.hasUploaded)}>
             <ListItemText primary={file.name} />
           </ListItem>
-          {progressBar(file.hasUploaded)}
-          {/* プログレスバーは一旦仮置き */}
+          {progressBar(file)}
           <Divider />
         </React.Fragment>
       ))}

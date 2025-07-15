@@ -3,7 +3,7 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import type React from 'react';
 import { useState } from 'react';
-import { useDocumentUpload } from '../hooks/useFile';
+import { useDocumentUpload } from '../hooks/useDocumentUpload';
 import { SelectedFileList } from './List';
 import { SelectFile } from './SelectFile';
 
@@ -29,9 +29,12 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
 
   const onClickUpload = async () => {
     setStatus(STATUS.IN_PROGRESS);
-    console.log(files);
-    await uploadFiles(propertyId);
-    setStatus(STATUS.COMPLETED);
+    try {
+      await uploadFiles(propertyId);
+      setStatus(STATUS.COMPLETED);
+    } catch {
+      // TODO: エラーハンドリング
+    }
   };
 
   const dialogContent = () => {

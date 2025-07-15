@@ -1,1 +1,1 @@
-export { useFile } from './useFile';
+export { useFile } from './useDocumentUpload';
