@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  typescript: {
+    /**
+     * ビルド時にtsconfig.build.jsonを使用する
+     * storie.tsxとtest.tsxを除外しないとメモリリークする
+     */
+    tsconfigPath: 'tsconfig.build.json',
+  },
 };
 
 export default nextConfig;
