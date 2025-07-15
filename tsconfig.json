@@ -23,6 +23,6 @@
       "@mui/material/colors": ["./src/shared/ui/colors"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "next-env.d.ts", "dist/types/**/*.ts"],
-  "exclude": ["node_modules", "dist", "storybook-static", ".next"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts", "next-env.d.ts"],
+  "exclude": ["node_modules", "dist", "storybook-static", ".next", "**/*.stories.ts", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"]
 }
