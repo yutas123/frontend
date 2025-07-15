@@ -20,9 +20,15 @@ const PDFPage: Story['render'] = (args: PDFViewerProps) => {
     </PDFProvider>
   );
 };
+
+const pdfUrl =
+  process.env.NODE_ENV === 'development'
+    ? '/compressed.tracemonkey-pldi-08.pdf'
+    : `${process.env.NEXT_PUBLIC_APP_BASE_PATH}/compressed.tracemonkey-pldi-08.pdf`;
+
 export const PDFViewer: Story = {
   args: {
-    pdfUrl: '/compressed.tracemonkey-pldi-08.pdf',
+    pdfUrl,
   },
   render: PDFPage,
 };
