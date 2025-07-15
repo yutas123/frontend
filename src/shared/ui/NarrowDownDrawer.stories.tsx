@@ -1,9 +1,9 @@
-import { Button } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useState } from 'react';
 import { createUIComponentMeta } from '@/shared/storybook/constants/ui';
 import NarrowDownDrawer, { type NarrowDownDrawerProps } from '@/shared/ui/NarrowDownDrawer';
-import { Search } from './Search';
+import Search from '@/shared/ui/Search';
 
 const meta: Meta<NarrowDownDrawerProps> = {
   title: 'UI/NarrowDownDrawer',
@@ -48,9 +48,11 @@ export const Closed: Story = {
     ],
     actions: (
       <>
-        <Button variant='outlined' color='inherit'>
-          クリア
-        </Button>
+        <Stack bgcolor='common.white' borderRadius={1}>
+          <Button variant='outlined' color='inherit'>
+            クリア
+          </Button>
+        </Stack>
         <Button variant='contained' color='primary'>
           絞り込む
         </Button>

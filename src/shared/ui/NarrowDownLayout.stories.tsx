@@ -1,4 +1,4 @@
-import { Button, drawerClasses } from '@mui/material';
+import { Button, drawerClasses, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useEffect, useState } from 'react';
@@ -68,9 +68,11 @@ const Sidebar = ({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }
       }}
       actions={
         <>
-          <Button variant='outlined' color='inherit'>
-            クリア
-          </Button>
+          <Stack bgcolor='common.white' borderRadius={1}>
+            <Button variant='outlined' color='inherit'>
+              クリア
+            </Button>
+          </Stack>
           <Button variant='contained' color='primary'>
             絞り込む
           </Button>

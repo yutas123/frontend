@@ -292,15 +292,17 @@ export const themeObject: ThemeOptions = {
         }),
       },
     },
+    MuiAlert: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          boxShadow: theme.shadows[6],
+        }),
+      },
+    },
     MuiButton: {
       styleOverrides: {
-        root: ({ theme, ownerState }) => ({
+        root: ({ _theme, _ownerState }) => ({
           boxShadow: 'none',
-          ...(ownerState.variant === 'outlined' && {
-            '&:not(.Mui-hover), &:not(.Mui-focusVisible), &:not(.Mui-active)': {
-              backgroundColor: theme.palette.common.white,
-            },
-          }),
         }),
       },
     },
