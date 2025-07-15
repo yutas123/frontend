@@ -2,26 +2,29 @@
 
 import { Folder, WarningAmberOutlined } from '@mui/icons-material';
 import { Button, Paper, Stack, Typography } from '@mui/material';
+import { useDropzone } from 'react-dropzone';
 
 interface SelctFileProps {
   addFiles: (files: Array<File>) => void;
 }
 
 export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
-  const acceptFileTypes = '.png,.jpg,.jpeg,.tif,.pdf,.rvt.zip';
+  const acceptFileTypes = '.png,.jpg,.jpeg,.tif,.pdf,.rvt,.zip';
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
       addFiles(Array.from(event.target.files));
     }
   };
 
-  const handleDrop = (event: React.DragEvent) => {
-    event.preventDefault();
-    if (event.dataTransfer.files) {
-      addFiles(Array.from(event.dataTransfer.files));
+  const onDrop = (acceptedFiles: File[]) => {
+    console.log(acceptedFiles);
+    if (acceptedFiles) {
+      addFiles(Array.from(acceptedFiles));
     }
   };
+
+  const { getRootProps, getInputProps } = useDropzone({ onDrop, noClick: true });
 
   return (
     <>
@@ -33,6 +36,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
       </Stack>
 
       <Paper
+        {...getRootProps()}
         variant='outlined'
         sx={(theme) => ({
           border: '2px dashed',
@@ -42,22 +46,42 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
           backgroundColor: theme.palette.primaryBlue[50],
           width: '100%',
         })}
-        onDrop={handleDrop}
-        onDragOver={(e) => e.preventDefault()}
       >
+        <input {...getInputProps()} />
         <Stack alignItems='center' spacing={1}>
           <Typography variant='body_sm_regular'>こちらにドラッグ＆ドロップもしくは</Typography>
-          <Button
-            variant='outlined'
-            component='label'
-            startIcon={<Folder />}
-            sx={{
-              backgroundColor: 'white',
-            }}
-          >
-            フォルダ・ファイルを選択
-            <input hidden multiple type='file' onChange={handleFileChange} accept={acceptFileTypes} />
-          </Button>
+          <Stack direction='row' spacing={1}>
+            <Button
+              variant='outlined'
+              component='label'
+              startIcon={<Folder />}
+              sx={{
+                backgroundColor: 'white',
+              }}
+            >
+              フォルダを選択
+              <input
+                type='file'
+                multiple
+                /* @ts-expect-error */
+                webkitdirectory=''
+                directory=''
+                hidden
+                onChange={onFileChange}
+              />
+            </Button>
+            <Button
+              variant='outlined'
+              component='label'
+              startIcon={<Folder />}
+              sx={{
+                backgroundColor: 'white',
+              }}
+            >
+              ファイルを選択
+              <input type='file' multiple hidden onChange={onFileChange} accept={acceptFileTypes} />
+            </Button>
+          </Stack>
           <Typography variant='caption'>アップロード可能形式：zip / jpeg / png / pdf</Typography>
         </Stack>
       </Paper>

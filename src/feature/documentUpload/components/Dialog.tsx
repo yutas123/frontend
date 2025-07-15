@@ -3,22 +3,23 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import type React from 'react';
 import { useState } from 'react';
-import { useFile } from '../hooks';
+import { useDocumentUpload } from '../hooks/useFile';
 import { SelectedFileList } from './List';
 import { SelectFile } from './SelectFile';
 
 interface DocumentUploadDialogProps {
   onClose: () => void;
+  propertyId: string;
 }
 
-export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onClose }) => {
+export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onClose, propertyId }) => {
   const STATUS = {
     READY: 'ready',
     IN_PROGRESS: 'inProgress',
     COMPLETED: 'completed',
   };
 
-  const { files, removeFile, addFiles, clearFiles, updateProgress } = useFile();
+  const { files, removeFile, addFiles, clearFiles, uploadFiles } = useDocumentUpload();
   const [status, setStatus] = useState(STATUS.READY);
 
   const onClickCancel = () => {
@@ -28,11 +29,8 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
 
   const onClickUpload = async () => {
     setStatus(STATUS.IN_PROGRESS);
-    // ダミー処理
-    for (let i = 0; i < files.length; i++) {
-      await new Promise((resolve) => setTimeout(resolve, Math.random() * 5 * 1000));
-      updateProgress(i, 100);
-    }
+    console.log(files);
+    await uploadFiles(propertyId);
     setStatus(STATUS.COMPLETED);
   };
 

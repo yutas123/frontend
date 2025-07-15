@@ -10,19 +10,20 @@ interface SelectedFileListProps {
 }
 
 export const SelectedFileList: React.FC<SelectedFileListProps> = ({ files, removeFile, isReady }) => {
-  const secondaryAction = (index: number, progress: number) => {
+  const secondaryAction = (index: number, hasUploaded: boolean) => {
     if (isReady) {
       return (
         <IconButton edge='end' onClick={() => removeFile(index)}>
           <Close />
         </IconButton>
       );
-    } else if (progress === 100) {
+    } else if (hasUploaded) {
       return <Typography variant='body2'>完了</Typography>;
     }
   };
-  const progressBar = (progress: number) => {
-    if (!isReady && progress < 100) {
+
+  const progressBar = (hasUploaded: boolean) => {
+    if (!isReady && !hasUploaded) {
       return <LinearProgress />;
     }
   };
@@ -30,11 +31,11 @@ export const SelectedFileList: React.FC<SelectedFileListProps> = ({ files, remov
   return (
     <List sx={{ width: '100%' }}>
       {files.map((file, index) => (
-        <React.Fragment key={file.file.name}>
-          <ListItem secondaryAction={secondaryAction(index, file.progress)}>
-            <ListItemText primary={file.file.name} />
+        <React.Fragment key={file.name}>
+          <ListItem secondaryAction={secondaryAction(index, file.hasUploaded)}>
+            <ListItemText primary={file.name} />
           </ListItem>
-          {progressBar(file.progress)}
+          {progressBar(file.hasUploaded)}
           {/* プログレスバーは一旦仮置き */}
           <Divider />
         </React.Fragment>
