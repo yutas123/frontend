@@ -51,6 +51,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ addFiles }) => {
         <Stack alignItems='center' spacing={1}>
           <Typography variant='body_sm_regular'>こちらにドラッグ＆ドロップもしくは</Typography>
           <Stack direction='row' spacing={1}>
+            {/* TODO: ボタンデザイン決定次第変更予定 */}
             <Button
               variant='outlined'
               component='label'
