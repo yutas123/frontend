@@ -1,8 +1,7 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
-import { useHead } from '@/modules/head';
+import React, { useState } from 'react';
+import { BasicInfoDialog } from '@/feature/basicInfoDialog/components/Dialog';
 /**
  * 物件詳細｜概要画面
  * URL: /properties/summary/?property_id=xxxxx
@@ -10,20 +9,38 @@ import { useHead } from '@/modules/head';
  */
 
 export default function PropertiesSummaryPage() {
-  const searchParams = useSearchParams();
-  const propertyId = searchParams.get('property_id');
+  const [dialogOpen, setDialogOpen] = React.useState(true);
+  const [mode, setMode] = useState<'view' | 'edit' | null>('view');
 
-  const { meta, updateHead } = useHead({ title: '物件詳細｜概要' });
-
-  useEffect(() => {
-    const title = propertyId ? `物件${propertyId}｜物件詳細｜概要` : '物件詳細｜概要';
-    updateHead({ title });
-  }, [propertyId, updateHead]);
+  // TODO：APIからデータを取得
+  const [data, setData] = React.useState({
+    propertyName: '新宿ビルディング',
+    projectName: '開発計画2025',
+    owner: '佐藤',
+    remarks: '備考なし',
+    source: 2,
+    status: 1,
+    dropReason: 3,
+    lastUpdated: new Date().toISOString(),
+  });
 
   return (
     <div>
-      <h1>{meta.title}</h1>
-      <p>物件ID: {propertyId}</p>
+      <BasicInfoDialog
+        open={dialogOpen}
+        mode={mode}
+        data={data}
+        onClose={() => setDialogOpen(false)}
+        onEdit={() => setMode('edit')}
+        onCancelEdit={() => setMode('view')}
+        onSave={(updated) => {
+          setData({
+            ...updated,
+            lastUpdated: new Date().toISOString(),
+          });
+          setMode('view');
+        }}
+      />
     </div>
   );
 }
