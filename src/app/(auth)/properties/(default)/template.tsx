@@ -3,8 +3,11 @@
 import { Box, Container } from '@mui/material';
 import type React from 'react';
 import DefaultTitle from '@/modules/appshell/Title/components/Default';
+import { useHead } from '@/modules/head';
 
 const Template = ({ children }: { children: React.ReactNode }) => {
+  const { meta } = useHead({ title: '物件一覧' });
+
   return (
     <Box
       component='section'
@@ -15,7 +18,7 @@ const Template = ({ children }: { children: React.ReactNode }) => {
         flexDirection: 'column',
       }}
     >
-      <DefaultTitle />
+      <DefaultTitle title={meta.title ?? ''} />
       <Container sx={{ p: 2 }}>{children}</Container>
     </Box>
   );
