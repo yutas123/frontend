@@ -10,9 +10,11 @@ const mockUser: User = {
   email: 'mock@example.com',
   name: 'Mock User',
   avatar: 'https://mui.com/static/images/avatar/1.jpg',
+  actorType: 'user',
+  actorOid: 'mock-user-oid',
 };
 
-export const useAuthStore = create<AuthState>()(
+const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
@@ -21,6 +23,7 @@ export const useAuthStore = create<AuthState>()(
 
       initialize: () => {
         set({ isLoading: true });
+        // TODO: 本実装の際に仮ログインするロジックを削除する
         setTimeout(() => {
           const currentUser = get().user;
           set({
@@ -97,3 +100,5 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
+
+export default useAuthStore;

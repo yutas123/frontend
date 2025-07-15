@@ -4,6 +4,8 @@ export interface User {
   email: string;
   name: string;
   avatar?: string;
+  actorType?: 'user' | 'staff' | 'batch';
+  actorOid?: string;
 }
 
 export interface AuthResult {
