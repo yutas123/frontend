@@ -40,7 +40,8 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
   const currentPage = paginationModel.page + 1;
 
   // TODO: 担当者IDを使用して物件詳細ページに遷移（暫定的な実装） これはダミーデータなので、実際のデータに変更する必要がある
-  const handlePropertyClick = (assigneeId: string) => router.push(`/properties/summary?property_id=${assigneeId}`);
+  const handlePropertyClick = (assigneeId: string) =>
+    router.push(`/properties/details/land/?property_id=${assigneeId}`);
 
   // 値変更ハンドラー
   const handleFieldChange = (rowId: string, field: string, newValue: any) => {
