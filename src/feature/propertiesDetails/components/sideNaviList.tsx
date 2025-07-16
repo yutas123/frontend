@@ -1,7 +1,7 @@
 'use client';
 
 import { Divider, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 type NavItem = { ja: string; en: string };
@@ -17,6 +17,7 @@ const navItems: NavItem[] = [
 export default function SideNaviList() {
   const _searchParams = useSearchParams();
   const bathPath = useBasePath();
+  const pathname = usePathname();
   //cons_searchParamsseRouter();
   //const propertyId = searchParams.get('property_id') || '';
 
@@ -29,17 +30,17 @@ export default function SideNaviList() {
   //   }
   // }, [propertyId, router]);
 
-  const generateUrl = (en: string, propertyId: string) => {
-    console.log('bathPath', bathPath);
-    return `${bathPath}/properties/details/${en}/?property_id=${propertyId}`;
-  };
+  const generateUrl = (en: string, propertyId: string) =>
+    `${bathPath}/properties/details/${en}/?property_id=${propertyId}`;
+
+  const isSelected = (en: string) => pathname.includes(en);
 
   return (
     <List component='nav' sx={{ minWidth: 260 }}>
       {navItems.map((item) => (
         <div key={item.en}>
           <ListItem disablePadding>
-            <ListItemButton component='a' href={generateUrl(item.en, propertyId)}>
+            <ListItemButton component='a' href={generateUrl(item.en, propertyId)} selected={isSelected(item.en)}>
               <ListItemText primary={item.ja} />
             </ListItemButton>
           </ListItem>
