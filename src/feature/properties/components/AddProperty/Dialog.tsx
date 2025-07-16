@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import type React from 'react';
 import { useState } from 'react';
+import { getAcquisitionRouteOptions } from '@/shared/libs/api/utils/optionHelpers';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -32,11 +33,7 @@ interface ValidationErrors {
   propertyName?: string;
 }
 
-const informationSourceOptions = [
-  { value: 'route1', label: 'ルートA' },
-  { value: 'route2', label: 'ルートB' },
-  { value: 'route3', label: 'ルートC' },
-];
+const informationSourceOptions = getAcquisitionRouteOptions();
 
 export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onClose, onConfirm }) => {
   const [formData, setFormData] = useState<FormData>({
