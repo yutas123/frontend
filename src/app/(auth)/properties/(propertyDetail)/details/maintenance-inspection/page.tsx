@@ -1,7 +1,7 @@
-import MaintenanceInspection from '@/feature/propertiesDeatils/components/MaintenanceInspection';
+import { MaintenanceInspectionTable } from '@/feature/propertiesDetails/components/columnMapTable/MaintnanceInspectionTable';
 
 const MaintenanceInspectionPage = () => {
-  return <MaintenanceInspection />;
+  return <MaintenanceInspectionTable />;
 };
 
 export default MaintenanceInspectionPage;

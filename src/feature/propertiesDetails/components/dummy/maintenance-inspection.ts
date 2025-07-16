@@ -1,0 +1,58 @@
+import type { MaintenanceInspectionResponse } from '../../types/details';
+
+export const maintenanceInspectionDummy: MaintenanceInspectionResponse[] = [
+  {
+    id: '1',
+    item: '受変電設備年次停電点検',
+    legal: true,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: '点検報告書.pdf',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+  {
+    id: '2',
+    item: '水質検査',
+    legal: true,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: '検査結果.xlsx',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+  {
+    id: '3',
+    item: '防水補修清掃',
+    legal: false,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: 'ー',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+  {
+    id: '4',
+    item: '汚水・排水槽清掃',
+    legal: false,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: '清掃記録.pdf',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+  {
+    id: '5',
+    item: '消防設備点検',
+    legal: true,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: '点検票.pdf',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+  {
+    id: '6',
+    item: '非常用発電機運転点検',
+    legal: true,
+    lastAction: 'XXXX年XX月XX日',
+    content: ['指摘事項1', '指摘事項2', '指摘事項3'],
+    reference: 'ー',
+    lastUpdated: '2025-12-12T12:12:00.000Z',
+  },
+];
