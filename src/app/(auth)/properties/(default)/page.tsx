@@ -1,10 +1,10 @@
 'use client';
 
-import { Container } from '@mui/material';
+import { Button, Container } from '@mui/material';
 import { useState } from 'react';
-import { PropertiesTable } from '@/feature/properties/components';
+import { AddPropertyDialog, PropertiesTable } from '@/feature/properties/components';
 import { SideBar } from '@/feature/properties/components/Properties/SideBar';
-import { useProperties } from '@/feature/properties/hooks';
+import { useAddPropertyDialog, useProperties } from '@/feature/properties/hooks';
 import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 
 /**
@@ -16,6 +16,7 @@ export default function PropertiessPage() {
   const [open, setOpen] = useState(false);
   const toggleDrawer = () => setOpen(!open);
   const { data: searchResponse, isLoading, refetch } = useProperties();
+  const { isOpen, open: openDialog, close, handleConfirm } = useAddPropertyDialog();
 
   return (
     <NarrowDownLayout
@@ -23,8 +24,12 @@ export default function PropertiessPage() {
       isOpen={open}
     >
       <Container>
+        <Button variant='contained' onClick={openDialog} sx={{ mb: 2 }}>
+          新規物件登録（仮置き）
+        </Button>
         <PropertiesTable properties={searchResponse} isLoading={isLoading} />
       </Container>
+      <AddPropertyDialog open={isOpen} onClose={close} onConfirm={handleConfirm} />
     </NarrowDownLayout>
   );
 }
