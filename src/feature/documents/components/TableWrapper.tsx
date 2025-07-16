@@ -15,7 +15,7 @@ interface DocumentRow {
   updatedBy: { id: string; name: string };
 }
 
-const folderRootPath = '/';
+const folderRootPath = '';
 const routeBase = 'properties/documents';
 
 //ダミーデータ
@@ -38,7 +38,6 @@ const allDocuments: DocumentRow[] = [
     createdAt: '2024-03-10T15:00:00.000Z',
     updatedBy: { id: 'user321', name: '高橋美咲' },
   },
-  //空フォルダ画面確認用
   {
     id: '201',
     type: 'folder',
@@ -48,16 +47,17 @@ const allDocuments: DocumentRow[] = [
     createdAt: '2024-02-25T13:00:00.000Z',
     updatedBy: { id: 'user789', name: '山田一郎' },
   },
+  //空フォルダ画面確認用
   {
     id: '202',
     type: 'folder',
-    name: '2024年度書類',
+    name: '2024年度書類(空)',
     filePath: '2024年度書類',
     updatedAt: '2024-02-10T14:20:00.000Z',
     createdAt: '2024-01-05T11:15:00.000Z',
     updatedBy: { id: 'user456', name: '佐藤花子' },
   },
-  //フォルダ潜る確認用
+  //フォルダ潜る確認
   {
     id: '301',
     type: 'file',
