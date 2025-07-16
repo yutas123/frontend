@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
+import TableWrapper from '@/feature/documents/components/TableWrapper';
 import { useHead } from '@/modules/head';
 /**
  * 書類一覧画面
@@ -24,6 +25,7 @@ export default function PropertiesDocumentsPage() {
     <div>
       <h1>{meta.title}</h1>
       <p>物件ID: {propertyId}</p>
+      <TableWrapper />
     </div>
   );
 }
