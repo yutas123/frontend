@@ -1,8 +1,7 @@
 'use client';
 
 import { Divider, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 type NavItem = { ja: string; en: string };
 
@@ -12,20 +11,21 @@ const navItems: NavItem[] = [
   { ja: 'レントロール', en: 'rent-roll' },
   { ja: '収支管理', en: 'operating-statement' },
   { ja: '保守点検', en: 'maintenance-inspection' },
-  { ja: '入居者情報', en: 'tenant-information' },
 ];
 
 export default function SideNaviList() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const propertyId = searchParams.get('property_id') || '';
+  const _searchParams = useSearchParams();
+  //cons_searchParamsseRouter();
+  //const propertyId = searchParams.get('property_id') || '';
 
+  //仮
+  const propertyId = '1';
   // TODO: propertyId not found 処理
-  useEffect(() => {
-    if (!propertyId) {
-      router.replace('/404');
-    }
-  }, [propertyId, router]);
+  // useEffect(() => {
+  //   if (!propertyId) {
+  //     router.replace('/404');
+  //   }
+  // }, [propertyId, router]);
 
   const generateUrl = (en: string, propertyId: string) => `/properties/details/${en}/?property_id=${propertyId}`;
 
