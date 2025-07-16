@@ -2,16 +2,26 @@
 
 import { Button, Dialog, DialogActions, DialogContent, Stack, Typography } from '@mui/material';
 import type React from 'react';
+import { useState } from 'react';
 
 interface RegistrationCompleteDialogProps {
   open: boolean;
-  onClose: () => void;
-  onNext: () => void;
+  propertyId: string;
 }
 
-export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, onClose, onNext }) => {
+export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, propertyId }) => {
+  const [_isCompleteDialogOpen, setIsCompleteDialogOpen] = useState<boolean>(open);
+  const [_isUploadDialogOpen, setIsUploadDialogOpen] = useState<boolean>(false);
+  const onClose = () => {
+    setIsCompleteDialogOpen(false);
+  };
+  const onNext = () => {
+    // TODO: 書類アップロードダイアログを開く
+    setIsUploadDialogOpen(true);
+  };
+
   return (
-    <Dialog maxWidth='xs' open={open}>
+    <Dialog maxWidth='xs' open={isOpen}>
       <DialogContent dividers>
         <Stack
           alignItems='center'
