@@ -20,7 +20,7 @@ const mockMiddleware: Middleware = {
     }
 
     try {
-      const basePath = process.env.NEXT_PUBLIC_APP_BASE_PATH || '';
+      const basePath = process.env.NODE_ENV === 'development' ? undefined : process.env.NEXT_PUBLIC_APP_BASE_PATH || '';
 
       const mockDataUrl = `${basePath}/__mock__${pathname}/data.json`;
 

@@ -10,7 +10,6 @@ const Header = () => {
   const router = useRouter();
   const pathname = usePathname();
   const tabs: TabItem[] = useMemo(() => {
-    console.log(pathname);
     return [
       {
         children: '概要',

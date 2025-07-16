@@ -29,8 +29,10 @@ export default function SideNaviList() {
   //   }
   // }, [propertyId, router]);
 
-  const generateUrl = (en: string, propertyId: string) =>
-    `${bathPath}/properties/details/${en}/?property_id=${propertyId}`;
+  const generateUrl = (en: string, propertyId: string) => {
+    console.log('bathPath', bathPath);
+    return `${bathPath}/properties/details/${en}/?property_id=${propertyId}`;
+  };
 
   return (
     <List component='nav' sx={{ minWidth: 260 }}>

@@ -5,6 +5,7 @@
   "scripts": {
     "setup:playwright": "bunx --bun playwright install",
     "dev": "bunx --bun next dev --turbopack",
+    "dev:mock": "NEXT_PUBLIC_USE_MOCK=true bunx --bun next dev --turbopack",
     "build": "bunx --bun next build",
     "build:mock": "NEXT_PUBLIC_USE_MOCK=true bunx --bun next build",
     "start": "bun run build && bun preview",
