@@ -15,16 +15,15 @@ interface DocumentRow {
   updatedBy: { id: string; name: string };
 }
 
-// TODO: folderootpath確認
-const folderRootPath = '/uploads/documents';
-const routeBase = 'propertys/documents';
+const folderRootPath = '/';
+const routeBase = 'properties/documents';
 
 const allDocuments: DocumentRow[] = [
   {
     id: '101',
     type: 'file',
     name: '契約書_2024年度.pdf',
-    filePath: '/uploads/documents/契約書_2024年度.pdf',
+    filePath: '//契約書_2024年度.pdf',
     updatedAt: '2024-01-15T10:30:00.000Z',
     createdAt: '2024-01-01T09:00:00.000Z',
     updatedBy: { id: 'user123', name: '田中太郎' },
@@ -33,7 +32,7 @@ const allDocuments: DocumentRow[] = [
     id: '102',
     type: 'file',
     name: '目録一覧_2024.xlsx',
-    filePath: '/uploads/documents/目録一覧_2024.xlsx',
+    filePath: '/目録一覧_2024.xlsx',
     updatedAt: '2024-03-10T17:20:00.000Z',
     createdAt: '2024-03-10T15:00:00.000Z',
     updatedBy: { id: 'user321', name: '高橋美咲' },
@@ -42,7 +41,7 @@ const allDocuments: DocumentRow[] = [
     id: '201',
     type: 'folder',
     name: '契約関連',
-    filePath: '/uploads/documents/契約関連',
+    filePath: '/契約関連',
     updatedAt: '2024-03-01T08:45:00.000Z',
     createdAt: '2024-02-25T13:00:00.000Z',
     updatedBy: { id: 'user789', name: '山田一郎' },
@@ -51,7 +50,7 @@ const allDocuments: DocumentRow[] = [
     id: '202',
     type: 'folder',
     name: '2024年度書類',
-    filePath: '/uploads/documents/2024年度書類',
+    filePath: '/2024年度書類',
     updatedAt: '2024-02-10T14:20:00.000Z',
     createdAt: '2024-01-05T11:15:00.000Z',
     updatedBy: { id: 'user456', name: '佐藤花子' },

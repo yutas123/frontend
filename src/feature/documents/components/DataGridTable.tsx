@@ -30,10 +30,10 @@ interface TableProps {
 export const DataGridTable = ({ data, propertyId }: TableProps) => {
   // TODO : url確認properties/documents
   const buildFolderLink = (folder: string) =>
-    `/propertys/documents/?propertyId=${propertyId}&folder=${encodeURIComponent(folder)}`;
+    `/properties/documents/?propertyId=${propertyId}&folder=${encodeURIComponent(folder)}`;
   // TODO : file link 確認
   const buildFileLink = (folder: string) =>
-    `/propertys/documents/?propertyId=${propertyId}&file=${encodeURIComponent(folder)}`;
+    `/properties/documents/?propertyId=${propertyId}&file=${encodeURIComponent(folder)}`;
 
   const { selectedIds, setSelectedIds } = useSelectionActions();
 
@@ -116,18 +116,18 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
   ];
 
   // TODO : onclick アップロードモーダル, 色（仮）
-  // TODO: 一覧（root）にあるfolderの中身が空の時、書類なしの表示と同じでOk？
-  // layout要調整、親minheight
+  // TODO: スタイル調整
+
   if (data.length === 0) {
     return (
       <Box
         sx={{
           border: '1px dashed',
-          //   borderColor: '#2F76E9',
-          //   backgroundColor: 'rgba(47, 118, 233, 0.08)',
-          height: '100%',
+          borderColor: '#2F76E9',
+          backgroundColor: 'rgba(47, 118, 233, 0.08)',
+          height: '511px',
           flexGrow: 1,
-          minHeight: 0,
+          borderRadius: '6px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -152,7 +152,7 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
         rows={data}
         columns={columns}
         checkboxSelection
-        disableRowSelectionOnClick
+        // disableRowSelectionOnClick
         disableColumnMenu
         hideFooter
         rowSelectionModel={{ type: 'include', ids: new Set<string>(selectedIds) }}
@@ -166,6 +166,7 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
         <MenuItem onClick={() => alert(`Rename ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
           名前を変更
         </MenuItem>
+        <MenuItem onClick={() => alert(`move ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>移動</MenuItem>
         <MenuItem onClick={() => alert(`Delete ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
           <DeleteIcon />
           削除
