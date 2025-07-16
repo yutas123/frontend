@@ -3,7 +3,7 @@ paths:
   /api/v1/properties/search:
     get:
       description: 指定された条件で物件を検索します。
-      operationId: PropertiesController_searchProperties
+      operationId: PropertyController_searchProperties
       parameters:
         - name: x-actor-type
           in: header
@@ -74,7 +74,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SearchPropertiesResponse'
+                $ref: '#/components/schemas/SearchPropertyResponse'
         '400':
           description: バリデーションエラー
         '500':
@@ -87,7 +87,7 @@ paths:
   /api/v1/properties/{id}:
     get:
       description: 指定されたIDの物件詳細を取得します。
-      operationId: PropertiesController_getProperties
+      operationId: PropertyController_getProperty
       parameters:
         - name: x-actor-type
           in: header
@@ -118,7 +118,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertiesResponse'
+                $ref: '#/components/schemas/GetPropertyResponse'
         '404':
           description: 物件が見つかりません
         '500':
@@ -130,7 +130,7 @@ paths:
         - 物件
     put:
       description: 指定されたIDの物件情報を更新します。
-      operationId: PropertiesController_updateProperties
+      operationId: PropertyController_updateProperty
       parameters:
         - name: x-actor-type
           in: header
@@ -160,14 +160,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdatePropertiesRequest'
+              $ref: '#/components/schemas/UpdatePropertyRequest'
       responses:
         '200':
           description: 物件が正常に更新されました
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertiesResponse'
+                $ref: '#/components/schemas/GetPropertyResponse'
         '400':
           description: バリデーションエラー
         '404':
@@ -181,7 +181,7 @@ paths:
         - 物件
     delete:
       description: 指定されたIDの物件を論理削除します。
-      operationId: PropertiesController_deleteProperties
+      operationId: PropertyController_deleteProperty
       parameters:
         - name: x-actor-type
           in: header
@@ -221,7 +221,7 @@ paths:
   /api/v1/properties:
     post:
       description: 名前を指定して新しい物件を登録します。
-      operationId: PropertiesController_createProperties
+      operationId: PropertyController_createProperty
       parameters:
         - name: x-actor-type
           in: header
@@ -244,14 +244,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreatePropertiesRequest'
+              $ref: '#/components/schemas/CreatePropertyRequest'
       responses:
         '201':
           description: 物件が正常に登録されました
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetPropertiesResponse'
+                $ref: '#/components/schemas/GetPropertyResponse'
         '400':
           description: バリデーションエラー
         '500':
@@ -365,6 +365,49 @@ paths:
       summary: 書類リネーム
       tags:
         - 書類
+  /api/v1/documents:
+    post:
+      description: 書類アップロードURLを発行します。物件IDとファイル名を指定します。
+      operationId: DocumentController_publishDocumentUploadUrl
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishDocumentUploadUrlRequest'
+      responses:
+        '200':
+          description: 書類アップロードURLが発行されました。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishDocumentUploadUrlResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類アップロードURL発行
+      tags:
+        - 書類
 info:
   title: Real Estate API
   description: 不動産検索API - マルチテナント対応
@@ -380,7 +423,7 @@ components:
       name: x-tenant-id
       description: テナントIDヘッダー（必須）
   schemas:
-    PropertiesSummaryResponse:
+    PropertySummaryResponse:
       type: object
       properties:
         id:
@@ -414,14 +457,14 @@ components:
         - status
         - acquisitionRoute
         - createdAt
-    SearchPropertiesResponse:
+    SearchPropertyResponse:
       type: object
       properties:
         items:
           description: 物件リスト
           type: array
           items:
-            $ref: '#/components/schemas/PropertiesSummaryResponse'
+            $ref: '#/components/schemas/PropertySummaryResponse'
         total:
           type: number
           description: 総件数
@@ -454,7 +497,7 @@ components:
         - totalPages
         - hasNext
         - hasPrevious
-    GetPropertiesResponse:
+    GetPropertyResponse:
       type: object
       properties:
         id:
@@ -553,7 +596,7 @@ components:
         - createdBy
         - updatedByType
         - updatedBy
-    CreatePropertiesRequest:
+    CreatePropertyRequest:
       type: object
       properties:
         name:
@@ -599,7 +642,7 @@ components:
           example: 特別な取引条件あり
       required:
         - name
-    UpdatePropertiesRequest:
+    UpdatePropertyRequest:
       type: object
       properties:
         name:
@@ -682,3 +725,22 @@ components:
         - note
         - createdAt
         - updatedAt
+    PublishDocumentUploadUrlRequest:
+      type: object
+      properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 11111111-1111-1111-1111-111111111111
+          maxLength: 100
+      required:
+        - propertyId
+    PublishDocumentUploadUrlResponse:
+      type: object
+      properties:
+        uploadUrl:
+          type: string
+          description: 書類アップロードURL
+          example: https://account-name.dfs.core.windows.net/my-filesystem/sas-token
+      required:
+        - uploadUrl

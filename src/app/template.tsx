@@ -2,7 +2,7 @@
 
 import type React from 'react';
 import { useEffect } from 'react';
-import { useAuthStore } from '@/modules/auth/stores/useAuthStore';
+import { useAuthStore } from '@/modules/auth/stores';
 import { Navbar } from '@/modules/Navbar';
 import Layout from '@/shared/ui/Layout';
 

@@ -18,7 +18,7 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
         minHeight: '52px',
         width: '100%',
         backgroundColor: (theme) => theme.palette.secondaryBlueGray['50'],
-        py: (theme) => theme.spacing(1.75),
+        py: (theme) => theme.spacing(1),
         px: (theme) => theme.spacing(3),
         ...props.sx,
       }}
@@ -30,6 +30,7 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
           alignItems: 'center',
           gap: 1,
           flexGrow: 0,
+          maxHeight: '36px',
         }}
       >
         {leftSlot}
@@ -42,6 +43,7 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
           justifyContent: 'center',
           flex: '1 1 auto',
           gap: 1,
+          maxHeight: '36px',
         }}
       >
         {centerSlot}
@@ -53,6 +55,7 @@ export const Title: React.FC<TitleProps> = ({ leftSlot = [], centerSlot = [], ri
           alignItems: 'center',
           gap: 1,
           flexGrow: 0,
+          maxHeight: '36px',
         }}
       >
         {rightSlot}
