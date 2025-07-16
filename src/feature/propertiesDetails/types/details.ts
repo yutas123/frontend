@@ -32,3 +32,6 @@ export interface RentrollDetailsResponse {
   reference: string;
   lastUpdated: string; // ISO 8601
 }
+
+//add type for inspection
+//MaintenanceInspectionResponse
