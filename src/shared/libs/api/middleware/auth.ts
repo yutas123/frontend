@@ -1,18 +1,28 @@
 import type { Middleware } from 'openapi-fetch';
+import { useAuthStore } from '@/modules/auth/stores';
 
 /**
- * Mock authentication middleware to add Bearer token to requests
+ * 認証ミドルウェア - OpenAPI仕様に基づく必要なヘッダーを追加
+ * AuthStoreとTenantモジュールから動的に認証情報を取得
  */
 const authMiddleware: Middleware = {
   async onRequest({ request }) {
     try {
-      // Mock token for development
-      const token = 'mock-jwt-token';
-      if (token) {
-        request.headers.set('Authorization', `Bearer ${token}`);
+      const authState = useAuthStore.getState();
+      const user = authState.user;
+
+      if (user?.tenantId) {
+        request.headers.set('x-tenant-id', user.tenantId);
+      }
+      if (user?.actorType) {
+        request.headers.set('x-actor-type', user.actorType);
+      }
+      if (user?.actorOid) {
+        request.headers.set('x-actor-oid', user.actorOid);
       }
     } catch (error) {
-      console.error('Error fetching authorization token:', error);
+      console.error('Error setting authentication headers:', error);
+      throw error;
     }
 
     return request;

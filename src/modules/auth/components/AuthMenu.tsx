@@ -5,7 +5,7 @@ import { CircularProgress, MenuItem } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useState } from 'react';
-import { useAuthStore } from '@/modules/auth/stores/useAuthStore';
+import { useAuthStore } from '@/modules/auth/stores';
 
 const AuthMenu = () => {
   const router = useRouter();

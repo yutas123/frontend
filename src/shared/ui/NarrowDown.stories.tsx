@@ -5,7 +5,7 @@ import NarrowDown, { type NarrowDownProps } from '@/shared/ui/NarrowDown';
 const meta: Meta<NarrowDownProps> = {
   title: 'UI/NarrowDown',
   component: NarrowDown,
-  ...createUIComponentMeta('search'),
+  ...createUIComponentMeta('narrowDown'),
   tags: ['autodocs'],
 } satisfies Meta<NarrowDownProps>;
 
@@ -15,10 +15,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    isOpen: false,
+    isOpen: true,
     onClick: () => {
       console.log('clicked');
     },
   },
-  render: (args) => <NarrowDown {...args} />,
+  render: (args) => {
+    return <NarrowDown {...args} />;
+  },
 };

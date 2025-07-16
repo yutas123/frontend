@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 import type React from 'react';
 import type { PropsWithChildren } from 'react';
-import { useAuthStore } from '@/modules/auth/stores/useAuthStore';
+import { useAuthStore } from '@/modules/auth/stores';
 import Loading from '@/shared/ui/Loading';
 
 /**

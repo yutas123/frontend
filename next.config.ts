@@ -8,11 +8,22 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   typescript: {
+    /**
+     * ビルド時にtsconfig.build.jsonを使用する
+     * storie.tsxとtest.tsxを除外しないとメモリリークする
+     */
+    tsconfigPath: 'tsconfig.build.json',
+    // !! WARN !!
+    // Dangerously allow production builds to successfully complete even if
+    // your project has type errors.
+    // !! WARN !!
     ignoreBuildErrors: true,
+  },
+  eslint: {
+    // Warning: This allows production builds to successfully complete even if
+    // your project has ESLint errors.
+    ignoreDuringBuilds: true,
   },
 };
 

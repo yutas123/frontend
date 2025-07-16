@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useState } from 'react';
 import AuthMenu from '@/modules/auth/components/AuthMenu';
-import { useAuthStore } from '@/modules/auth/stores/useAuthStore';
+import { useAuthStore } from '@/modules/auth/stores';
 
 const ToolbarMenu = () => {
   const router = useRouter();

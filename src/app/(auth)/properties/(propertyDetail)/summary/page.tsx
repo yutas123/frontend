@@ -7,6 +7,7 @@ import { BasicInfoDialog } from '@/feature/basicInfoDialog/components/Dialog';
  * URL: /properties/summary/?property_id=xxxxx
  * 仕様: PRP-02-01
  */
+import { SummaryMockTable } from '@/feature/propertiesDeatils/components/SummaryMockTable';
 
 export default function PropertiesSummaryPage() {
   const [dialogOpen, setDialogOpen] = React.useState(true);
@@ -41,6 +42,9 @@ export default function PropertiesSummaryPage() {
           setMode('view');
         }}
       />
+      <section style={{ marginTop: '2rem' }}>
+        <SummaryMockTable />
+      </section>
     </div>
   );
 }

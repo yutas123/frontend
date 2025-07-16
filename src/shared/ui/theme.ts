@@ -292,9 +292,16 @@ export const themeObject: ThemeOptions = {
         }),
       },
     },
+    MuiAlert: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          boxShadow: theme.shadows[6],
+        }),
+      },
+    },
     MuiButton: {
       styleOverrides: {
-        root: ({ _theme }) => ({
+        root: ({ _theme, _ownerState }) => ({
           boxShadow: 'none',
         }),
       },
