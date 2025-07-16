@@ -1,10 +1,10 @@
 import { Close } from '@mui/icons-material';
 import { Divider, IconButton, LinearProgress, List, ListItem, ListItemText, Typography } from '@mui/material';
 import React from 'react';
-import type { SelectedFile } from '../types/documentUpload';
+import type { UploadFile } from '../types/documentUpload';
 
 interface SelectedFileListProps {
-  files: SelectedFile[];
+  files: UploadFile[];
   removeFile: (index: number) => void;
   isReady: boolean;
 }
@@ -22,7 +22,8 @@ export const SelectedFileList: React.FC<SelectedFileListProps> = ({ files, remov
     }
   };
 
-  const progressBar = (file: SelectedFile) => {
+  const progressBar = (file: UploadFile) => {
+    console.log('file', file.progress);
     if (!isReady && !file.hasUploaded) {
       return <LinearProgress variant='determinate' value={file.progress} />;
     }
