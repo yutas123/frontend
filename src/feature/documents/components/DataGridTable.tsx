@@ -9,18 +9,8 @@ import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
+import type { DocumentRow } from '@/feature/documents/types/documents';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
-
-// TODO : 型 schemaから取得
-interface DocumentRow {
-  id: string;
-  type: 'file' | 'folder';
-  name: string;
-  filePath: string;
-  createdAt: string;
-  updatedAt: string;
-  updatedBy: { id: string; name: string };
-}
 
 interface TableProps {
   data: DocumentRow[];
@@ -28,12 +18,11 @@ interface TableProps {
 }
 
 export const DataGridTable = ({ data, propertyId }: TableProps) => {
-  // TODO : url確認properties/documents
   const buildFolderLink = (folder: string) =>
-    `/properties/documents/?propertyId=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // TODO : file link 確認
+    `/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
+  // TODO : file link 未定
   const buildFileLink = (folder: string) =>
-    `/properties/documents/?propertyId=${propertyId}&file=${encodeURIComponent(folder)}`;
+    `/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
 
   const { selectedIds, setSelectedIds } = useSelectionActions();
 
@@ -42,9 +31,14 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
   const openMenu = Boolean(menuAnchorEl);
 
   const handleMenuOpen = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    if (!selectedIds.includes(id)) {
+      setSelectedIds([id]);
+    }
+
     setMenuAnchorEl(e.currentTarget);
     setMenuDocId(id);
   };
+
   const handleMenuClose = () => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
@@ -76,12 +70,12 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       renderCell: ({ row }) => {
         const isFolder = row.type === 'folder';
         const rawPath = row.filePath;
-        // リンク見つからない場合 404
+        //TODO： リンク見つからない場合 404
         const url = rawPath ? (isFolder ? buildFolderLink(rawPath) : buildFileLink(rawPath)) : '/404';
-        // linkのデザイン要確認,仮：hover underline
+
         return (
           <Box display='flex' alignItems='center' justifyContent='space-between' width='100%'>
-            <MuiLink href={url} underline='hover' color={url === '/404' ? 'error' : 'inherit'}>
+            <MuiLink href={url} color={url === '/404' ? 'error' : 'inherit'}>
               {row.name}
             </MuiLink>
             <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.id)}>
@@ -152,7 +146,7 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
         rows={data}
         columns={columns}
         checkboxSelection
-        // disableRowSelectionOnClick
+        disableRowSelectionOnClick
         disableColumnMenu
         hideFooter
         rowSelectionModel={{ type: 'include', ids: new Set<string>(selectedIds) }}
@@ -163,11 +157,27 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       {/* TODO: 名前変更＆削除モーダル */}
 
       <Menu anchorEl={menuAnchorEl} open={openMenu} onClose={handleMenuClose}>
-        <MenuItem onClick={() => alert(`Rename ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
-          名前を変更
+        {selectedIds.length === 1 && (
+          <MenuItem
+            onClick={() =>
+              alert(`名前変更, クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+            }
+          >
+            名前を変更
+          </MenuItem>
+        )}
+        <MenuItem
+          onClick={() =>
+            alert(`移動、 クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+          }
+        >
+          移動
         </MenuItem>
-        <MenuItem onClick={() => alert(`move ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>移動</MenuItem>
-        <MenuItem onClick={() => alert(`Delete ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
+        <MenuItem
+          onClick={() =>
+            alert(`削除、 クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+          }
+        >
           <DeleteIcon />
           削除
         </MenuItem>
