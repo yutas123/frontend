@@ -1,5 +1,6 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
   Dialog,
@@ -14,73 +15,45 @@ import {
   Typography,
 } from '@mui/material';
 import type React from 'react';
-import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { type AddPropertyFormData, addPropertySchema } from '@/feature/properties/schema/addProperty';
 import { getAcquisitionRouteOptions } from '@/shared/libs/api/utils/optionHelpers';
 
 interface AddPropertyDialogProps {
   open: boolean;
   onClose: () => void;
-  onConfirm: (data: FormData) => void;
-}
-
-interface FormData {
-  propertyName: string;
-  personInCharge: string;
-  informationSourceRoute: string;
-}
-
-interface ValidationErrors {
-  propertyName?: string;
+  onConfirm: (data: AddPropertyFormData) => void;
 }
 
 const informationSourceOptions = getAcquisitionRouteOptions();
 
 export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onClose, onConfirm }) => {
-  const [formData, setFormData] = useState<FormData>({
-    propertyName: '',
-    personInCharge: '',
-    informationSourceRoute: '',
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    watch,
+  } = useForm<AddPropertyFormData>({
+    resolver: zodResolver(addPropertySchema),
+    defaultValues: {
+      propertyName: '',
+      personInCharge: '',
+      informationSourceRoute: '',
+    },
   });
 
-  const [errors, setErrors] = useState<ValidationErrors>({});
-
-  const handleChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-
-    if (field === 'propertyName' && value.trim() !== '') {
-      setErrors((prev) => ({ ...prev, propertyName: undefined }));
-    }
-  };
-
-  const handleConfirm = () => {
-    const newErrors: ValidationErrors = {};
-
-    if (!formData.propertyName.trim()) {
-      newErrors.propertyName = '物件名は必須です';
-    }
-
-    if (formData.propertyName.trim() === '三井物産ダミー駅前ファーストビルディング') {
-      newErrors.propertyName = '既に登録済みの物件名です';
-    }
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    onConfirm(formData);
+  const onSubmit = (data: AddPropertyFormData) => {
+    onConfirm(data);
     handleClose();
   };
 
   const handleClose = () => {
-    setFormData({
-      propertyName: '',
-      personInCharge: '',
-      informationSourceRoute: '',
-    });
-    setErrors({});
+    reset();
     onClose();
   };
+
+  const watchedValues = watch();
 
   return (
     <Dialog
@@ -114,10 +87,9 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <TextField
               fullWidth
               placeholder='入力してください'
-              value={formData.propertyName}
-              onChange={(e) => handleChange('propertyName', e.target.value)}
+              {...register('propertyName')}
               error={!!errors.propertyName}
-              helperText={errors.propertyName}
+              helperText={errors.propertyName?.message}
               size='medium'
             />
           </Stack>
@@ -126,13 +98,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
               担当者名
             </Typography>
-            <TextField
-              fullWidth
-              placeholder='入力してください'
-              value={formData.personInCharge}
-              onChange={(e) => handleChange('personInCharge', e.target.value)}
-              size='medium'
-            />
+            <TextField fullWidth placeholder='入力してください' {...register('personInCharge')} size='medium' />
           </Stack>
 
           <Stack spacing={1}>
@@ -141,8 +107,8 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             </Typography>
             <FormControl fullWidth>
               <Select
-                value={formData.informationSourceRoute}
-                onChange={(e) => handleChange('informationSourceRoute', e.target.value)}
+                {...register('informationSourceRoute')}
+                value={watchedValues.informationSourceRoute}
                 displayEmpty
                 size='medium'
               >
@@ -171,7 +137,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
           <Button variant='outlined' onClick={handleClose} sx={{ minWidth: 100 }}>
             キャンセル
           </Button>
-          <Button variant='contained' onClick={handleConfirm} sx={{ minWidth: 100 }}>
+          <Button variant='contained' onClick={handleSubmit(onSubmit)} sx={{ minWidth: 100 }}>
             決定
           </Button>
         </Stack>
