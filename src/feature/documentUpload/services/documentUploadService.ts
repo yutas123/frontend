@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac } from 'crypto';
 import { client } from '@/shared/libs/api';
 import type { UploadFile } from '../types/documentUpload';
 
