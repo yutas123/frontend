@@ -43,6 +43,11 @@ export const SummaryMockTable = () => {
     setEditingRowIndex(null);
   };
 
+  // TODO：APIから取得した物件IDと書類ID
+  const propertyId = '1';
+  const documentId = '2';
+  const url = `/properties/documents/details/?property_id=${propertyId}&document_id=${documentId}`;
+
   return (
     <TableContainer component={Paper}>
       <MuiTable>
@@ -112,7 +117,13 @@ export const SummaryMockTable = () => {
                   >
                     {data.referenceSource}
                   </Box>
-                  <ReferenceButton>参照箇所</ReferenceButton>
+                  <ReferenceButton
+                    onClick={() => {
+                      window.open(url, '_blank');
+                    }}
+                  >
+                    参照箇所
+                  </ReferenceButton>
                 </Box>
               </TableCell>
 
