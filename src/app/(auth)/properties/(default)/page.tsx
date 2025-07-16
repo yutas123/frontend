@@ -1,7 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import { useHead } from '@/modules/head';
+import { Container } from '@mui/material';
+import { useState } from 'react';
+import { PropertiesTable } from '@/feature/properties/components';
+import { SideBar } from '@/feature/properties/components/Properties/SideBar';
+import { useProperties } from '@/feature/properties/hooks';
+import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 
 /**
  * 物件一覧画面
@@ -9,11 +13,18 @@ import { useHead } from '@/modules/head';
  * 仕様: PRP-01-01
  */
 export default function PropertiessPage() {
-  const { meta } = useHead({ title: '物件一覧' });
+  const [open, setOpen] = useState(false);
+  const toggleDrawer = () => setOpen(!open);
+  const { data: searchResponse, isLoading, refetch } = useProperties();
+
   return (
-    <div>
-      <h1>{meta.title}</h1>
-      <Link href='/properties/summary/?property_id=1'>物件詳細</Link>
-    </div>
+    <NarrowDownLayout
+      sidebar={<SideBar isOpen={open} onToggle={toggleDrawer} onSearch={refetch} isLoading={isLoading} />}
+      isOpen={open}
+    >
+      <Container>
+        <PropertiesTable properties={searchResponse} isLoading={isLoading} />
+      </Container>
+    </NarrowDownLayout>
   );
 }

@@ -4,9 +4,11 @@ import { useRouter } from 'next/navigation';
 import { Search } from '@/shared/ui/Search';
 import { Title } from '@/shared/ui/Title';
 
-type DefaultTitleProps = {};
+type DefaultTitleProps = {
+  title?: string;
+};
 
-const DefaultTitle: React.FC<DefaultTitleProps> = (_props) => {
+const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
   const router = useRouter();
 
   const handleSearch = (value: string) => {
@@ -15,7 +17,7 @@ const DefaultTitle: React.FC<DefaultTitleProps> = (_props) => {
 
   const leftSlot = [
     <Typography key='left-1' variant='body_md_bold'>
-      Page Title
+      {props.title ?? ''}
     </Typography>,
   ];
   const centerSlot = [

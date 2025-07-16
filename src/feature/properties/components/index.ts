@@ -1,3 +1,2 @@
-export { PropertiesFilters } from './Properties/Filters';
-export { PropertiesList } from './Properties/List';
-export { PropertiesRegistration } from './Properties/Registration';
+export { default as Pagination } from './Properties/Pagination';
+export { default as PropertiesTable } from './Properties/Table';
