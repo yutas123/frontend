@@ -7,7 +7,7 @@ import { $api } from '@/shared/libs/api';
 export function useProperties(query: SearchPropertiesParams = {}) {
   return $api.useQuery(
     'get',
-    '/api/v1/properties/search',
+    '/api/v1/qs/searchProperties',
     {
       params: {
         query: query,
@@ -15,6 +15,7 @@ export function useProperties(query: SearchPropertiesParams = {}) {
     },
     {
       retry: false,
+      cache: 'no-store',
     }
   );
 }
