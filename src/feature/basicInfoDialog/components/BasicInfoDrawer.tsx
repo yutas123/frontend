@@ -32,19 +32,21 @@ export interface FormDataType {
 
 const optionsMap: Record<'source' | 'status' | 'dropReason', Option[]> = {
   source: [
-    { value: 1, label: 'ルートA' },
-    { value: 2, label: 'ルートB' },
-    { value: 3, label: 'ルートC' },
+    { value: 1, label: '直接' },
+    { value: 2, label: '社内' },
+    { value: 3, label: '仲介' },
   ],
   status: [
-    { value: 1, label: '進行中' },
-    { value: 2, label: '保留' },
-    { value: 3, label: '完了' },
+    { value: 1, label: '保有中' },
+    { value: 2, label: '検討中' },
+    { value: 3, label: '検討断念' },
+    { value: 4, label: '売却済' },
   ],
   dropReason: [
-    { value: 1, label: 'コスト高' },
-    { value: 2, label: '立地問題' },
-    { value: 3, label: '競合勝利' },
+    { value: 1, label: '価格' },
+    { value: 2, label: '立地' },
+    { value: 3, label: '他決' },
+    { value: 4, label: 'その他' },
   ],
 };
 
