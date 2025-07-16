@@ -2,6 +2,7 @@
 
 import { Divider, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
+import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 type NavItem = { ja: string; en: string };
 
@@ -15,6 +16,7 @@ const navItems: NavItem[] = [
 
 export default function SideNaviList() {
   const _searchParams = useSearchParams();
+  const bathPath = useBasePath();
   //cons_searchParamsseRouter();
   //const propertyId = searchParams.get('property_id') || '';
 
@@ -27,7 +29,8 @@ export default function SideNaviList() {
   //   }
   // }, [propertyId, router]);
 
-  const generateUrl = (en: string, propertyId: string) => `/properties/details/${en}/?property_id=${propertyId}`;
+  const generateUrl = (en: string, propertyId: string) =>
+    `${bathPath}/properties/details/${en}/?property_id=${propertyId}`;
 
   return (
     <List component='nav' sx={{ minWidth: 260 }}>

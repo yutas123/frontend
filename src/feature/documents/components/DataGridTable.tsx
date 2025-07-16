@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
+import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 interface TableProps {
   data: DocumentRow[];
@@ -18,11 +19,12 @@ interface TableProps {
 }
 
 export const DataGridTable = ({ data, propertyId }: TableProps) => {
+  const bathPath = useBasePath();
   const buildFolderLink = (folder: string) =>
-    `/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
+    `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
   // TODO : file link 未定
   const buildFileLink = (folder: string) =>
-    `/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
+    `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
 
   const { selectedIds, setSelectedIds } = useSelectionActions();
 
