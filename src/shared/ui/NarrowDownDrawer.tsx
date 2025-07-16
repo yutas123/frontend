@@ -1,7 +1,8 @@
 'use client';
 
-import { Drawer, drawerClasses, Stack, type SxProps, type Theme, Typography } from '@mui/material';
+import { Box, Drawer, drawerClasses, Stack, type SxProps, svgIconClasses, type Theme, Typography } from '@mui/material';
 import NarrowDown from './NarrowDown';
+import { theme } from './theme';
 
 export interface NarrowDownItem {
   label: string;
@@ -20,7 +21,7 @@ export interface NarrowDownDrawerProps {
 }
 
 const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
-  const { open, onToggle, title, items, sx, actions, drawerHeight = 92, drawerWidth = 240 } = props;
+  const { open, onToggle, title, items, sx, actions, drawerHeight = 92, drawerWidth = 297 } = props;
   return (
     <Drawer
       sx={{
@@ -32,6 +33,9 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
           height: `calc(100vh - ${drawerHeight}px)`,
           top: drawerHeight,
           backgroundColor: (theme) => theme.palette.secondaryBlueGray['800'],
+        },
+        [`& .${svgIconClasses.root}`]: {
+          fill: theme.palette.common.white,
         },
         ...sx,
       }}
@@ -62,7 +66,7 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
               <Typography variant='body_sm_regular' color='secondaryBlueGray.300'>
                 {item.label}
               </Typography>
-              {item.children}
+              <Box sx={{ fontSize: (theme) => theme.typography.body_md_regular }}>{item.children}</Box>
             </Stack>
           );
         })}

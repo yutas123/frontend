@@ -1,4 +1,7 @@
-import { Box, Button, Checkbox, Chip, FormControlLabel, FormGroup, Stack, TextField } from '@mui/material';
+import { Box, Button, Checkbox, Chip, FormControlLabel, FormGroup, Stack, TextField, Typography } from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import type { Dayjs } from 'dayjs';
+import { useState } from 'react';
 import NarrowDownDrawer from '@/shared/ui/NarrowDownDrawer';
 
 interface SideBarProps {
@@ -9,8 +12,16 @@ interface SideBarProps {
 }
 
 export const SideBar = ({ isOpen, onToggle, onSearch, isLoading }: SideBarProps) => {
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [endDate, setEndDate] = useState<Dayjs | null>(null);
+
   const handleSearchProperties = () => {
     onSearch();
+  };
+
+  const handleClear = () => {
+    setStartDate(null);
+    setEndDate(null);
   };
 
   return (
@@ -67,20 +78,44 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading }: SideBarProps)
         {
           label: '検討開始日',
           children: (
-            <Stack spacing={2} sx={{ color: 'common.white' }}>
-              {/* TODO: 日付ピッカーを使用する */}
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
+              <DatePicker
+                label='YYY/M/D'
+                value={startDate}
+                onChange={(newValue) => {
+                  setStartDate(newValue);
+                }}
+              />
+              <Typography variant='body_sm_regular'>~</Typography>
+              <DatePicker
+                label='YYY/M/D'
+                value={endDate}
+                onChange={(newValue) => {
+                  setEndDate(newValue);
+                }}
+              />
             </Stack>
           ),
         },
         {
           label: '購入日',
           children: (
-            <Stack spacing={2} sx={{ color: 'common.white' }}>
-              {/* TODO: 日付ピッカーを使用する */}
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
+              <DatePicker
+                label='YYY/M/D'
+                value={startDate}
+                onChange={(newValue) => {
+                  setStartDate(newValue);
+                }}
+              />
+              <Typography variant='body_sm_regular'>~</Typography>
+              <DatePicker
+                label='YYY/M/D'
+                value={endDate}
+                onChange={(newValue) => {
+                  setEndDate(newValue);
+                }}
+              />
             </Stack>
           ),
         },
@@ -106,7 +141,7 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading }: SideBarProps)
       actions={
         <>
           <Stack bgcolor='common.white' borderRadius={1} sx={{ color: 'common.white' }}>
-            <Button variant='outlined' color='inherit'>
+            <Button variant='outlined' color='secondary' onClick={handleClear}>
               クリア
             </Button>
           </Stack>
