@@ -1,7 +1,7 @@
 'use client';
 
 import '@mui/material/styles';
-import { buttonBaseClasses, svgIconClasses, tableCellClasses } from '@mui/material';
+import { buttonBaseClasses, paginationItemClasses, svgIconClasses, tableCellClasses } from '@mui/material';
 import { linkClasses } from '@mui/material/Link';
 import { alpha, createTheme, type ThemeOptions } from '@mui/material/styles';
 import { typographyClasses } from '@mui/material/Typography';
@@ -367,6 +367,26 @@ export const themeObject: ThemeOptions = {
         }),
         separator: ({ theme }) => ({
           color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[500] : '#FFFFFF',
+        }),
+      },
+    },
+    MuiPagination: {
+      styleOverrides: {
+        root: ({ theme, ownerState }) => ({
+          ...(ownerState.color === 'secondary' &&
+            ownerState.shape === 'rounded' && {
+              [`& .${paginationItemClasses.root}`]: {
+                color: theme.palette.text.primary,
+                // backgroundColor: theme.palette.secondaryBlueGray[200],
+              },
+              [`& .${paginationItemClasses.root}.${paginationItemClasses.selected}`]: {
+                backgroundColor: `${theme.palette.secondaryBlueGray[200]}`,
+                color: theme.palette.text.primary,
+                '&:hover': {
+                  backgroundColor: `${theme.palette.secondaryBlueGray[300]}`,
+                },
+              },
+            }),
         }),
       },
     },

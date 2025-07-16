@@ -31,11 +31,8 @@ const Pagination: React.FC<PaginationProps> = (props) => {
         count={totalPages}
         page={currentPage}
         onChange={(_, page) => onPageChange(page)}
-        color='primary'
-        variant='outlined'
+        color='secondary'
         shape='rounded'
-        showFirstButton
-        showLastButton
       />
     </Stack>
   );

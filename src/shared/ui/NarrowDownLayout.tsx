@@ -10,6 +10,7 @@ const Main = styled('div', { shouldForwardProp: (prop) => prop !== 'open' })<{
 }>(({ theme, drawerWidth = 240 }) => ({
   flexGrow: 1,
   padding: theme.spacing(3),
+  paddingTop: theme.spacing(2),
   transition: theme.transitions.create('margin', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
