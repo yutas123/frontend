@@ -105,7 +105,7 @@ const SidePeak: React.FC<SidePeakProps> = ({
       {(actionLabel || secondaryActionLabel) && (
         <Stack
           direction='row'
-          justifyContent='space-between'
+          justifyContent={actionLabel && secondaryActionLabel ? 'space-between' : 'center'}
           alignItems='center'
           px={1}
           py={2}
@@ -115,13 +115,13 @@ const SidePeak: React.FC<SidePeakProps> = ({
             borderColor: 'grey.300',
           }}
         >
-          {actionLabel && (
-            <Button variant='outlined' color='inherit' onClick={onSecondaryAction} sx={{ flex: 1 }}>
+          {secondaryActionLabel && (
+            <Button variant='outlined' color='inherit' onClick={onSecondaryAction} sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}>
               {secondaryActionLabel}
             </Button>
           )}
           {actionLabel && (
-            <Button variant='contained' color='primary' onClick={onAction} sx={{ flex: 1 }}>
+            <Button variant='contained' color='primary' onClick={onAction} sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}>
               {actionLabel}
             </Button>
           )}
