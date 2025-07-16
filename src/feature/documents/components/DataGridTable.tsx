@@ -1,0 +1,177 @@
+'use client';
+
+import DeleteIcon from '@mui/icons-material/Delete';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import FolderIcon from '@mui/icons-material/Folder';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import { Box, Button, IconButton, Menu, MenuItem, Link as MuiLink, Typography } from '@mui/material';
+import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
+import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
+import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
+
+// TODO : 型 schemaから取得
+interface DocumentRow {
+  id: string;
+  type: 'file' | 'folder';
+  name: string;
+  filePath: string;
+  createdAt: string;
+  updatedAt: string;
+  updatedBy: { id: string; name: string };
+}
+
+interface TableProps {
+  data: DocumentRow[];
+  propertyId: string;
+}
+
+export const DataGridTable = ({ data, propertyId }: TableProps) => {
+  // TODO : url確認properties/documents
+  const buildFolderLink = (folder: string) =>
+    `/properties/documents/?propertyId=${propertyId}&folder=${encodeURIComponent(folder)}`;
+  // TODO : file link 確認
+  const buildFileLink = (folder: string) =>
+    `/properties/documents/?propertyId=${propertyId}&file=${encodeURIComponent(folder)}`;
+
+  const { selectedIds, setSelectedIds } = useSelectionActions();
+
+  const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
+  const [menuDocId, setMenuDocId] = useState<string | null>(null);
+  const openMenu = Boolean(menuAnchorEl);
+
+  const handleMenuOpen = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    setMenuAnchorEl(e.currentTarget);
+    setMenuDocId(id);
+  };
+  const handleMenuClose = () => {
+    setMenuAnchorEl(null);
+    setMenuDocId(null);
+  };
+  const columns: GridColDef<DocumentRow>[] = [
+    {
+      field: 'type',
+      headerName: '種類',
+      align: 'center',
+      minWidth: 44,
+      renderCell: ({ row }) => (
+        <Box
+          sx={{
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {row.type === 'folder' ? <FolderIcon /> : <DescriptionOutlinedIcon />}
+        </Box>
+      ),
+    },
+    {
+      field: 'name',
+      headerName: '名前',
+      flex: 1,
+      minWidth: 529,
+      renderCell: ({ row }) => {
+        const isFolder = row.type === 'folder';
+        const rawPath = row.filePath;
+        // リンク見つからない場合 404
+        const url = rawPath ? (isFolder ? buildFolderLink(rawPath) : buildFileLink(rawPath)) : '/404';
+        // linkのデザイン要確認,仮：hover underline
+        return (
+          <Box display='flex' alignItems='center' justifyContent='space-between' width='100%'>
+            <MuiLink href={url} underline='hover' color={url === '/404' ? 'error' : 'inherit'}>
+              {row.name}
+            </MuiLink>
+            <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.id)}>
+              <MoreHorizIcon fontSize='small' />
+            </IconButton>
+          </Box>
+        );
+      },
+    },
+    {
+      field: 'createdAt',
+      headerName: '登録日時',
+      minWidth: 160,
+      type: 'dateTime',
+      valueGetter: (_value, row) => (row.createdAt ? new Date(row.createdAt) : null),
+      valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
+    },
+    {
+      field: 'updatedAt',
+      headerName: '最終更新日時',
+      minWidth: 160,
+      type: 'dateTime',
+      valueGetter: (_value, row) => (row.updatedAt ? new Date(row.updatedAt) : null),
+      valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
+    },
+    {
+      field: 'updatedBy',
+      headerName: '更新者',
+      minWidth: 297,
+      valueGetter: (_value, row) => row.updatedBy.name,
+    },
+  ];
+
+  // TODO : onclick アップロードモーダル, 色（仮）
+  // TODO: スタイル調整
+
+  if (data.length === 0) {
+    return (
+      <Box
+        sx={{
+          border: '1px dashed',
+          borderColor: '#2F76E9',
+          backgroundColor: 'rgba(47, 118, 233, 0.08)',
+          height: '511px',
+          flexGrow: 1,
+          borderRadius: '6px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Typography variant='body1' align='center'>
+          (dummy)書類をアップロードして
+          <br />
+          書類解析を始めましょう！
+        </Typography>
+        <Button variant='contained' sx={{ mt: 2 }}>
+          アップロード
+        </Button>
+      </Box>
+    );
+  }
+
+  return (
+    <Box sx={{ height: 600, width: '100%' }}>
+      <DataGrid
+        rows={data}
+        columns={columns}
+        checkboxSelection
+        // disableRowSelectionOnClick
+        disableColumnMenu
+        hideFooter
+        rowSelectionModel={{ type: 'include', ids: new Set<string>(selectedIds) }}
+        onRowSelectionModelChange={(model: GridRowSelectionModel) => {
+          setSelectedIds(Array.from(model.ids) as string[]);
+        }}
+      />
+      {/* TODO: 名前変更＆削除モーダル */}
+
+      <Menu anchorEl={menuAnchorEl} open={openMenu} onClose={handleMenuClose}>
+        <MenuItem onClick={() => alert(`Rename ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
+          名前を変更
+        </MenuItem>
+        <MenuItem onClick={() => alert(`move ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>移動</MenuItem>
+        <MenuItem onClick={() => alert(`Delete ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
+          <DeleteIcon />
+          削除
+        </MenuItem>
+      </Menu>
+    </Box>
+  );
+};
