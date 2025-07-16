@@ -10,7 +10,7 @@ interface RegistrationCompleteDialogProps {
 }
 
 export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, propertyId }) => {
-  const [_isCompleteDialogOpen, setIsCompleteDialogOpen] = useState<boolean>(open);
+  const [isCompleteDialogOpen, setIsCompleteDialogOpen] = useState<boolean>(open);
   const [_isUploadDialogOpen, setIsUploadDialogOpen] = useState<boolean>(false);
   const onClose = () => {
     setIsCompleteDialogOpen(false);
@@ -21,7 +21,7 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
   };
 
   return (
-    <Dialog maxWidth='xs' open={isOpen}>
+    <Dialog maxWidth='xs' open={isCompleteDialogOpen}>
       <DialogContent dividers>
         <Stack
           alignItems='center'
