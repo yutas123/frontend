@@ -4,6 +4,7 @@ import { MoreHoriz } from '@mui/icons-material';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
+import { BasicInfoDialog } from '@/feature/basicInfoDialog/components/Dialog';
 import { DocumentUploadDialog } from '@/feature/documentUpload';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
@@ -24,6 +25,30 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   };
   const mockData = {
     propertyId: '11111111-1111-1111-1111-111111111111',
+  };
+
+  const [isOpenBasicInfoDialog, setIsOpenBasicInfoDialog] = useState(false);
+  const [basicInfoMode, setBasicInfoMode] = useState<'view' | 'edit' | null>('view');
+
+  const onOpenBasicInfoDialog = () => {
+    setIsOpenBasicInfoDialog(true);
+    setBasicInfoMode('view');
+  };
+
+  const onCloseBasicInfoDialog = () => {
+    setIsOpenBasicInfoDialog(false);
+    setBasicInfoMode(null);
+  };
+
+  const mockBasicInfoData = {
+    propertyName: '赤坂ビル',
+    projectName: '新築プロジェクト',
+    owner: '田中一郎',
+    remarks: 'この物件は重要。',
+    source: 2,
+    status: 1,
+    dropReason: 3,
+    lastUpdated: new Date().toISOString(),
   };
 
   const handleSearch = (value: string) => {
@@ -63,13 +88,22 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
       <Typography key='left-1' variant='body_md_bold'>
         {getPageTitle()}
       </Typography>
-      <Button
-        sx={{
-          pointerEvents: 'none',
-        }}
-      >
-        基本情報
-      </Button>
+      <Button onClick={onOpenBasicInfoDialog}>基本情報</Button>
+      {isOpenBasicInfoDialog && (
+        <BasicInfoDialog
+          open={isOpenBasicInfoDialog}
+          mode={basicInfoMode}
+          data={mockBasicInfoData}
+          onClose={onCloseBasicInfoDialog}
+          onEdit={() => setBasicInfoMode('edit')}
+          onCancelEdit={() => setBasicInfoMode('view')}
+          onSave={(newData) => {
+            console.log('保存データ:', newData);
+            setIsOpenBasicInfoDialog(false);
+            setBasicInfoMode('view');
+          }}
+        />
+      )}
       {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
     </Box>,
   ];
