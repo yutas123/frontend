@@ -2,6 +2,43 @@ import { createHmac } from 'crypto';
 import { client } from '@/shared/libs/api';
 import type { UploadFile } from '../types/documentUpload';
 
+/**
+ * Mock用のフェイクアップロード関数
+ * 進捗表示用
+ */
+const _fakeRequestUpload = async (file: UploadFile, onProgress: (percent: number) => void) => {
+  console.log('Mock mode: Using _fakeRequestUpload for file:', file.file.name);
+
+  return new Promise<void>((resolve, reject) => {
+    let progress = 0;
+    const interval = setInterval(
+      () => {
+        const increment = Math.random() * 15 + 5;
+        progress += increment;
+
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          console.log('Mock mode: Progress update - 100% for file:', file.file.name);
+          onProgress(100);
+          console.log('Mock mode: Upload completed for file:', file.file.name);
+          resolve();
+        } else {
+          const roundedProgress = Math.round(progress);
+          console.log('Mock mode: Progress update -', `${roundedProgress}% for file:`, file.file.name);
+          onProgress(roundedProgress);
+        }
+      },
+      200 + Math.random() * 300
+    );
+
+    setTimeout(() => {
+      clearInterval(interval);
+      reject(new Error('Mock upload timeout'));
+    }, 10000);
+  });
+};
+
 // 検証用URLにファイルアップロード時使用
 // TODO: 関数ごと削除する
 const _requestUploadTest = async (file: UploadFile) => {
@@ -78,6 +115,10 @@ const _requestUploadTest = async (file: UploadFile) => {
 
 export class DocumentUploadService {
   async getUploadUrl(propertyId: string): Promise<string> {
+    if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
+      return 'https://mock-upload-url.com/test';
+    }
+
     try {
       const { data, error } = await client.POST('/api/v1/documents', {
         body: {
@@ -99,6 +140,11 @@ export class DocumentUploadService {
 
   async uploadFiles(_sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
     try {
+      if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
+        await _fakeRequestUpload(file, onProgress);
+        return;
+      }
+
       // const blobName = encodeURIComponent(file.relativePath || file.file.name);
       // const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
 

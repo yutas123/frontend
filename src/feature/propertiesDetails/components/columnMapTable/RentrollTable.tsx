@@ -1,9 +1,6 @@
-// components/DataGridRentrollTable.tsx
 'use client';
 
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { Box, Typography } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
 import type { GridColDef } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useState } from 'react';
@@ -34,11 +31,8 @@ export default function RentrollTable() {
       width: 150,
       sortable: false,
       renderCell: ({ row }) => (
-        <Box display='flex' alignItems='center' justifyContent='space-between' width='100%'>
-          <Typography>{row.tenantName}</Typography>
-          <IconButton size='small' onClick={() => handleOpen(row)}>
-            <MoreVertIcon fontSize='small' />
-          </IconButton>
+        <Box display='flex' alignItems='center' height='100%'>
+          <Typography onClick={() => handleOpen(row)}>{row.tenantName}</Typography>
         </Box>
       ),
     },

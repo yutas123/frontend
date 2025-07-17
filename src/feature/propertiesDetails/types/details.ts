@@ -33,5 +33,13 @@ export interface RentrollDetailsResponse {
   lastUpdated: string; // ISO 8601
 }
 
-//add type for inspection
-//MaintenanceInspectionResponse
+//保守点検
+export interface MaintenanceInspectionResponse {
+  id: string;
+  item: string;
+  legal: boolean;
+  lastAction: string;
+  content: string[];
+  reference: string;
+  lastUpdated: string;
+}

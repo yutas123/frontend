@@ -16,5 +16,12 @@
     "**/*.stories.tsx",
     "**/*.test.ts",
     "**/*.test.tsx"
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    "dist/types/**/*.ts"
   ]
 }
