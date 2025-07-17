@@ -448,7 +448,7 @@ export interface components {
              */
             status: "available" | "pending" | "sold" | "rented";
             /**
-             * @description 取得ルート
+             * @description 情報入手ルート
              * @example BANK
              * @enum {string}
              */
@@ -524,6 +524,7 @@ export interface components {
              */
             name: string;
             /**
+<<<<<<< HEAD
              * @description 物件ステータス
              * @example HOLDING
              * @enum {string}
@@ -560,6 +561,18 @@ export interface components {
              * @example 特別な取引条件あり
              */
             note?: string;
+=======
+             * @description 担当者
+             * @example 550e8400-e29b-41d4-a716-446655440000
+             */
+            assignedTo?: string;
+            /**
+             * @description 情報入手ルート
+             * @example DIRECT
+             * @enum {string}
+             */
+            acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
+>>>>>>> origin/develop/v0.2.0
         };
         UpdatePropertyRequest: {
             /**
@@ -574,7 +587,11 @@ export interface components {
              */
             status?: "HOLDING" | "PENDING" | "SOLD" | "DROP";
             /**
+<<<<<<< HEAD
              * @description 取得ルート
+=======
+             * @description 情報入手ルート
+>>>>>>> origin/develop/v0.2.0
              * @example DIRECT
              * @enum {string}
              */
@@ -1172,7 +1189,11 @@ export interface operations {
             query?: {
                 /** @description 物件ステータス */
                 status?: ("HOLDING" | "PENDING" | "SOLD" | "DROP")[];
+<<<<<<< HEAD
                 /** @description 情報取得ルート */
+=======
+                /** @description 情報入手ルート */
+>>>>>>> origin/develop/v0.2.0
                 acquisitionRoute?: ("DIRECT" | "DOMESTIC" | "INTERMEDIATION")[];
                 /** @description ドロップ理由 */
                 dropReason?: ("PRICE" | "LOCATION" | "COMPETITION" | "OTHER")[];

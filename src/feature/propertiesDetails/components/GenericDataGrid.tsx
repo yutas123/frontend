@@ -12,14 +12,14 @@ export interface GenericDataGridProps<T extends GridValidRowModel> {
 
 export function GenericDataGrid<T extends GridValidRowModel>({ rows, columns }: GenericDataGridProps<T>) {
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box sx={{ width: '100%', height: '100%' }}>
       <DataGrid
         rows={rows}
         columns={columns}
         getRowId={(r) => r.id}
         disableRowSelectionOnClick
         disableColumnMenu
-        scrollbarSize={8}
+        //getRowHeight={() => 'auto'}
         hideFooter
       />
     </Box>

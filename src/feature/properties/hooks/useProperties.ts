@@ -1,13 +1,13 @@
-import type { SearchPropertiesParams } from '@/feature/properties/types/properties';
+import type { SearchPropertiesQuery } from '@/feature/properties/types/properties';
 import { $api } from '@/shared/libs/api';
 
 /**
  * 物件検索用のReact Queryフック
  */
-export function useProperties(query: SearchPropertiesParams = {}) {
+export function useProperties(query: SearchPropertiesQuery = {}) {
   return $api.useQuery(
     'get',
-    '/api/v1/properties/search',
+    '/api/v1/qs/searchProperties',
     {
       params: {
         query: query,
@@ -15,6 +15,7 @@ export function useProperties(query: SearchPropertiesParams = {}) {
     },
     {
       retry: false,
+      cache: 'no-store',
     }
   );
 }

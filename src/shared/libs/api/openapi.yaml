@@ -515,7 +515,11 @@ paths:
         - name: acquisitionRoute
           required: false
           in: query
+<<<<<<< HEAD
           description: 情報取得ルート
+=======
+          description: 情報入手ルート
+>>>>>>> origin/develop/v0.2.0
           schema:
             example:
               - DIRECT
@@ -930,7 +934,7 @@ components:
             - rented
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           example: BANK
           enum:
             - BANK
@@ -1005,8 +1009,9 @@ components:
           description: 物件名
           example: 新宿タワーマンション
           maxLength: 100
-        status:
+        assignedTo:
           type: string
+<<<<<<< HEAD
           description: 物件ステータス
           enum:
             - HOLDING
@@ -1014,14 +1019,19 @@ components:
             - SOLD
             - DROP
           example: HOLDING
+=======
+          description: 担当者
+          example: 550e8400-e29b-41d4-a716-446655440000
+>>>>>>> origin/develop/v0.2.0
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           enum:
             - DIRECT
             - DOMESTIC
             - INTERMEDIATION
           example: DIRECT
+<<<<<<< HEAD
         evaluationStart:
           type: string
           description: 評価開始日
@@ -1043,6 +1053,8 @@ components:
           type: string
           description: 備考
           example: 特別な取引条件あり
+=======
+>>>>>>> origin/develop/v0.2.0
       required:
         - name
     UpdatePropertyRequest:
@@ -1064,7 +1076,7 @@ components:
           example: HOLDING
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           enum:
             - DIRECT
             - DOMESTIC
@@ -1302,4 +1314,8 @@ components:
           items:
             $ref: '#/components/schemas/PropertySummaryResponse'
       required:
+<<<<<<< HEAD
         - items
+=======
+        - items
+>>>>>>> origin/develop/v0.2.0

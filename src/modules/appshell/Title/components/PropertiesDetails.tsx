@@ -4,7 +4,9 @@ import { MoreHoriz } from '@mui/icons-material';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
+import { BasicInfoDrawer } from '@/feature/basicInfoDialog/components/BasicInfoDrawer';
 import { DocumentUploadDialog } from '@/feature/documentUpload';
+import { mockBasicInfoData } from '@/feature/propertiesDeatils/components/dummyData/dummyBasicInfoData';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
 import { Title } from '@/shared/ui/Title';
@@ -16,6 +18,9 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const router = useRouter();
 
   const [isOpenUploadDialog, setIsOpenUploadDialog] = useState<boolean>(false);
+  const [isOpenBasicInfoDrawer, setIsOpenBasicInfoDrawer] = useState(false);
+  const [basicInfoMode, setBasicInfoMode] = useState<'view' | 'edit' | null>('view');
+
   const onCloseUploadDialog = () => {
     setIsOpenUploadDialog(false);
   };
@@ -64,13 +69,29 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
         {getPageTitle()}
       </Typography>
       <Button
-        sx={{
-          pointerEvents: 'none',
+        onClick={() => {
+          setBasicInfoMode('view');
+          setIsOpenBasicInfoDrawer(true);
         }}
       >
         基本情報
       </Button>
       {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
+      {isOpenBasicInfoDrawer && (
+        <BasicInfoDrawer
+          open={isOpenBasicInfoDrawer}
+          mode={basicInfoMode}
+          data={mockBasicInfoData} // TODO：物件詳細取得API実装
+          onClose={() => setIsOpenBasicInfoDrawer(false)}
+          onEdit={() => setBasicInfoMode('edit')}
+          onCancelEdit={() => setBasicInfoMode('view')}
+          onSave={(newData) => {
+            console.log('保存データ:', newData);
+            setIsOpenBasicInfoDrawer(false);
+            setBasicInfoMode('view');
+          }}
+        />
+      )}
     </Box>,
   ];
   const rightSlot = [

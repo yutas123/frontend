@@ -50,11 +50,13 @@ export const useDocumentUpload = (
           const sasUrl = await documentUploadService.getUploadUrl(propertyId);
           await documentUploadService.uploadFiles(sasUrl, file, (percent) => {
             setFileList((prev) => {
-              prev[index].progress = percent;
-              if (prev[index].progress === 100) {
-                prev[index].hasUploaded = true;
-              }
-              return prev;
+              const newFileList = [...prev];
+              newFileList[index] = {
+                ...newFileList[index],
+                progress: percent,
+                hasUploaded: percent === 100
+              };
+              return newFileList;
             });
           });
         })
