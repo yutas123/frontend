@@ -36,6 +36,8 @@ export default function PropertiesDocumentsPage() {
         sidebar={<SideBar isOpen={open} onToggle={toggleDrawer} propertyId={propertyId} />}
         isOpen={open}
       >
+        {/* TODO : 解析中、親の共通レイアウト調整 */}
+        {/* <ProcessingBanner /> */}
         <Container>
           {/* TODO：削除？ */}
           <h1>{meta.title}</h1>
