@@ -1,9 +1,11 @@
 import { Box, Divider, List, ListItem, ListItemButton, ListItemText, Stack } from '@mui/material';
 import { usePathname, useRouter } from 'next/navigation';
+import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 export const SideNaviList = () => {
   const router = useRouter();
   const pathname = usePathname();
+  const bathPath = useBasePath();
   function createData(id: string, jaName: string, enName: string) {
     return {
       id,
@@ -13,7 +15,7 @@ export const SideNaviList = () => {
   }
 
   function generateUrl(name: string, id: string) {
-    const str = `/properties/details/${name}/?property_id=${id}`;
+    const str = `${bathPath}/properties/details/${name}/?property_id=${id}`;
     router.push(str);
   }
 

@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "type": "folder",
+      "name": "01_CA",
+      "filePath": "/uploads/documents/contracts/01_CA",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "folder",
+      "name": "02_LOI",
+      "filePath": "/uploads/documents/contracts/02_LOI",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "folder",
+      "name": "03_LOA",
+      "filePath": "/uploads/documents/contracts/03_LOA",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "folder",
+      "name": "04_NDA",
+      "filePath": "/uploads/documents/contracts/04_NDA",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "folder",
+      "name": "05_SGS",
+      "filePath": "/uploads/documents/contracts/05_SGS",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "folder",
+      "name": "06_KKK",
+      "filePath": "/uploads/documents/contracts/06_KKK",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "file",
+      "name": "契約書_2024年度.pdf",
+      "filePath": "/uploads/documents/contracts/契約書_2024年度.pdf",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-123",
+      "updatedByName": "田中ゆうき"
+    },
+    {
+      "type": "file",
+      "name": "物件調査報告書.pdf",
+      "filePath": "/uploads/documents/reports/物件調査報告書.pdf",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-456",
+      "updatedByName": "五十嵐なおこ"
+    },
+    {
+      "type": "file",
+      "name": "登記簿謄本.pdf",
+      "filePath": "/uploads/documents/legal/登記簿謄本.pdf",
+      "updatedAt": "2025-12-10T03:12:00.000Z",
+      "createdAt": "2025-12-10T03:12:00.000Z",
+      "updatedById": "user-789",
+      "updatedByName": "佐藤太郎"
+    }
+  ]
+}

@@ -23,12 +23,12 @@ export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ proper
   const buildFolderHref = (index: number) => {
     const segmentPath = [folderRootPath, ...folderSegments.slice(0, index + 1)].join('/');
     const encoded = encodeURIComponent(segmentPath);
-    return `${routeBase}?propertyId=${propertyId}&folder=${encoded}`;
+    return `${routeBase}/?property_id=${propertyId}&folder=${encoded}`;
   };
 
   return (
     <Breadcrumbs aria-label='breadcrumb'>
-      <MuiLink href={`${routeBase}?propertyId=${propertyId}`}>書類一覧</MuiLink>
+      <MuiLink href={`${routeBase}/?property_id=${propertyId}`}>書類一覧</MuiLink>
       {folderSegments.map((seg, i) => (
         <MuiLink key={buildFolderHref(i)} href={buildFolderHref(i)}>
           {seg}

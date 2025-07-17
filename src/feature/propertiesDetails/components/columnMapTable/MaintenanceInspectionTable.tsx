@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import type { GridColDef } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import type { MaintenanceInspectionResponse } from '../../types/details';
@@ -9,7 +10,30 @@ export default function MaintenanceInspectionTable() {
     { field: 'item', headerName: '項目', width: 200 },
     { field: 'legal', headerName: '法定', width: 60, renderCell: ({ value }) => (value ? '○' : '') },
     { field: 'lastAction', headerName: '最終実施項目', width: 160 },
-    { field: 'content', headerName: '内容', width: 240, renderCell: ({ value }) => value.join(' / ') },
+    {
+      field: 'content',
+      headerName: '内容',
+      width: 240,
+      renderCell: ({ value }) => (
+        <Box
+          component='ul'
+          sx={{
+            p: 0,
+            m: 0,
+            pl: 2,
+            listStyleType: 'disc',
+            listStylePosition: 'inside',
+            whiteSpace: 'normal',
+          }}
+        >
+          {(value as string[]).map((txt) => (
+            <Box component='li' key={txt}>
+              {txt}
+            </Box>
+          ))}
+        </Box>
+      ),
+    },
     { field: 'reference', headerName: '参照元', width: 200 },
     {
       field: 'lastUpdated',

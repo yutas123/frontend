@@ -5,6 +5,7 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
   border: 'none',
   borderRadius: '0',
   backgroundColor: theme.palette.mode === 'light' ? '#ffffff' : '#121212',
+  minHeight: '591px',
 
   [`& .${gridClasses.columnHeader}`]: {
     backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[200] : '#FFFFFF',
