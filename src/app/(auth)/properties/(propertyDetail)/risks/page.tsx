@@ -1,7 +1,7 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
+import { usePropertyId } from '@/feature/properties';
 import { useHead } from '@/modules/head';
 /**
  * リスク一覧画面
@@ -10,8 +10,10 @@ import { useHead } from '@/modules/head';
  */
 
 export default function PropertiesRisksPage() {
-  const searchParams = useSearchParams();
-  const propertyId = searchParams.get('property_id');
+  // TODO: 一旦こちらで実装しているが、properties/hooks/usePropertyId.tsに移行する
+  // const searchParams = useSearchParams();
+  // const propertyId = searchParams.get('property_id');
+  const { propertyId } = usePropertyId();
 
   const { meta, updateHead } = useHead({ title: 'リスク一覧' });
 

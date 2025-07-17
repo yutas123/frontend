@@ -1,11 +1,10 @@
 'use client';
 
 import { Container } from '@mui/system';
-import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SideBar } from '@/feature/documents/components/Sidebar';
 import TableWrapper from '@/feature/documents/components/TableWrapper';
-import { useProperties } from '@/feature/properties';
+import { useProperties, usePropertyId } from '@/feature/properties';
 import { useHead } from '@/modules/head';
 import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 
@@ -16,8 +15,10 @@ import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
  */
 
 export default function PropertiesDocumentsPage() {
-  const searchParams = useSearchParams();
-  const propertyId = searchParams.get('property_id');
+  // TODO: 一旦こちらで実装しているが、properties/hooks/usePropertyId.tsに移行する
+  // const searchParams = useSearchParams();
+  // const propertyId = searchParams.get('property_id');
+  const { propertyId } = usePropertyId();
 
   const { meta, updateHead } = useHead({ title: '書類一覧' });
 

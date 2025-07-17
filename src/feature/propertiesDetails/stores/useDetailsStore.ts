@@ -26,7 +26,7 @@ export const createPropertyDetailsStore = () =>
         updatedAt: propertyDetails.updatedAt,
         createdBy: propertyDetails.createdBy,
         updatedBy: propertyDetails.updatedBy,
-        location: propertyDetails.location,
+        // location: propertyDetails.location, // TODO: APIレスポンスにない
 
         // 属性情報
         buildingAddress: propertyAttribute?.buildingAddress || '',
