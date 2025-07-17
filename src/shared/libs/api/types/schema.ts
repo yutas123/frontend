@@ -524,6 +524,44 @@ export interface components {
              */
             name: string;
             /**
+<<<<<<< HEAD
+             * @description 物件ステータス
+             * @example HOLDING
+             * @enum {string}
+             */
+            status?: "HOLDING" | "PENDING" | "SOLD" | "DROP";
+            /**
+             * @description 取得ルート
+             * @example DIRECT
+             * @enum {string}
+             */
+            acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
+            /**
+             * @description 評価開始日
+             * @example 2024-01-01T00:00:00.000Z
+             */
+            evaluationStart?: string;
+            /**
+             * @description 取引期限
+             * @example 2024-12-31T00:00:00.000Z
+             */
+            dealDeadline?: string;
+            /**
+             * @description 購入日
+             * @example 2024-06-15T00:00:00.000Z
+             */
+            purchaseDate?: string;
+            /**
+             * @description 取下理由
+             * @example 価格条件不一致
+             */
+            dropReason?: string;
+            /**
+             * @description 備考
+             * @example 特別な取引条件あり
+             */
+            note?: string;
+=======
              * @description 担当者
              * @example 550e8400-e29b-41d4-a716-446655440000
              */
@@ -534,6 +572,7 @@ export interface components {
              * @enum {string}
              */
             acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
+>>>>>>> origin/develop/v0.2.0
         };
         UpdatePropertyRequest: {
             /**
@@ -548,7 +587,11 @@ export interface components {
              */
             status?: "HOLDING" | "PENDING" | "SOLD" | "DROP";
             /**
+<<<<<<< HEAD
+             * @description 取得ルート
+=======
              * @description 情報入手ルート
+>>>>>>> origin/develop/v0.2.0
              * @example DIRECT
              * @enum {string}
              */
@@ -1146,7 +1189,11 @@ export interface operations {
             query?: {
                 /** @description 物件ステータス */
                 status?: ("HOLDING" | "PENDING" | "SOLD" | "DROP")[];
+<<<<<<< HEAD
+                /** @description 情報取得ルート */
+=======
                 /** @description 情報入手ルート */
+>>>>>>> origin/develop/v0.2.0
                 acquisitionRoute?: ("DIRECT" | "DOMESTIC" | "INTERMEDIATION")[];
                 /** @description ドロップ理由 */
                 dropReason?: ("PRICE" | "LOCATION" | "COMPETITION" | "OTHER")[];

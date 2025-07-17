@@ -6,6 +6,7 @@ import { Title } from '@/shared/ui/Title';
 
 type DefaultTitleProps = {
   title?: string;
+  onShareClick?: () => void;
 };
 
 const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
@@ -33,7 +34,7 @@ const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
   ];
   const rightSlot = [
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
-      <Button variant='contained' startIcon={<Share />}>
+      <Button variant='contained' startIcon={<Share />} onClick={props.onShareClick}>
         共有
       </Button>
     </Box>,
