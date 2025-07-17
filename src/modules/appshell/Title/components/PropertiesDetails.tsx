@@ -5,7 +5,7 @@ import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
 import { BasicInfoDrawer } from '@/feature/basicInfoDialog/components/BasicInfoDrawer';
-import { DocumentUploadDialog } from '@/feature/documentUpload';
+import { useDocumentUploadDialog } from '@/feature/documentUpload/hooks/useDialog';
 import { mockBasicInfoData } from '@/feature/propertiesDeatils/components/dummyData/dummyBasicInfoData';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
@@ -16,17 +16,11 @@ type PropertiesDetailsProps = {};
 const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
+  const { openDialog } = useDocumentUploadDialog();
 
-  const [isOpenUploadDialog, setIsOpenUploadDialog] = useState<boolean>(false);
   const [isOpenBasicInfoDrawer, setIsOpenBasicInfoDrawer] = useState(false);
   const [basicInfoMode, setBasicInfoMode] = useState<'view' | 'edit' | null>('view');
 
-  const onCloseUploadDialog = () => {
-    setIsOpenUploadDialog(false);
-  };
-  const onClickUploadButton = () => {
-    setIsOpenUploadDialog(true);
-  };
   const mockData = {
     propertyId: '11111111-1111-1111-1111-111111111111',
   };
@@ -49,6 +43,9 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
       default:
         return 'Page Title';
     }
+  };
+  const onClickUploadButton = () => {
+    openDialog(mockData.propertyId);
   };
 
   const leftSlot = [
@@ -76,7 +73,6 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
       >
         基本情報
       </Button>
-      {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
       {isOpenBasicInfoDrawer && (
         <BasicInfoDrawer
           open={isOpenBasicInfoDrawer}

@@ -1,3 +1,5 @@
+'use client';
+
 import { Close } from '@mui/icons-material';
 import { Divider, IconButton, LinearProgress, List, ListItem, ListItemText, Typography } from '@mui/material';
 import React from 'react';
