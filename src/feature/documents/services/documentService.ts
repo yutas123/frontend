@@ -1,0 +1,24 @@
+import { client } from '@/shared/libs/api';
+import type { paths } from '@/shared/libs/api/types/schema';
+
+const getCommonHeaders = () => ({
+  'x-actor-type': 'user' as const,
+  'x-actor-oid': 'default-user-id', //変更
+});
+
+/**
+ * 書類検索サービス
+ * @param params - 検索パラメータ
+ * @returns 検索結果
+ */
+export const searchDocuments = async (queryParams: paths['/api/v1/documents']['get']['parameters']['query']) => {
+  const response = await client.GET('/api/v1/documents', {
+    params: { query: queryParams },
+    headers: getCommonHeaders(),
+  });
+
+  if (response.error) {
+    throw new Error('書類検索に失敗しました');
+  }
+  return response.data;
+};

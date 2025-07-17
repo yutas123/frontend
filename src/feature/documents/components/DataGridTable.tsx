@@ -4,34 +4,35 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FolderIcon from '@mui/icons-material/Folder';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Box, Button, IconButton, Menu, MenuItem, Link as MuiLink, Typography } from '@mui/material';
+import { Box, Button, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
-import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 interface TableProps {
   data: DocumentRow[];
-  propertyId: string;
+  onFolderClick: (path: string) => void;
 }
 
-export const DataGridTable = ({ data, propertyId }: TableProps) => {
-  const bathPath = useBasePath();
-  const buildFolderLink = (folder: string) =>
-    `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // TODO : file link 未定
-  const buildFileLink = (folder: string) =>
-    `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
-
+export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
+  //const bathPath = useBasePath();
+  // const buildFolderLink = (folder: string) =>
+  //   `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
+  // // TODO : file link 未定
+  // const buildFileLink = (folder: string) =>
+  //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
+  const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
   const openMenu = Boolean(menuAnchorEl);
 
+  //idがないため、ここのid はfilepath
   const handleMenuOpen = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
     if (!selectedIds.includes(id)) {
       setSelectedIds([id]);
@@ -44,6 +45,10 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
   const handleMenuClose = () => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
+  };
+  // url 未定
+  const handleClickFile = (path: string) => {
+    router.push(path);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
@@ -68,19 +73,26 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       field: 'name',
       headerName: '名前',
       flex: 1,
-      minWidth: 529,
+      minWidth: 300,
       renderCell: ({ row }) => {
-        const isFolder = row.type === 'folder';
-        const rawPath = row.filePath;
-        //TODO： リンク見つからない場合 404
-        const url = rawPath ? (isFolder ? buildFolderLink(rawPath) : buildFileLink(rawPath)) : '/404';
-
+        if (row.type === 'folder') {
+          return (
+            <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
+              <Typography component='span' sx={{ cursor: 'pointer' }} onClick={() => onFolderClick(row.filePath)}>
+                {row.name}
+              </Typography>
+              <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
+                <MoreHorizIcon fontSize='small' />
+              </IconButton>
+            </Box>
+          );
+        }
         return (
-          <Box display='flex' alignItems='center' justifyContent='space-between' width='100%'>
-            <MuiLink href={url} color={url === '/404' ? 'error' : 'inherit'}>
+          <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
+            <Typography component='span' onClick={() => handleClickFile(row.filePath)}>
               {row.name}
-            </MuiLink>
-            <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.id)}>
+            </Typography>
+            <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
               <MoreHorizIcon fontSize='small' />
             </IconButton>
           </Box>
@@ -106,8 +118,8 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
     {
       field: 'updatedBy',
       headerName: '更新者',
-      minWidth: 297,
-      valueGetter: (_value, row) => row.updatedBy.name,
+      minWidth: 160,
+      valueGetter: (_value, row) => row.updatedByName,
     },
   ];
 
