@@ -16,11 +16,7 @@ export interface paths {
          * @description 指定されたIDの物件詳細を取得します。
          */
         get: operations["PropertyController_getProperty"];
-        /**
-         * 物件更新
-         * @description 指定されたIDの物件情報を更新します。
-         */
-        put: operations["PropertyController_updateProperty"];
+        put?: never;
         post?: never;
         /**
          * 物件削除
@@ -29,7 +25,11 @@ export interface paths {
         delete: operations["PropertyController_deleteProperty"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * 物件更新
+         * @description 指定されたIDの物件情報を更新します。
+         */
+        patch: operations["PropertyController_updateProperty"];
         trace?: never;
     };
     "/api/v1/properties": {
@@ -160,12 +160,12 @@ export interface components {
              * @description 建物住所ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            buildingAddressDocumentId: string;
+            buildingAddressDocumentId?: string;
             /**
              * @description 建物住所ページ番号
              * @example 1
              */
-            buildingAddressPageNumber: number;
+            buildingAddressPageNumber?: number;
             /**
              * @description 建物住所更新者
              * @example user-123
@@ -187,12 +187,12 @@ export interface components {
              * @description 竣工年ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            constructionYearDocumentId: string;
+            constructionYearDocumentId?: string;
             /**
              * @description 竣工年ページ番号
              * @example 1
              */
-            constructionYearPageNumber: number;
+            constructionYearPageNumber?: number;
             /**
              * @description 竣工年更新者
              * @example user-123
@@ -213,12 +213,12 @@ export interface components {
              * @description 設計主ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            designerDocumentId: string;
+            designerDocumentId?: string;
             /**
              * @description 設計主ページ番号
              * @example 1
              */
-            designerPageNumber: number;
+            designerPageNumber?: number;
             /**
              * @description 設計主更新者
              * @example user-123
@@ -239,12 +239,12 @@ export interface components {
              * @description 用途地域ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            zoningDocumentId: string;
+            zoningDocumentId?: string;
             /**
              * @description 用途地域ページ番号
              * @example 1
              */
-            zoningPageNumber: number;
+            zoningPageNumber?: number;
             /**
              * @description 用途地域更新者
              * @example user-123
@@ -265,12 +265,12 @@ export interface components {
              * @description 防火地域ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            fireProtectionZoneDocumentId: string;
+            fireProtectionZoneDocumentId?: string;
             /**
              * @description 防火地域ページ番号
              * @example 1
              */
-            fireProtectionZonePageNumber: number;
+            fireProtectionZonePageNumber?: number;
             /**
              * @description 防火地域更新者
              * @example user-123
@@ -291,12 +291,12 @@ export interface components {
              * @description その他区域ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            otherZoneDocumentId: string;
+            otherZoneDocumentId?: string;
             /**
              * @description その他区域ページ番号
              * @example 1
              */
-            otherZonePageNumber: number;
+            otherZonePageNumber?: number;
             /**
              * @description その他区域更新者
              * @example user-123
@@ -317,12 +317,12 @@ export interface components {
              * @description 主要用途ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            mainUsageDocumentId: string;
+            mainUsageDocumentId?: string;
             /**
              * @description 主要用途ページ番号
              * @example 1
              */
-            mainUsagePageNumber: number;
+            mainUsagePageNumber?: number;
             /**
              * @description 主要用途更新者
              * @example user-123
@@ -343,12 +343,12 @@ export interface components {
              * @description 敷地面積ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            siteAreaDocumentId: string;
+            siteAreaDocumentId?: string;
             /**
              * @description 敷地面積ページ番号
              * @example 1
              */
-            siteAreaPageNumber: number;
+            siteAreaPageNumber?: number;
             /**
              * @description 敷地面積更新者
              * @example user-123
@@ -369,12 +369,12 @@ export interface components {
              * @description 建物面積ドキュメントID
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            buildingAreaDocumentId: string;
+            buildingAreaDocumentId?: string;
             /**
              * @description 建物面積ページ番号
              * @example 1
              */
-            buildingAreaPageNumber: number;
+            buildingAreaPageNumber?: number;
             /**
              * @description 建物面積更新者
              * @example user-123
@@ -443,16 +443,21 @@ export interface components {
             name: string;
             /**
              * @description 物件ステータス
-             * @example available
+             * @example HOLDING
              * @enum {string}
              */
-            status: "available" | "pending" | "sold" | "rented";
+            status: "HOLDING" | "PENDING" | "SOLD" | "DROP";
+            /**
+             * @description 担当者ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            assignedTo?: string;
             /**
              * @description 情報入手ルート
-             * @example BANK
+             * @example DIRECT
              * @enum {string}
              */
-            acquisitionRoute: "BANK";
+            acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
             /**
              * Format: date-time
              * @description 評価開始日
@@ -472,15 +477,21 @@ export interface components {
              */
             purchaseDate?: string;
             /**
-             * @description 取下理由
-             * @example 価格条件不一致
+             * @description ドロップ理由
+             * @example PRICE
+             * @enum {string}
              */
-            dropReason?: string;
+            dropReason?: "PRICE" | "LOCATION" | "COMPETITION" | "OTHER";
             /**
              * @description 備考
              * @example 特別な取引条件あり
              */
             note?: string;
+            /**
+             * @description バージョン
+             * @example 1
+             */
+            version: number;
             /**
              * Format: date-time
              * @description 削除日時
@@ -500,6 +511,11 @@ export interface components {
              */
             updatedAt?: string;
             /**
+             * @description 削除者
+             * @example user-123
+             */
+            deletedBy?: string;
+            /**
              * @description 作成者
              * @example user-123
              */
@@ -509,11 +525,6 @@ export interface components {
              * @example user-456
              */
             updatedBy: string;
-            /**
-             * @description 住所
-             * @example 東京都港区六本木1-1-1
-             */
-            location?: string;
             /** @description 物件属性 */
             propertyAttribute?: components["schemas"]["GetPropertyAttributeResponse"];
         };
@@ -524,44 +535,6 @@ export interface components {
              */
             name: string;
             /**
-<<<<<<< HEAD
-             * @description 物件ステータス
-             * @example HOLDING
-             * @enum {string}
-             */
-            status?: "HOLDING" | "PENDING" | "SOLD" | "DROP";
-            /**
-             * @description 取得ルート
-             * @example DIRECT
-             * @enum {string}
-             */
-            acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
-            /**
-             * @description 評価開始日
-             * @example 2024-01-01T00:00:00.000Z
-             */
-            evaluationStart?: string;
-            /**
-             * @description 取引期限
-             * @example 2024-12-31T00:00:00.000Z
-             */
-            dealDeadline?: string;
-            /**
-             * @description 購入日
-             * @example 2024-06-15T00:00:00.000Z
-             */
-            purchaseDate?: string;
-            /**
-             * @description 取下理由
-             * @example 価格条件不一致
-             */
-            dropReason?: string;
-            /**
-             * @description 備考
-             * @example 特別な取引条件あり
-             */
-            note?: string;
-=======
              * @description 担当者
              * @example 550e8400-e29b-41d4-a716-446655440000
              */
@@ -572,7 +545,143 @@ export interface components {
              * @enum {string}
              */
             acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
->>>>>>> origin/develop/v0.2.0
+        };
+        UpdatePropertyAttributeRequest: {
+            /**
+             * @description 建物住所
+             * @example 東京都新宿区西新宿1-1-1
+             */
+            buildingAddress?: string;
+            /**
+             * @description 建物住所のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            buildingAddressDocumentId?: string;
+            /**
+             * @description 建物住所のページ番号
+             * @example 1
+             */
+            buildingAddressPageNumber?: number;
+            /**
+             * @description 竣工年
+             * @example 2020-03-31T00:00:00Z
+             */
+            constructionYear?: string;
+            /**
+             * @description 竣工年のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            constructionYearDocumentId?: string;
+            /**
+             * @description 竣工年のページ番号
+             * @example 1
+             */
+            constructionYearPageNumber?: number;
+            /**
+             * @description 設計主
+             * @example 株式会社設計事務所
+             */
+            designer?: string;
+            /**
+             * @description 設計主のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            designerDocumentId?: string;
+            /**
+             * @description 設計主のページ番号
+             * @example 1
+             */
+            designerPageNumber?: number;
+            /**
+             * @description 用途地域
+             * @example 商業地域
+             */
+            zoning?: string;
+            /**
+             * @description 用途地域のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            zoningDocumentId?: string;
+            /**
+             * @description 用途地域のページ番号
+             * @example 1
+             */
+            zoningPageNumber?: number;
+            /**
+             * @description 防火地域
+             * @example 防火地域
+             */
+            fireProtectionZone?: string;
+            /**
+             * @description 防火地域のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            fireProtectionZoneDocumentId?: string;
+            /**
+             * @description 防火地域のページ番号
+             * @example 1
+             */
+            fireProtectionZonePageNumber?: number;
+            /**
+             * @description その他区域
+             * @example 高度利用地区
+             */
+            otherZone?: string;
+            /**
+             * @description その他区域のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            otherZoneDocumentId?: string;
+            /**
+             * @description その他区域のページ番号
+             * @example 1
+             */
+            otherZonePageNumber?: number;
+            /**
+             * @description 主要用途
+             * @example 事務所
+             */
+            mainUsage?: string;
+            /**
+             * @description 主要用途のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            mainUsageDocumentId?: string;
+            /**
+             * @description 主要用途のページ番号
+             * @example 1
+             */
+            mainUsagePageNumber?: number;
+            /**
+             * @description 敷地面積
+             * @example 1000.50
+             */
+            siteArea?: string;
+            /**
+             * @description 敷地面積のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            siteAreaDocumentId?: string;
+            /**
+             * @description 敷地面積のページ番号
+             * @example 1
+             */
+            siteAreaPageNumber?: number;
+            /**
+             * @description 建物面積
+             * @example 800.25
+             */
+            buildingArea?: string;
+            /**
+             * @description 建物面積のドキュメントID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            buildingAreaDocumentId?: string;
+            /**
+             * @description 建物面積のページ番号
+             * @example 1
+             */
+            buildingAreaPageNumber?: number;
         };
         UpdatePropertyRequest: {
             /**
@@ -587,20 +696,49 @@ export interface components {
              */
             status?: "HOLDING" | "PENDING" | "SOLD" | "DROP";
             /**
-<<<<<<< HEAD
-             * @description 取得ルート
-=======
+             * @description 担当者ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            assignedTo?: string;
+            /**
              * @description 情報入手ルート
->>>>>>> origin/develop/v0.2.0
              * @example DIRECT
              * @enum {string}
              */
             acquisitionRoute?: "DIRECT" | "DOMESTIC" | "INTERMEDIATION";
             /**
+             * @description 評価開始日
+             * @example 2024-01-01T00:00:00Z
+             */
+            evaluationStart?: string;
+            /**
+             * @description 取引期限
+             * @example 2024-12-31T23:59:59Z
+             */
+            dealDeadline?: string;
+            /**
+             * @description 購入日
+             * @example 2024-06-15T00:00:00Z
+             */
+            purchaseDate?: string;
+            /**
+             * @description ドロップ理由
+             * @example PRICE
+             * @enum {string}
+             */
+            dropReason?: "PRICE" | "LOCATION" | "COMPETITION" | "OTHER";
+            /**
              * @description 備考
              * @example 特別な取引条件あり
              */
             note?: string;
+            /**
+             * @description バージョン番号（楽観的排他制御用）
+             * @example 0
+             */
+            version?: number;
+            /** @description 物件属性 */
+            propertyAttribute?: components["schemas"]["UpdatePropertyAttributeRequest"];
         };
         RenameDocumentRequest: {
             /**
@@ -848,6 +986,50 @@ export interface operations {
             };
         };
     };
+    PropertyController_deleteProperty: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+                /** @description ユーザーID */
+                "x-user-id": string;
+                /** @description テナントID */
+                "x-tenant-id": string;
+            };
+            path: {
+                /** @description 物件ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 物件が正常に削除されました */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 物件が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PropertyController_updateProperty: {
         parameters: {
             query?: never;
@@ -884,50 +1066,6 @@ export interface operations {
             };
             /** @description バリデーションエラー */
             400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description 物件が見つかりません */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description サーバーエラー */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    PropertyController_deleteProperty: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Actorのタイプ（user / staff / batch） */
-                "x-actor-type"?: "user" | "staff" | "batch";
-                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
-                "x-actor-oid"?: string;
-                /** @description ユーザーID */
-                "x-user-id": string;
-                /** @description テナントID */
-                "x-tenant-id": string;
-            };
-            path: {
-                /** @description 物件ID */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description 物件が正常に削除されました */
-            204: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1189,11 +1327,7 @@ export interface operations {
             query?: {
                 /** @description 物件ステータス */
                 status?: ("HOLDING" | "PENDING" | "SOLD" | "DROP")[];
-<<<<<<< HEAD
-                /** @description 情報取得ルート */
-=======
                 /** @description 情報入手ルート */
->>>>>>> origin/develop/v0.2.0
                 acquisitionRoute?: ("DIRECT" | "DOMESTIC" | "INTERMEDIATION")[];
                 /** @description ドロップ理由 */
                 dropReason?: ("PRICE" | "LOCATION" | "COMPETITION" | "OTHER")[];
