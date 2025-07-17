@@ -5,6 +5,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
+import { EditableTableCell } from './EditableTableCell';
 
 interface SummaryMockTableProps {
   propertyId: string;
@@ -15,7 +16,7 @@ interface SummaryMockTableProps {
  * 実際のAPIデータを使用してテーブルを表示する
  */
 export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
-  const { summary, isLoading, error } = usePropertyDetails(propertyId);
+  const { summary, isLoading, error, update } = usePropertyDetails(propertyId);
 
   // ローディング状態
   if (isLoading) {
@@ -44,21 +45,144 @@ export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
     );
   }
 
+  /**
+   * フィールド更新処理
+   */
+  const handleFieldUpdate = async (fieldKey: string, newValue: string) => {
+    try {
+      const updateData: Record<string, any> = {
+        [fieldKey]: newValue,
+      };
+
+      await update(updateData, fieldKey);
+    } catch (error) {
+      console.error('フィールド更新に失敗:', error);
+      throw error;
+    }
+  };
+
   // テーブルデータの構造化
   const tableData = [
-    { label: '建物住所', value: summary.buildingAddress, source: summary.buildingAddressDocumentId, updatedAt: summary.buildingAddressUpdatedAt, updatedBy: summary.buildingAddressUpdatedBy },
-    { label: '竣工年', value: summary.constructionYear ? new Date(summary.constructionYear).getFullYear().toString() : '-', source: summary.constructionYearDocumentId, updatedAt: summary.constructionYearUpdatedAt, updatedBy: summary.constructionYearUpdatedBy },
-    { label: '建築主', value: summary.designer, source: summary.designerDocumentId, updatedAt: summary.designerUpdatedAt, updatedBy: summary.designerUpdatedBy },
-    { label: '用途地域', value: summary.zoning, source: summary.zoningDocumentId, updatedAt: summary.zoningUpdatedAt, updatedBy: summary.zoningUpdatedBy },
-    { label: '防火地域', value: summary.fireProtectionZone, source: summary.fireProtectionZoneDocumentId, updatedAt: summary.fireProtectionZoneUpdatedAt, updatedBy: summary.fireProtectionZoneUpdatedBy },
-    { label: 'その他地域', value: summary.otherZone, source: summary.otherZoneDocumentId, updatedAt: summary.otherZoneUpdatedAt, updatedBy: summary.otherZoneUpdatedBy },
-    { label: '主用途', value: summary.mainUsage, source: summary.mainUsageDocumentId, updatedAt: summary.mainUsageUpdatedAt, updatedBy: summary.mainUsageUpdatedBy },
-    { label: '敷地面積', value: summary.siteArea ? `${summary.siteArea}㎡` : '-', source: summary.siteAreaDocumentId, updatedAt: summary.siteAreaUpdatedAt, updatedBy: summary.siteAreaUpdatedBy },
-    { label: '建築面積', value: summary.buildingArea ? `${summary.buildingArea}㎡` : '-', source: summary.buildingAreaDocumentId, updatedAt: summary.buildingAreaUpdatedAt, updatedBy: summary.buildingAreaUpdatedBy },
-    { label: '取得経路', value: summary.acquisitionRoute },
-    { label: '評価開始日', value: summary.evaluationStart ? new Date(summary.evaluationStart).toLocaleDateString('ja-JP') : '-' },
-    { label: '取引期限', value: summary.dealDeadline ? new Date(summary.dealDeadline).toLocaleDateString('ja-JP') : '-' },
-    { label: '購入日', value: summary.purchaseDate ? new Date(summary.purchaseDate).toLocaleDateString('ja-JP') : '-' },
+    {
+      label: '物件名',
+      value: summary.name,
+      fieldKey: 'name',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
+    {
+      label: '建物住所',
+      value: summary.buildingAddress,
+      fieldKey: 'buildingAddress',
+      source: summary.buildingAddressDocumentId,
+      updatedAt: summary.buildingAddressUpdatedAt,
+      updatedBy: summary.buildingAddressUpdatedBy,
+    },
+    {
+      label: '竣工年',
+      value: summary.constructionYear ? new Date(summary.constructionYear).getFullYear().toString() : '-',
+      fieldKey: 'constructionYear',
+      source: summary.constructionYearDocumentId,
+      updatedAt: summary.constructionYearUpdatedAt,
+      updatedBy: summary.constructionYearUpdatedBy,
+    },
+    {
+      label: '建築主',
+      value: summary.designer,
+      fieldKey: 'designer',
+      source: summary.designerDocumentId,
+      updatedAt: summary.designerUpdatedAt,
+      updatedBy: summary.designerUpdatedBy,
+    },
+    {
+      label: '用途地域',
+      value: summary.zoning,
+      fieldKey: 'zoning',
+      source: summary.zoningDocumentId,
+      updatedAt: summary.zoningUpdatedAt,
+      updatedBy: summary.zoningUpdatedBy,
+    },
+    {
+      label: '防火地域',
+      value: summary.fireProtectionZone,
+      fieldKey: 'fireProtectionZone',
+      source: summary.fireProtectionZoneDocumentId,
+      updatedAt: summary.fireProtectionZoneUpdatedAt,
+      updatedBy: summary.fireProtectionZoneUpdatedBy,
+    },
+    {
+      label: 'その他地域',
+      value: summary.otherZone,
+      fieldKey: 'otherZone',
+      source: summary.otherZoneDocumentId,
+      updatedAt: summary.otherZoneUpdatedAt,
+      updatedBy: summary.otherZoneUpdatedBy,
+    },
+    {
+      label: '主用途',
+      value: summary.mainUsage,
+      fieldKey: 'mainUsage',
+      source: summary.mainUsageDocumentId,
+      updatedAt: summary.mainUsageUpdatedAt,
+      updatedBy: summary.mainUsageUpdatedBy,
+    },
+    {
+      label: '敷地面積',
+      value: summary.siteArea ? `${summary.siteArea}㎡` : '-',
+      fieldKey: 'siteArea',
+      source: summary.siteAreaDocumentId,
+      updatedAt: summary.siteAreaUpdatedAt,
+      updatedBy: summary.siteAreaUpdatedBy,
+    },
+    {
+      label: '建築面積',
+      value: summary.buildingArea ? `${summary.buildingArea}㎡` : '-',
+      fieldKey: 'buildingArea',
+      source: summary.buildingAreaDocumentId,
+      updatedAt: summary.buildingAreaUpdatedAt,
+      updatedBy: summary.buildingAreaUpdatedBy,
+    },
+    {
+      label: '取得経路',
+      value: summary.acquisitionRoute,
+      fieldKey: 'acquisitionRoute',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
+    {
+      label: '評価開始日',
+      value: summary.evaluationStart ? new Date(summary.evaluationStart).toLocaleDateString('ja-JP') : '-',
+      fieldKey: 'evaluationStart',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
+    {
+      label: '取引期限',
+      value: summary.dealDeadline ? new Date(summary.dealDeadline).toLocaleDateString('ja-JP') : '-',
+      fieldKey: 'dealDeadline',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
+    {
+      label: '購入日',
+      value: summary.purchaseDate ? new Date(summary.purchaseDate).toLocaleDateString('ja-JP') : '-',
+      fieldKey: 'purchaseDate',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
+    {
+      label: '備考',
+      value: summary.note || '',
+      fieldKey: 'note',
+      source: null,
+      updatedAt: null,
+      updatedBy: null,
+    },
   ];
 
   return (
@@ -78,11 +202,15 @@ export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
           </TableHead>
           <TableBody>
             {tableData.map((row, index) => (
-              <TableRow key={index}>
+              <TableRow key={`${row.label}-${index}`}>
                 <TableCell variant='head' sx={{ fontWeight: 'bold' }}>
                   {row.label}
                 </TableCell>
-                <TableCell>{row.value ?? 'ー'}</TableCell>
+                <EditableTableCell
+                  value={row.value ?? ''}
+                  fieldKey={row.fieldKey}
+                  onSave={(newValue) => handleFieldUpdate(row.fieldKey, newValue)}
+                />
                 <TableCell>{row.source ?? 'ー'}</TableCell>
                 <TableCell>{row.updatedAt ?? 'ー'}</TableCell>
                 <TableCell>{row.updatedBy ?? 'ー'}</TableCell>

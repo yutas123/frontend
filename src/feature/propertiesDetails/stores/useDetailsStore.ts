@@ -1,5 +1,5 @@
 import { createStore } from 'zustand';
-import type { PropertyDetailsStore } from '@/feature/propertiesDetails/types/details';
+import type { PropertyDetailsStore, PropertyDetailsSummary } from '@/feature/propertiesDetails/types/details';
 
 export const createPropertyDetailsStore = () =>
   createStore<PropertyDetailsStore>((set, get) => ({
@@ -12,7 +12,6 @@ export const createPropertyDetailsStore = () =>
       const propertyAttribute = propertyDetails.propertyAttribute;
 
       return {
-        // 基本情報
         id: propertyDetails.id,
         name: propertyDetails.name,
         status: propertyDetails.status,
@@ -94,6 +93,6 @@ export const createPropertyDetailsStore = () =>
         attributeCreatedBy: propertyAttribute?.createdBy,
         attributeUpdatedBy: propertyAttribute?.updatedBy,
         attributeDeletedBy: propertyAttribute?.deletedBy,
-      };
+      } as PropertyDetailsSummary;
     },
   }));
