@@ -77,21 +77,19 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
         基本情報
       </Button>
       {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
-      {isOpenBasicInfoDrawer && (
-        <BasicInfoDrawer
-          open={isOpenBasicInfoDrawer}
-          mode={basicInfoMode}
-          data={mockBasicInfoData} // TODO：物件詳細取得API実装
-          onClose={() => setIsOpenBasicInfoDrawer(false)}
-          onEdit={() => setBasicInfoMode('edit')}
-          onCancelEdit={() => setBasicInfoMode('view')}
-          onSave={(newData) => {
-            console.log('保存データ:', newData);
-            setIsOpenBasicInfoDrawer(false);
-            setBasicInfoMode('view');
-          }}
-        />
-      )}
+      <BasicInfoDrawer
+        open={isOpenBasicInfoDrawer}
+        mode={basicInfoMode}
+        data={mockBasicInfoData} // TODO：物件詳細取得API実装
+        onClose={() => setIsOpenBasicInfoDrawer(false)}
+        onEdit={() => setBasicInfoMode('edit')}
+        onCancelEdit={() => setBasicInfoMode('view')}
+        onSave={(newData) => {
+          console.log('保存データ:', newData);
+          setIsOpenBasicInfoDrawer(false);
+          setBasicInfoMode('view');
+        }}
+      />
     </Box>,
   ];
   const rightSlot = [

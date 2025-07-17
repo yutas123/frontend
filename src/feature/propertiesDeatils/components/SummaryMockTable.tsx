@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import { dummySummaryData, type SummaryRow } from './dummyData/dummySummaryData';
 
-export const SummaryMockTable = () => {
+export const SummaryTable = () => {
   const [rows, setRows] = useState<SummaryRow[]>([]);
   const [editingRowIndex, setEditingRowIndex] = useState<number | null>(null);
   const [editedValue, setEditedValue] = useState<string>('');

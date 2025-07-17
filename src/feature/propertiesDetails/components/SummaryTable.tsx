@@ -8,7 +8,7 @@ import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropert
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import { EditableTableCell } from './EditableTableCell';
 
-interface SummaryMockTableProps {
+interface SummaryTableProps {
   propertyId: string;
 }
 
@@ -16,7 +16,7 @@ interface SummaryMockTableProps {
  * 物件詳細サマリーテーブル表示コンポーネント
  * 実際のAPIデータを使用してテーブルを表示する
  */
-export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
+export const SummaryTable = ({ propertyId }: SummaryTableProps) => {
   const { summary, isLoading, error, update } = usePropertyDetails(propertyId);
 
   // ローディング状態
