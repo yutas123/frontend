@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import { dummySummaryData, type SummaryRow } from './dummyData/dummySummaryData';
 
-export const SummaryMockTable = () => {
+export const SummaryTable = () => {
   const [rows, setRows] = useState<SummaryRow[]>([]);
   const [editingRowIndex, setEditingRowIndex] = useState<number | null>(null);
   const [editedValue, setEditedValue] = useState<string>('');
@@ -42,6 +42,11 @@ export const SummaryMockTable = () => {
     setRows((prev) => prev.map((row, i) => (i === index ? { ...row, content: editedValue } : row)));
     setEditingRowIndex(null);
   };
+
+  // TODO：APIから取得した物件IDと書類ID
+  const propertyId = '1';
+  const documentId = '2';
+  const url = `/properties/documents/details/?property_id=${propertyId}&document_id=${documentId}`;
 
   return (
     <TableContainer component={Paper}>
@@ -112,7 +117,13 @@ export const SummaryMockTable = () => {
                   >
                     {data.referenceSource}
                   </Box>
-                  <ReferenceButton>参照箇所</ReferenceButton>
+                  <ReferenceButton
+                    onClick={() => {
+                      window.open(url, '_blank');
+                    }}
+                  >
+                    参照箇所
+                  </ReferenceButton>
                 </Box>
               </TableCell>
 
