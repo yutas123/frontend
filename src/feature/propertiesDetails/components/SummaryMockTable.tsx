@@ -1,10 +1,11 @@
-import { Alert, CircularProgress, Table as MuiTable, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Table as MuiTable, Typography } from '@mui/material';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
+import ReferenceButton from '@/shared/ui/ReferenceButton';
 import { EditableTableCell } from './EditableTableCell';
 
 interface SummaryMockTableProps {
@@ -211,7 +212,30 @@ export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
                   fieldKey={row.fieldKey}
                   onSave={(newValue) => handleFieldUpdate(row.fieldKey, newValue)}
                 />
-                <TableCell>{row.source ?? 'ー'}</TableCell>
+                <TableCell sx={{ width: 322, padding: '14px 10px' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '4px',
+                      width: '100%',
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                        maxWidth: 216,
+                      }}
+                    >
+                      {row.source ?? 'ー'}
+                    </Box>
+                    {/* TODO：書類詳細画面へ遷移 */}
+                    <ReferenceButton>参照箇所</ReferenceButton>
+                  </Box>
+                </TableCell>
                 <TableCell>{row.updatedAt ?? 'ー'}</TableCell>
                 <TableCell>{row.updatedBy ?? 'ー'}</TableCell>
               </TableRow>
