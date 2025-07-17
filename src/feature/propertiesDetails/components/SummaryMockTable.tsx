@@ -1,4 +1,4 @@
-import { Table as MuiTable, CircularProgress, Alert } from '@mui/material';
+import { Alert, CircularProgress, Table as MuiTable, Typography } from '@mui/material';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
@@ -30,7 +30,7 @@ export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
   if (error) {
     return (
       <TableContainer sx={{ p: 2 }}>
-        <Alert severity="error">{error}</Alert>
+        <Alert severity='error'>{error}</Alert>
       </TableContainer>
     );
   }
@@ -39,62 +39,58 @@ export const SummaryMockTable = ({ propertyId }: SummaryMockTableProps) => {
   if (!summary) {
     return (
       <TableContainer sx={{ p: 2 }}>
-        <Alert severity="info">物件データが見つかりません</Alert>
+        <Alert severity='info'>物件データが見つかりません</Alert>
       </TableContainer>
     );
   }
 
   // テーブルデータの構造化
   const tableData = [
-    { label: '物件ID', value: summary.id },
-    { label: '物件名', value: summary.name },
-    { label: '建築住所', value: summary.buildingAddress },
-    { label: '竣工年', value: summary.constructionYear ? new Date(summary.constructionYear).getFullYear().toString() : '-' },
-    { label: '設計者', value: summary.designer },
-    { label: '用途地域', value: summary.zoning },
-    { label: '防火地域', value: summary.fireProtectionZone },
-    { label: 'その他地域', value: summary.otherZone },
-    { label: '主用途', value: summary.mainUsage },
-    { label: '敷地面積', value: summary.siteArea ? `${summary.siteArea}㎡` : '-' },
-    { label: '建築面積', value: summary.buildingArea ? `${summary.buildingArea}㎡` : '-' },
-    { label: '所在地', value: summary.location || '-' },
-    { label: 'ステータス', value: summary.status },
-    { label: '情報入手ルート', value: summary.acquisitionRoute },
+    { label: '建物住所', value: summary.buildingAddress, source: summary.buildingAddressDocumentId, updatedAt: summary.buildingAddressUpdatedAt, updatedBy: summary.buildingAddressUpdatedBy },
+    { label: '竣工年', value: summary.constructionYear ? new Date(summary.constructionYear).getFullYear().toString() : '-', source: summary.constructionYearDocumentId, updatedAt: summary.constructionYearUpdatedAt, updatedBy: summary.constructionYearUpdatedBy },
+    { label: '建築主', value: summary.designer, source: summary.designerDocumentId, updatedAt: summary.designerUpdatedAt, updatedBy: summary.designerUpdatedBy },
+    { label: '用途地域', value: summary.zoning, source: summary.zoningDocumentId, updatedAt: summary.zoningUpdatedAt, updatedBy: summary.zoningUpdatedBy },
+    { label: '防火地域', value: summary.fireProtectionZone, source: summary.fireProtectionZoneDocumentId, updatedAt: summary.fireProtectionZoneUpdatedAt, updatedBy: summary.fireProtectionZoneUpdatedBy },
+    { label: 'その他地域', value: summary.otherZone, source: summary.otherZoneDocumentId, updatedAt: summary.otherZoneUpdatedAt, updatedBy: summary.otherZoneUpdatedBy },
+    { label: '主用途', value: summary.mainUsage, source: summary.mainUsageDocumentId, updatedAt: summary.mainUsageUpdatedAt, updatedBy: summary.mainUsageUpdatedBy },
+    { label: '敷地面積', value: summary.siteArea ? `${summary.siteArea}㎡` : '-', source: summary.siteAreaDocumentId, updatedAt: summary.siteAreaUpdatedAt, updatedBy: summary.siteAreaUpdatedBy },
+    { label: '建築面積', value: summary.buildingArea ? `${summary.buildingArea}㎡` : '-', source: summary.buildingAreaDocumentId, updatedAt: summary.buildingAreaUpdatedAt, updatedBy: summary.buildingAreaUpdatedBy },
+    { label: '取得経路', value: summary.acquisitionRoute },
     { label: '評価開始日', value: summary.evaluationStart ? new Date(summary.evaluationStart).toLocaleDateString('ja-JP') : '-' },
     { label: '取引期限', value: summary.dealDeadline ? new Date(summary.dealDeadline).toLocaleDateString('ja-JP') : '-' },
     { label: '購入日', value: summary.purchaseDate ? new Date(summary.purchaseDate).toLocaleDateString('ja-JP') : '-' },
-    { label: '作成日時', value: new Date(summary.createdAt).toLocaleDateString('ja-JP') },
-    { label: '更新日時', value: summary.updatedAt ? new Date(summary.updatedAt).toLocaleDateString('ja-JP') : '-' },
   ];
 
   return (
     <TableContainer>
-      <MuiTable>
-        <TableHead>
-          <TableRow>
-            <TableCell>項目</TableCell>
-            <TableCell>内容</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {tableData.map((row, index) => (
-            <TableRow key={index}>
-              <TableCell variant="head" sx={{ fontWeight: 'bold' }}>
-                {row.label}
-              </TableCell>
-              <TableCell>{row.value}</TableCell>
-            </TableRow>
-          ))}
-          {summary.note && (
+      {tableData.length === 0 ? (
+        <Typography>書類をアップロードして書類解析を始めましょう！</Typography>
+      ) : (
+        <MuiTable>
+          <TableHead>
             <TableRow>
-              <TableCell variant="head" sx={{ fontWeight: 'bold' }}>
-                備考
-              </TableCell>
-              <TableCell>{summary.note}</TableCell>
+              <TableCell>項目</TableCell>
+              <TableCell>内容</TableCell>
+              <TableCell>参照元</TableCell>
+              <TableCell>最終更新日時</TableCell>
+              <TableCell>更新者</TableCell>
             </TableRow>
-          )}
-        </TableBody>
-      </MuiTable>
+          </TableHead>
+          <TableBody>
+            {tableData.map((row, index) => (
+              <TableRow key={index}>
+                <TableCell variant='head' sx={{ fontWeight: 'bold' }}>
+                  {row.label}
+                </TableCell>
+                <TableCell>{row.value ?? 'ー'}</TableCell>
+                <TableCell>{row.source ?? 'ー'}</TableCell>
+                <TableCell>{row.updatedAt ?? 'ー'}</TableCell>
+                <TableCell>{row.updatedBy ?? 'ー'}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </MuiTable>
+      )}
     </TableContainer>
   );
 };
