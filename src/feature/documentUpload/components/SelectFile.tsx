@@ -1,9 +1,10 @@
 'use client';
 
-import { Folder, WarningAmberOutlined } from '@mui/icons-material';
+import { DescriptionOutlined, Folder } from '@mui/icons-material';
 import { Button, Paper, Stack, Typography } from '@mui/material';
 import { type FileWithPath, useDropzone } from 'react-dropzone';
 import { type Control, type UseFormSetValue, type UseFormTrigger, useController } from 'react-hook-form';
+import Attention from '@/shared/ui/Attention';
 import type { UploadFile, UploadFileSchemaType } from '../types/documentUpload';
 import { uploadFileField } from '../types/schema';
 
@@ -36,12 +37,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
 
   return (
     <>
-      <Stack direction='row' alignItems='center' spacing={0.5}>
-        <WarningAmberOutlined color='warning' />
-        <Typography variant='caption' color='warning'>
-          手書き編集項目がある場合、書類をアップロードすると上書きされます。
-        </Typography>
-      </Stack>
+      <Attention level='middle'>手書き編集項目がある場合、書類をアップロードすると上書きされます。</Attention>
 
       <Paper
         {...getRootProps()}
@@ -59,7 +55,6 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
         <Stack alignItems='center' spacing={1}>
           <Typography variant='body_sm_regular'>こちらにドラッグ＆ドロップもしくは</Typography>
           <Stack direction='row' spacing={1}>
-            {/* TODO: ボタンデザイン決定次第変更予定 */}
             <Button
               variant='outlined'
               component='label'
@@ -82,7 +77,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
             <Button
               variant='outlined'
               component='label'
-              startIcon={<Folder />}
+              startIcon={<DescriptionOutlined />}
               sx={{
                 backgroundColor: 'white',
               }}
