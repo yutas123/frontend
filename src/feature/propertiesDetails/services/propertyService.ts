@@ -34,9 +34,9 @@ export const getProperty = async (id: string) => {
  */
 export const updateProperty = async (
   id: string,
-  data: paths['/api/v1/properties/{id}']['put']['requestBody']['content']['application/json']
+  data: paths['/api/v1/properties/{id}']['patch']['requestBody']['content']['application/json']
 ) => {
-  const response = await client.PUT('/api/v1/properties/{id}', {
+  const response = await client.PATCH('/api/v1/properties/{id}', {
     params: {
       path: { id },
       header: {
