@@ -1,3 +1,5 @@
+// TODO：feature/basicInfoDialogの中身を/propertiesDetailsに移動
+
 'use client';
 
 import { MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
@@ -59,6 +61,8 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
   onCancelEdit,
   data,
 }) => {
+
+  // useBasicInfoXXXDialog()というhookを作成
   const [formData, setFormData] = React.useState<FormDataType>(data);
   const [propertyNameError, setPropertyNameError] = React.useState(false);
   const isEdit = mode === 'edit';

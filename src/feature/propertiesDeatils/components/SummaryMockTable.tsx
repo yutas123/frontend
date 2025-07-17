@@ -1,3 +1,4 @@
+// TODO：feature/propertiesDeatilsの中身を/propertiesDetailsに移動
 'use client';
 
 import EditIcon from '@mui/icons-material/Edit';
