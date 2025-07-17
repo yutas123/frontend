@@ -1,0 +1,13 @@
+{
+  "data": [
+    {
+      "type": "file",
+      "name": "契約書_2024年度.pdf",
+      "filePath": "/uploads/documents/contracts/契約書_2024年度.pdf",
+      "updatedAt": "2024-01-15T10:30:00.000Z",
+      "createdAt": "2024-01-01T09:00:00.000Z",
+      "updatedById": "user123",
+      "updatedByName": "田中太郎"
+    }
+  ]
+}
