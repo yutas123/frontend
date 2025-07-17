@@ -515,7 +515,7 @@ paths:
         - name: acquisitionRoute
           required: false
           in: query
-          description: 情報取得ルート
+          description: 情報入手ルート
           schema:
             example:
               - DIRECT
@@ -930,7 +930,7 @@ components:
             - rented
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           example: BANK
           enum:
             - BANK
@@ -1005,44 +1005,18 @@ components:
           description: 物件名
           example: 新宿タワーマンション
           maxLength: 100
-        status:
+        assignedTo:
           type: string
-          description: 物件ステータス
-          enum:
-            - HOLDING
-            - PENDING
-            - SOLD
-            - DROP
-          example: HOLDING
+          description: 担当者
+          example: 550e8400-e29b-41d4-a716-446655440000
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           enum:
             - DIRECT
             - DOMESTIC
             - INTERMEDIATION
           example: DIRECT
-        evaluationStart:
-          type: string
-          description: 評価開始日
-          example: '2024-01-01T00:00:00.000Z'
-        dealDeadline:
-          type: string
-          description: 取引期限
-          example: '2024-12-31T00:00:00.000Z'
-        purchaseDate:
-          type: string
-          description: 購入日
-          example: '2024-06-15T00:00:00.000Z'
-        dropReason:
-          type: string
-          description: 取下理由
-          example: 価格条件不一致
-          maxLength: 50
-        note:
-          type: string
-          description: 備考
-          example: 特別な取引条件あり
       required:
         - name
     UpdatePropertyRequest:
@@ -1064,7 +1038,7 @@ components:
           example: HOLDING
         acquisitionRoute:
           type: string
-          description: 取得ルート
+          description: 情報入手ルート
           enum:
             - DIRECT
             - DOMESTIC
@@ -1303,185 +1277,3 @@ components:
             $ref: '#/components/schemas/PropertySummaryResponse'
       required:
         - items
-      example:
-        items:
-          - propertyName: 三井物産ビル
-            projectName: xxxxxxxxxx計画
-            mainUsage: 住宅
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: DIRECT
-            status: HOLDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: PRICE
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 三井物産ビル
-            projectName: xxxxxxxxxx計画
-            mainUsage: 住宅
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: DIRECT
-            status: HOLDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: PRICE
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町パークビル
-            projectName: xxxxxxxxx都市化計画
-            mainUsage: 事務所
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 五十嵐なおこ
-            acquisitionRoute: DOMESTIC
-            status: PENDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: LOCATION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町ビル
-            projectName: xxxxxxxプロジェクト
-            mainUsage: 倉庫・工場
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: INTERMEDIATION
-            status: SOLD
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: COMPETITION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町パークビル
-            projectName: xxxxxxxxx都市化計画
-            mainUsage: 事務所
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 五十嵐なおこ
-            acquisitionRoute: DOMESTIC
-            status: PENDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: LOCATION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町ビル
-            projectName: xxxxxxxプロジェクト
-            mainUsage: 倉庫・工場
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: INTERMEDIATION
-            status: SOLD
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: COMPETITION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町パークビル
-            projectName: xxxxxxxxx都市化計画
-            mainUsage: 事務所
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 五十嵐なおこ
-            acquisitionRoute: DOMESTIC
-            status: PENDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: LOCATION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町ビル
-            projectName: xxxxxxxプロジェクト
-            mainUsage: 倉庫・工場
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: INTERMEDIATION
-            status: SOLD
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: COMPETITION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町パークビル
-            projectName: xxxxxxxxx都市化計画
-            mainUsage: 事務所
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 五十嵐なおこ
-            acquisitionRoute: DOMESTIC
-            status: PENDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: LOCATION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 大手町ビル
-            projectName: xxxxxxxプロジェクト
-            mainUsage: 倉庫・工場
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: INTERMEDIATION
-            status: SOLD
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: COMPETITION
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 新丸の内ビル
-            projectName: ''
-            mainUsage: 商業
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: DIRECT
-            status: DROP
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: OTHER
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
-          - propertyName: 三井物産ビル
-            projectName: ''
-            mainUsage: ホテル・旅館
-            location: 東京都千代田区大手町一丁目2番1号
-            assigneeId: 田中ゆうき
-            acquisitionRoute: DIRECT
-            status: HOLDING
-            evaluationStartDate: '2025-12-10T00:00:00.000Z'
-            dealDeadline: false
-            purchaseDate: '2025-12-10T00:00:00.000Z'
-            dropReason: PRICE
-            inspectionNotes: false
-            missingDocuments: true
-            createdAt: '2025-12-10T00:00:00.000Z'
-            version: 1
