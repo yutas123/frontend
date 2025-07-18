@@ -11,6 +11,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
+import { useDocumentUploadDialog } from '@/feature/documentUpload/hooks/useDialog';
+import { usePropertyId } from '@/feature/properties';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
 
 interface TableProps {
@@ -27,10 +29,18 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
   //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
+  const { openDialog } = useDocumentUploadDialog();
+  const { propertyId } = usePropertyId();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
   const openMenu = Boolean(menuAnchorEl);
+
+  const onClickUploadButton = () => {
+    if (propertyId) {
+      openDialog(propertyId);
+    }
+  };
 
   //idがないため、ここのid はfilepath
   const handleMenuOpen = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
@@ -147,7 +157,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
           <br />
           書類解析を始めましょう！
         </Typography>
-        <Button variant='contained' sx={{ mt: 2 }}>
+        <Button variant='contained' sx={{ mt: 2 }} onClick={onClickUploadButton}>
           アップロード
         </Button>
       </Box>

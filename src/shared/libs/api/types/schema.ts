@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["HealthController_getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/properties/{id}": {
         parameters: {
             query?: never;
@@ -92,6 +108,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/renameFolder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * フォルダリネーム
+         * @description 指定されたフォルダの名称を変更します。
+         */
+        put: operations["DocumentController_renameFolder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents": {
         parameters: {
             query?: never;
@@ -105,11 +141,7 @@ export interface paths {
          */
         get: operations["DocumentController_searchDocuments"];
         put?: never;
-        /**
-         * 書類アップロードURL発行
-         * @description 書類アップロードURLを発行します。物件IDとファイル名を指定します。
-         */
-        post: operations["DocumentController_publishDocumentUploadUrl"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -130,6 +162,26 @@ export interface paths {
         get: operations["QueryController_searchProperties"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/qs/publishUploadUrl": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 書類アップロードURL発行
+         * @description 書類アップロードURLを発行します。物件IDを指定します。
+         */
+        post: operations["QueryController_publishDocumentUploadUrl"];
         delete?: never;
         options?: never;
         head?: never;
@@ -682,6 +734,11 @@ export interface components {
              * @example 1
              */
             buildingAreaPageNumber?: number;
+            /**
+             * @description バージョン番号（楽観的排他制御用）
+             * @example 0
+             */
+            version?: number;
         };
         UpdatePropertyRequest: {
             /**
@@ -786,6 +843,23 @@ export interface components {
              */
             updatedAt: string;
         };
+        RenameFolderRequest: {
+            /**
+             * @description 物件ID
+             * @example 11111111-1111-1111-1111-111111111111
+             */
+            propertyId: string;
+            /**
+             * @description 現在のフォルダパス
+             * @example /hoge/before-folder
+             */
+            currentPath: string;
+            /**
+             * @description 新しいフォルダ名
+             * @example after-folder
+             */
+            folderName: string;
+        };
         DocumentItemResponse: {
             /**
              * @description ファイルまたはフォルダのタイプ
@@ -829,20 +903,6 @@ export interface components {
         SearchDocumentsResponseDto: {
             /** @description 検索結果の配列 */
             data: components["schemas"]["DocumentItemResponse"][];
-        };
-        PublishDocumentUploadUrlRequest: {
-            /**
-             * @description 物件ID
-             * @example 11111111-1111-1111-1111-111111111111
-             */
-            propertyId: string;
-        };
-        PublishDocumentUploadUrlResponse: {
-            /**
-             * @description 書類アップロードURL
-             * @example https://account-name.dfs.core.windows.net/my-filesystem/sas-token
-             */
-            uploadUrl: string;
         };
         PropertySummaryResponse: {
             /**
@@ -931,6 +991,20 @@ export interface components {
             /** @description 物件リスト */
             items: components["schemas"]["PropertySummaryResponse"][];
         };
+        PublishDocumentUploadUrlRequest: {
+            /**
+             * @description 物件ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            propertyId: string;
+        };
+        PublishDocumentUploadUrlResponse: {
+            /**
+             * @description 書類アップロードURL
+             * @example https://account-name.dfs.core.windows.net/my-filesystem/sas-token
+             */
+            uploadUrl: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -940,6 +1014,23 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    HealthController_getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PropertyController_getProperty: {
         parameters: {
             query?: never;
@@ -1179,9 +1270,8 @@ export interface operations {
                 "x-actor-oid"?: string;
             };
             path: {
-                documentId: string;
                 /** @description 書類ID */
-                id: unknown;
+                documentId: string;
             };
             cookie?: never;
         };
@@ -1208,6 +1298,56 @@ export interface operations {
                 content?: never;
             };
             /** @description 書類が見つかりません */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DocumentController_renameFolder: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameFolderRequest"];
+            };
+        };
+        responses: {
+            /** @description フォルダが正常にリネームされました */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description フォルダが見つかりません */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1279,49 +1419,6 @@ export interface operations {
             };
         };
     };
-    DocumentController_publishDocumentUploadUrl: {
-        parameters: {
-            query?: never;
-            header?: {
-                /** @description Actorのタイプ（user / staff / batch） */
-                "x-actor-type"?: "user" | "staff" | "batch";
-                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
-                "x-actor-oid"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PublishDocumentUploadUrlRequest"];
-            };
-        };
-        responses: {
-            /** @description 書類アップロードURLが発行されました。 */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
-                };
-            };
-            /** @description バリデーションエラー */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description サーバーエラー */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     QueryController_searchProperties: {
         parameters: {
             query?: {
@@ -1362,6 +1459,51 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchPropertyResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    QueryController_publishDocumentUploadUrl: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+                /** @description ユーザーID */
+                "x-user-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishDocumentUploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description 書類アップロードURLが発行されました。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
                 };
             };
             /** @description バリデーションエラー */
