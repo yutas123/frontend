@@ -17,7 +17,7 @@ import {
 import type React from 'react';
 import { useForm } from 'react-hook-form';
 import { type AddPropertyFormData, addPropertySchema } from '@/feature/properties/schema/addProperty';
-import { getAcquisitionRouteOptions } from '@/shared/libs/api/utils/optionHelpers';
+import { getAcquisitionRouteOptions, getAssignedToOptions } from '@/shared/libs/api/utils/optionHelpers';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -26,6 +26,7 @@ interface AddPropertyDialogProps {
 }
 
 const informationSourceOptions = getAcquisitionRouteOptions();
+const assignedToOptions = getAssignedToOptions();
 
 export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onClose, onConfirm }) => {
   const {
@@ -38,7 +39,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
     resolver: zodResolver(addPropertySchema),
     defaultValues: {
       propertyName: '',
-      personInCharge: '',
+      assignedTo: '',
       informationSourceRoute: '',
     },
   });
@@ -98,7 +99,23 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
               担当者名
             </Typography>
-            <TextField fullWidth placeholder='入力してください' {...register('personInCharge')} size='medium' />
+            <FormControl fullWidth>
+              <Select
+                {...register('assignedTo')}
+                value={watchedValues.assignedTo}
+                displayEmpty
+                size='medium'
+              >
+                <MenuItem value=''>
+                  <em>選択してください</em>
+                </MenuItem>
+                {assignedToOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Stack>
 
           <Stack spacing={1}>

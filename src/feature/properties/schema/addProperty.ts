@@ -7,6 +7,7 @@ export const addPropertySchema = z.object({
     .refine((value) => value !== '三井物産ダミー駅前', {
       message: '既に登録済みの物件名です',
     }),
+  assignedTo: z.string().optional(),
   informationSourceRoute: z.string().optional(),
 });
 

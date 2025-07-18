@@ -18,8 +18,7 @@ export const useAddPropertyDialog = () => {
       // フォームデータをAPI仕様に合わせて変換
       const requestBody = {
         name: data.propertyName,
-        // 担当者IDは一時的に固定値を使用（実際の実装では担当者選択機能が必要）
-        assignedTo: data.personInCharge ? 'dummy-user-id' : undefined,
+        assignedTo: data.assignedTo || undefined,
         acquisitionRoute: data.informationSourceRoute as 'DIRECT' | 'DOMESTIC' | 'INTERMEDIATION' | undefined,
       };
 

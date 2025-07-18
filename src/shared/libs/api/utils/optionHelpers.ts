@@ -14,3 +14,13 @@ export const getAcquisitionRouteOptions = (): SelectOption<AcquisitionRoute>[] =
     { value: 'INTERMEDIATION', label: '仲介' },
   ];
 };
+
+export const getAssignedToOptions = (): SelectOption<string>[] => {
+  return [
+    { value: 'user-123', label: '田中ゆうき' },
+    { value: 'user-456', label: '五十嵐なおこ' },
+    { value: 'user-789', label: '佐藤太郎' },
+    { value: '550e8400-e29b-41d4-a716-446655440001', label: '鈴木次郎' },
+    { value: '550e8400-e29b-41d4-a716-446655440002', label: '高橋美咲' },
+  ];
+};
