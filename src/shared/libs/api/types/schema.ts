@@ -135,13 +135,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * 書類検索
-         * @description 指定された条件で書類を検索します。
-         */
-        get: operations["DocumentController_searchDocuments"];
+        get?: never;
         put?: never;
-        post?: never;
+        /**
+         * 書類アップロードURL発行
+         * @description 書類アップロードURLを発行します。物件IDとファイル名を指定します。
+         */
+        post: operations["DocumentController_publishDocumentUploadUrl"];
         delete?: never;
         options?: never;
         head?: never;
@@ -182,6 +182,26 @@ export interface paths {
          * @description 書類アップロードURLを発行します。物件IDを指定します。
          */
         post: operations["QueryController_publishDocumentUploadUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/qs/searchDocuments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 書類検索
+         * @description 指定された条件で書類を検索します。
+         */
+        get: operations["QueryController_searchDocuments"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -860,51 +880,19 @@ export interface components {
              */
             folderName: string;
         };
-        DocumentItemResponse: {
+        PublishDocumentUploadUrlResponse: {
             /**
-             * @description ファイルまたはフォルダのタイプ
-             * @example file
-             * @enum {string}
+             * @description 書類アップロードURL
+             * @example https://account-name.dfs.core.windows.net/my-filesystem/sas-token
              */
-            type: "file" | "folder";
-            /**
-             * @description ファイル名またはフォルダ名
-             * @example 契約書_2024年度.pdf
-             */
-            name: string;
-            /**
-             * @description ファイルパス
-             * @example /uploads/documents/contracts/契約書_2024年度.pdf
-             */
-            filePath: string;
-            /**
-             * Format: date-time
-             * @description 最終更新日時
-             * @example 2024-01-15T10:30:00.000Z
-             */
-            updatedAt: string;
-            /**
-             * Format: date-time
-             * @description 登録日時
-             * @example 2024-01-01T09:00:00.000Z
-             */
-            createdAt: string;
-            /**
-             * @description 更新者のユーザーID
-             * @example user123
-             */
-            updatedById: string;
-            /**
-             * @description 更新者の名前
-             * @example 田中太郎
-             */
-            updatedByName: string;
-        };
-        SearchDocumentsResponseDto: {
-            /** @description 検索結果の配列 */
-            data: components["schemas"]["DocumentItemResponse"][];
+            uploadUrl: string;
         };
         PropertySummaryResponse: {
+            /**
+             * @description 物件ID
+             * @example 12345678-1234-1234-1234-123456789012
+             */
+            propertyId: string;
             /**
              * @description 物件名
              * @example タワーマンション東京
@@ -998,12 +986,54 @@ export interface components {
              */
             propertyId: string;
         };
-        PublishDocumentUploadUrlResponse: {
+        DocumentItem: {
             /**
-             * @description 書類アップロードURL
-             * @example https://account-name.dfs.core.windows.net/my-filesystem/sas-token
+             * @description ドキュメントID（フォルダの場合は空文字）
+             * @example 123e4567-e89b-12d3-a456-426614174000
              */
-            uploadUrl: string;
+            id: string;
+            /**
+             * @description ファイルまたはフォルダのタイプ
+             * @example file
+             * @enum {string}
+             */
+            type: "file" | "folder";
+            /**
+             * @description ファイル名またはフォルダ名
+             * @example 契約書_2024年度.pdf
+             */
+            name: string;
+            /**
+             * @description ファイルパス
+             * @example /uploads/documents/contracts/契約書_2024年度.pdf
+             */
+            filePath: string;
+            /**
+             * Format: date-time
+             * @description 最終更新日時
+             * @example 2024-01-15T10:30:00.000Z
+             */
+            updatedAt: string;
+            /**
+             * Format: date-time
+             * @description 登録日時
+             * @example 2024-01-01T09:00:00.000Z
+             */
+            createdAt: string;
+            /**
+             * @description 更新者のユーザーID
+             * @example user123
+             */
+            updatedById: string;
+            /**
+             * @description 更新者の名前
+             * @example 田中太郎
+             */
+            updatedByName: string;
+        };
+        SearchDocumentsResponse: {
+            /** @description 検索結果の配列 */
+            data: components["schemas"]["DocumentItem"][];
         };
     };
     responses: never;
@@ -1363,26 +1393,9 @@ export interface operations {
             };
         };
     };
-    DocumentController_searchDocuments: {
+    DocumentController_publishDocumentUploadUrl: {
         parameters: {
-            query: {
-                /** @description 物件ID */
-                propertyId: string;
-                /** @description その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能 */
-                otherItems?: string[];
-                /** @description 現在表示中のディレクトリパス（検索対象のディレクトリを指定） */
-                currentDirectory?: string;
-                /** @description 更新日時の範囲指定（From） */
-                updatedAtFrom?: string;
-                /** @description 更新日時の範囲指定（To） */
-                updatedAtTo?: string;
-                /** @description 登録日時の範囲指定（From） */
-                createdAtFrom?: string;
-                /** @description 登録日時の範囲指定（To） */
-                createdAtTo?: string;
-                /** @description 更新者のユーザーIDの配列。複数の更新者を指定可能 */
-                updatedBy?: string[];
-            };
+            query?: never;
             header?: {
                 /** @description Actorのタイプ（user / staff / batch） */
                 "x-actor-type"?: "user" | "staff" | "batch";
@@ -1394,13 +1407,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description 検索結果 */
+            /** @description 書類アップロードURLが発行されました。 */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SearchDocumentsResponseDto"];
+                    "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
                 };
             };
             /** @description バリデーションエラー */
@@ -1504,6 +1517,62 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    QueryController_searchDocuments: {
+        parameters: {
+            query: {
+                /** @description 物件ID */
+                propertyId: string;
+                /** @description その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能 */
+                otherItems?: string[];
+                /** @description 現在表示中のディレクトリパス（検索対象のディレクトリを指定）。先頭は必ず"/"で始まり、末尾に"/"は付けない。ルートディレクトリの場合は"/"のみ。 */
+                currentDirectory: string;
+                /** @description 更新日時の範囲指定（From） */
+                updatedAtFrom?: string;
+                /** @description 更新日時の範囲指定（To） */
+                updatedAtTo?: string;
+                /** @description 登録日時の範囲指定（From） */
+                createdAtFrom?: string;
+                /** @description 登録日時の範囲指定（To） */
+                createdAtTo?: string;
+                /** @description 更新者のユーザーIDの配列。複数の更新者を指定可能 */
+                updatedBy?: string[];
+            };
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 検索結果 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchDocumentsResponse"];
                 };
             };
             /** @description バリデーションエラー */

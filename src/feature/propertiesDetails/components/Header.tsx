@@ -3,10 +3,12 @@
 import { Stack } from '@mui/system';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
+import { usePropertyId } from '@/feature/properties/hooks/usePropertyId';
 import TabButton from '@/shared/ui/TabButton';
 import type { TabItem } from '../types';
 
 const Header = () => {
+  const { propertyId } = usePropertyId();
   const router = useRouter();
   const pathname = usePathname();
   const tabs: TabItem[] = useMemo(() => {
@@ -41,6 +43,7 @@ const Header = () => {
       },
     ];
   }, [pathname]);
+
   return (
     <Stack
       direction='row'
@@ -53,7 +56,12 @@ const Header = () => {
         <TabButton
           key={tab.url}
           onClick={() => {
-            router.push(tab.url);
+            if (propertyId) {
+              const url = `${tab.url}?property_id=${propertyId}`;
+              router.push(url);
+            } else {
+              router.push('/properties');
+            }
           }}
           caption={tab.caption}
           isError={tab.isError}
