@@ -50,7 +50,7 @@ export const getDropReasonLabel = (value: DropReason): string => {
 
 // フォーム用のZodスキーマ
 export const addPropertyFormSchema = z.object({
-  propertyName: z.string().min(1, '物件名は必須です').max(100, '物件名は100文字以内で入力してください'),
+  propertyName: z.string().max(100, '物件名は100文字以内で入力してください'),
 
   personInCharge: z
     .string()
