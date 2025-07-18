@@ -3,11 +3,18 @@ import { Box } from '@mui/system';
 import type { GridColDef } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
+import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import type { LandDetailsResponse } from '../../types/details';
 import { landDummy } from '../dummy/land';
 import { GenericDataGrid } from '../GenericDataGrid';
-export default function LandTable() {
+
+interface LandTableProps {
+  propertyId?: string;
+}
+
+export default function LandTable({ propertyId }: LandTableProps) {
+  const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
   const router = useRouter();
 
   // URL未定
@@ -70,5 +77,20 @@ export default function LandTable() {
     },
     { field: 'updater', headerName: '更新者', width: 150 },
   ];
+
+  if (isLoading) {
+    return <div>読み込み中...</div>;
+  }
+
+  if (error) {
+    return <div>エラー: {error}</div>;
+  }
+
+  // TODO: 実際の土地データを使用してテーブルを実装
+  // propertyDetails には API から取得したデータが含まれています
+  if (propertyDetails) {
+    console.log('Land data:', propertyDetails);
+  }
+
   return <GenericDataGrid rows={landDummy} columns={columns} />;
 }
