@@ -13,8 +13,10 @@ const getCommonHeaders = () => ({
  */
 
 // TODO: OpenAPI型定義を更新してheaderを任意にする
-export const searchDocuments = async (queryParams: paths['/api/v1/documents']['get']['parameters']['query']) => {
-  const response = await client.GET('/api/v1/documents', {
+export const searchDocuments = async (
+  queryParams: paths['/api/v1/qs/searchDocuments']['get']['parameters']['query']
+) => {
+  const response = await client.GET('/api/v1/qs/searchDocuments', {
     params: { query: queryParams },
     headers: getCommonHeaders(),
   });

@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["HealthController_getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/properties/{id}": {
         parameters: {
             query?: never;
@@ -92,6 +108,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/renameFolder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * フォルダリネーム
+         * @description 指定されたフォルダの名称を変更します。
+         */
+        put: operations["DocumentController_renameFolder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents": {
         parameters: {
             query?: never;
@@ -99,11 +135,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * 書類検索
-         * @description 指定された条件で書類を検索します。
-         */
-        get: operations["DocumentController_searchDocuments"];
+        get?: never;
         put?: never;
         /**
          * 書類アップロードURL発行
@@ -128,6 +160,46 @@ export interface paths {
          * @description 指定された条件で物件を検索します。
          */
         get: operations["QueryController_searchProperties"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/qs/publishUploadUrl": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 書類アップロードURL発行
+         * @description 書類アップロードURLを発行します。物件IDを指定します。
+         */
+        post: operations["QueryController_publishDocumentUploadUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/qs/searchDocuments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 書類検索
+         * @description 指定された条件で書類を検索します。
+         */
+        get: operations["QueryController_searchDocuments"];
         put?: never;
         post?: never;
         delete?: never;
@@ -682,6 +754,11 @@ export interface components {
              * @example 1
              */
             buildingAreaPageNumber?: number;
+            /**
+             * @description バージョン番号（楽観的排他制御用）
+             * @example 0
+             */
+            version?: number;
         };
         UpdatePropertyRequest: {
             /**
@@ -786,56 +863,22 @@ export interface components {
              */
             updatedAt: string;
         };
-        DocumentItemResponse: {
-            /**
-             * @description ファイルまたはフォルダのタイプ
-             * @example file
-             * @enum {string}
-             */
-            type: "file" | "folder";
-            /**
-             * @description ファイル名またはフォルダ名
-             * @example 契約書_2024年度.pdf
-             */
-            name: string;
-            /**
-             * @description ファイルパス
-             * @example /uploads/documents/contracts/契約書_2024年度.pdf
-             */
-            filePath: string;
-            /**
-             * Format: date-time
-             * @description 最終更新日時
-             * @example 2024-01-15T10:30:00.000Z
-             */
-            updatedAt: string;
-            /**
-             * Format: date-time
-             * @description 登録日時
-             * @example 2024-01-01T09:00:00.000Z
-             */
-            createdAt: string;
-            /**
-             * @description 更新者のユーザーID
-             * @example user123
-             */
-            updatedById: string;
-            /**
-             * @description 更新者の名前
-             * @example 田中太郎
-             */
-            updatedByName: string;
-        };
-        SearchDocumentsResponseDto: {
-            /** @description 検索結果の配列 */
-            data: components["schemas"]["DocumentItemResponse"][];
-        };
-        PublishDocumentUploadUrlRequest: {
+        RenameFolderRequest: {
             /**
              * @description 物件ID
              * @example 11111111-1111-1111-1111-111111111111
              */
             propertyId: string;
+            /**
+             * @description 現在のフォルダパス
+             * @example /hoge/before-folder
+             */
+            currentPath: string;
+            /**
+             * @description 新しいフォルダ名
+             * @example after-folder
+             */
+            folderName: string;
         };
         PublishDocumentUploadUrlResponse: {
             /**
@@ -845,6 +888,11 @@ export interface components {
             uploadUrl: string;
         };
         PropertySummaryResponse: {
+            /**
+             * @description 物件ID
+             * @example 12345678-1234-1234-1234-123456789012
+             */
+            propertyId: string;
             /**
              * @description 物件名
              * @example タワーマンション東京
@@ -931,6 +979,62 @@ export interface components {
             /** @description 物件リスト */
             items: components["schemas"]["PropertySummaryResponse"][];
         };
+        PublishDocumentUploadUrlRequest: {
+            /**
+             * @description 物件ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            propertyId: string;
+        };
+        DocumentItem: {
+            /**
+             * @description ドキュメントID（フォルダの場合は空文字）
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            id: string;
+            /**
+             * @description ファイルまたはフォルダのタイプ
+             * @example file
+             * @enum {string}
+             */
+            type: "file" | "folder";
+            /**
+             * @description ファイル名またはフォルダ名
+             * @example 契約書_2024年度.pdf
+             */
+            name: string;
+            /**
+             * @description ファイルパス
+             * @example /uploads/documents/contracts/契約書_2024年度.pdf
+             */
+            filePath: string;
+            /**
+             * Format: date-time
+             * @description 最終更新日時
+             * @example 2024-01-15T10:30:00.000Z
+             */
+            updatedAt: string;
+            /**
+             * Format: date-time
+             * @description 登録日時
+             * @example 2024-01-01T09:00:00.000Z
+             */
+            createdAt: string;
+            /**
+             * @description 更新者のユーザーID
+             * @example user123
+             */
+            updatedById: string;
+            /**
+             * @description 更新者の名前
+             * @example 田中太郎
+             */
+            updatedByName: string;
+        };
+        SearchDocumentsResponse: {
+            /** @description 検索結果の配列 */
+            data: components["schemas"]["DocumentItem"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -940,6 +1044,23 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    HealthController_getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PropertyController_getProperty: {
         parameters: {
             query?: never;
@@ -1179,9 +1300,8 @@ export interface operations {
                 "x-actor-oid"?: string;
             };
             path: {
-                documentId: string;
                 /** @description 書類ID */
-                id: unknown;
+                documentId: string;
             };
             cookie?: never;
         };
@@ -1223,26 +1343,9 @@ export interface operations {
             };
         };
     };
-    DocumentController_searchDocuments: {
+    DocumentController_renameFolder: {
         parameters: {
-            query: {
-                /** @description 物件ID */
-                propertyId: string;
-                /** @description その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能 */
-                otherItems?: string[];
-                /** @description 現在表示中のディレクトリパス（検索対象のディレクトリを指定） */
-                currentDirectory?: string;
-                /** @description 更新日時の範囲指定（From） */
-                updatedAtFrom?: string;
-                /** @description 更新日時の範囲指定（To） */
-                updatedAtTo?: string;
-                /** @description 登録日時の範囲指定（From） */
-                createdAtFrom?: string;
-                /** @description 登録日時の範囲指定（To） */
-                createdAtTo?: string;
-                /** @description 更新者のユーザーIDの配列。複数の更新者を指定可能 */
-                updatedBy?: string[];
-            };
+            query?: never;
             header?: {
                 /** @description Actorのタイプ（user / staff / batch） */
                 "x-actor-type"?: "user" | "staff" | "batch";
@@ -1252,19 +1355,30 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameFolderRequest"];
+            };
+        };
         responses: {
-            /** @description 検索結果 */
+            /** @description フォルダが正常にリネームされました */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SearchDocumentsResponseDto"];
+                    "application/json": string;
                 };
             };
             /** @description バリデーションエラー */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description フォルダが見つかりません */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1291,11 +1405,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PublishDocumentUploadUrlRequest"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description 書類アップロードURLが発行されました。 */
             200: {
@@ -1362,6 +1472,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchPropertyResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    QueryController_publishDocumentUploadUrl: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+                /** @description ユーザーID */
+                "x-user-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishDocumentUploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description 書類アップロードURLが発行されました。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishDocumentUploadUrlResponse"];
+                };
+            };
+            /** @description バリデーションエラー */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    QueryController_searchDocuments: {
+        parameters: {
+            query: {
+                /** @description 物件ID */
+                propertyId: string;
+                /** @description その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能 */
+                otherItems?: string[];
+                /** @description 現在表示中のディレクトリパス（検索対象のディレクトリを指定）。先頭は必ず"/"で始まり、末尾に"/"は付けない。ルートディレクトリの場合は"/"のみ。 */
+                currentDirectory: string;
+                /** @description 更新日時の範囲指定（From） */
+                updatedAtFrom?: string;
+                /** @description 更新日時の範囲指定（To） */
+                updatedAtTo?: string;
+                /** @description 登録日時の範囲指定（From） */
+                createdAtFrom?: string;
+                /** @description 登録日時の範囲指定（To） */
+                createdAtTo?: string;
+                /** @description 更新者のユーザーIDの配列。複数の更新者を指定可能 */
+                updatedBy?: string[];
+            };
+            header?: {
+                /** @description Actorのタイプ（user / staff / batch） */
+                "x-actor-type"?: "user" | "staff" | "batch";
+                /** @description ユーザーの場合はAzureのOID, バッチの場合は任意のID  */
+                "x-actor-oid"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 検索結果 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchDocumentsResponse"];
                 };
             };
             /** @description バリデーションエラー */
