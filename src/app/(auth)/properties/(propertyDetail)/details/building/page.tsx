@@ -1,4 +1,4 @@
-import { BuildingTable } from '@/feature/propertiesDetails/components/columnMapTable/BuildingTable';
+import BuildingTable from '@/feature/propertiesDetails/components/columnMapTable/BuildingTable';
 
 const BuildingPage = () => {
   return <BuildingTable />;
