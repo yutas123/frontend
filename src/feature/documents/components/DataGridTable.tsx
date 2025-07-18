@@ -4,13 +4,15 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FolderIcon from '@mui/icons-material/Folder';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Box, Button, IconButton, Menu, MenuItem, Typography } from '@mui/material';
+import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
 
 interface TableProps {
@@ -147,9 +149,11 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
           <br />
           書類解析を始めましょう！
         </Typography>
-        <Button variant='contained' sx={{ mt: 2 }}>
-          アップロード
-        </Button>
+        <DocumentUploadDialogProvider>
+          <DocumentUploadButton variant='contained' sx={{ mt: 2 }}>
+            アップロード
+          </DocumentUploadButton>
+        </DocumentUploadDialogProvider>
       </Box>
     );
   }

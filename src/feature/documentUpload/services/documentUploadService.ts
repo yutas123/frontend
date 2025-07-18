@@ -114,57 +114,67 @@ const _requestUploadTest = async (file: UploadFile) => {
 };
 
 export class DocumentUploadService {
-  async getUploadUrl(propertyId: string): Promise<string> {
-    if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
-      return 'https://mock-upload-url.com/test';
-    }
+  async getUploadUrl(propertyId: string) {
+    // if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
+    //   return 'https://mock-upload-url.com/test';
+    // }
 
-    try {
-      const { data, error } = await client.POST('/api/v1/documents', {
-        body: {
-          propertyId: propertyId,
+    const response = await client.POST('/api/v1/qs/publishUploadUrl', {
+      params: {
+        header: {
+          'x-user-id': 'c63053a7-c8ea-d0a7-c3f0-90dd5e883c4f', // TODO: ユーザーID 後で然るべきものに変更する
         },
-      });
+      },
+      body: {
+        propertyId: propertyId,
+      },
+    });
 
-      if (data && !error) {
-        return data.uploadUrl;
-      } else {
-        return '';
-      }
-    } catch (error) {
-      // TODO: エラーハンドリング
-      console.error('error:', error);
-      return '';
+    if (response.error) {
+      throw new Error(response.error);
     }
+
+    return response.data;
   }
 
-  async uploadFiles(_sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
-    try {
-      if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
-        await _fakeRequestUpload(file, onProgress);
-        return;
-      }
+  async uploadFiles(
+    _sas: { uploadUrl: string; sas: string },
+    file: UploadFile,
+    onProgress: (percent: number) => void
+  ): Promise<void> {
+    await _fakeRequestUpload(file, onProgress);
 
-      // const blobName = encodeURIComponent(file.relativePath || file.file.name);
-      // const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
+    // BlockBlobClient 使うパターン
+    // try {
+    //   const blobName = encodeURIComponent(file.relativePath || file.file.name);
+    //   const blockBlobClient = new BlockBlobClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
 
-      // 検証用のURLだと動かない
-      // await blockBlobClient.uploadData(file.file, {
-      //   blobHTTPHeaders: { blobContentType: file.file.type },
-      //   onProgress: (progress) => {
-      //     const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
-      //     onProgress(percent);
-      //   },
-      // });
+    //   console.log('blobName', blobName);
+    //   console.log(`${sas.uploadUrl}/${blobName}/${sas.sas}`);
 
-      // 以下検証用コード
-      // TODO: 削除する
-      await _requestUploadTest(file);
-      onProgress(100);
-    } catch (error) {
-      // TODO: エラーハンドリング
-      console.error('Upload error:', error);
-    }
+    //   // 検証用のURLだと動かない
+    //   await blockBlobClient.uploadData(file.file, {
+    //     blobHTTPHeaders: { blobContentType: file.file.type },
+    //     onProgress: (progress) => {
+    //       const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
+    //       onProgress(percent);
+    //     },
+    //   });
+    // } catch (error) {
+    //   // TODO: エラーハンドリング
+    //   console.error('Upload error:', error);
+    // }
+
+    // DataLakeFileClient 使うパターン
+    // const blobName = encodeURI(file.relativePath || file.file.name);
+    // const fileClient = new DataLakeFileClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
+    // const data = await file.file.arrayBuffer();
+
+    // await fileClient.create();
+    // await fileClient.append(data, 0, data.byteLength);
+    // await fileClient.flush(data.byteLength);
+
+    // await fileClient.upload(data);
   }
 }
 
