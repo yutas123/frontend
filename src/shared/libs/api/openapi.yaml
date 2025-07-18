@@ -1,5 +1,14 @@
 openapi: 3.0.0
 paths:
+  /api/v1/health:
+    get:
+      operationId: HealthController_getHealth
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Health
   /api/v1/properties/{id}:
     get:
       description: 指定されたIDの物件詳細を取得します。
@@ -297,14 +306,10 @@ paths:
         - name: documentId
           required: true
           in: path
-          schema:
-            type: string
-        - name: id
-          required: true
-          in: path
           description: 書類ID
           schema:
             example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
       requestBody:
         required: true
         content:
@@ -329,114 +334,10 @@ paths:
       summary: 書類リネーム
       tags:
         - 書類
-  /api/v1/documents:
-    get:
-      description: 指定された条件で書類を検索します。
-      operationId: DocumentController_searchDocuments
-      parameters:
-        - name: x-actor-type
-          in: header
-          description: Actorのタイプ（user / staff / batch）
-          required: false
-          schema:
-            type: string
-            enum:
-              - user
-              - staff
-              - batch
-        - name: x-actor-oid
-          in: header
-          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
-          required: false
-          schema:
-            type: string
-        - name: propertyId
-          required: true
-          in: query
-          description: 物件ID
-          schema:
-            example: 09928419-8161-4255-8413-28635f9a5a2c
-            type: string
-        - name: otherItems
-          required: false
-          in: query
-          description: その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能
-          schema:
-            example:
-              - 契約書
-              - 請求書
-            type: array
-            items:
-              type: string
-        - name: currentDirectory
-          required: false
-          in: query
-          description: 現在表示中のディレクトリパス（検索対象のディレクトリを指定）
-          schema:
-            example: /uploads/documents/contracts
-            type: string
-        - name: updatedAtFrom
-          required: false
-          in: query
-          description: 更新日時の範囲指定（From）
-          schema:
-            format: date-time
-            example: '2024-01-01T00:00:00.000Z'
-            type: string
-        - name: updatedAtTo
-          required: false
-          in: query
-          description: 更新日時の範囲指定（To）
-          schema:
-            format: date-time
-            example: '2024-12-31T23:59:59.999Z'
-            type: string
-        - name: createdAtFrom
-          required: false
-          in: query
-          description: 登録日時の範囲指定（From）
-          schema:
-            format: date-time
-            example: '2024-01-01T00:00:00.000Z'
-            type: string
-        - name: createdAtTo
-          required: false
-          in: query
-          description: 登録日時の範囲指定（To）
-          schema:
-            format: date-time
-            example: '2024-12-31T23:59:59.999Z'
-            type: string
-        - name: updatedBy
-          required: false
-          in: query
-          description: 更新者のユーザーIDの配列。複数の更新者を指定可能
-          schema:
-            example:
-              - user1
-              - user2
-            type: array
-            items:
-              type: string
-      responses:
-        '200':
-          description: 検索結果
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SearchDocumentsResponseDto'
-        '400':
-          description: バリデーションエラー
-        '500':
-          description: サーバーエラー
-      security:
-        - tenant-id: []
-      summary: 書類検索
-      tags:
-        - 書類
-    post:
-      description: 書類アップロードURLを発行します。物件IDとファイル名を指定します。
-      operationId: DocumentController_publishDocumentUploadUrl
+  /api/v1/documents/renameFolder:
+    put:
+      description: 指定されたフォルダの名称を変更します。
+      operationId: DocumentController_renameFolder
       parameters:
         - name: x-actor-type
           in: header
@@ -459,7 +360,46 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PublishDocumentUploadUrlRequest'
+              $ref: '#/components/schemas/RenameFolderRequest'
+      responses:
+        '200':
+          description: フォルダが正常にリネームされました
+          content:
+            application/json:
+              schema:
+                type: string
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: フォルダが見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: フォルダリネーム
+      tags:
+        - 書類
+  /api/v1/documents:
+    post:
+      description: 書類アップロードURLを発行します。物件IDとファイル名を指定します。
+      operationId: DocumentController_publishDocumentUploadUrl
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
       responses:
         '200':
           description: 書類アップロードURLが発行されました。
@@ -603,6 +543,160 @@ paths:
       security:
         - tenant-id: []
       summary: 物件検索
+      tags:
+        - クエリ
+  /api/v1/qs/publishUploadUrl:
+    post:
+      description: 書類アップロードURLを発行します。物件IDを指定します。
+      operationId: QueryController_publishDocumentUploadUrl
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishDocumentUploadUrlRequest'
+      responses:
+        '200':
+          description: 書類アップロードURLが発行されました。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishDocumentUploadUrlResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類アップロードURL発行
+      tags:
+        - クエリ
+  /api/v1/qs/searchDocuments:
+    get:
+      description: 指定された条件で書類を検索します。
+      operationId: QueryController_searchDocuments
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: propertyId
+          required: true
+          in: query
+          description: 物件ID
+          schema:
+            example: 09928419-8161-4255-8413-28635f9a5a2c
+            type: string
+        - name: otherItems
+          required: false
+          in: query
+          description: その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能
+          schema:
+            example:
+              - 契約書
+              - 請求書
+            type: array
+            items:
+              type: string
+        - name: currentDirectory
+          required: true
+          in: query
+          description: 現在表示中のディレクトリパス（検索対象のディレクトリを指定）。先頭は必ず"/"で始まり、末尾に"/"は付けない。ルートディレクトリの場合は"/"のみ。
+          schema:
+            example: /uploads/documents/contracts
+            type: string
+        - name: updatedAtFrom
+          required: false
+          in: query
+          description: 更新日時の範囲指定（From）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: updatedAtTo
+          required: false
+          in: query
+          description: 更新日時の範囲指定（To）
+          schema:
+            format: date-time
+            example: '2024-12-31T23:59:59.999Z'
+            type: string
+        - name: createdAtFrom
+          required: false
+          in: query
+          description: 登録日時の範囲指定（From）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: createdAtTo
+          required: false
+          in: query
+          description: 登録日時の範囲指定（To）
+          schema:
+            format: date-time
+            example: '2024-12-31T23:59:59.999Z'
+            type: string
+        - name: updatedBy
+          required: false
+          in: query
+          description: 更新者のユーザーIDの配列。複数の更新者を指定可能
+          schema:
+            example:
+              - user1
+              - user2
+            type: array
+            items:
+              type: string
+      responses:
+        '200':
+          description: 検索結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchDocumentsResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類検索
       tags:
         - クエリ
 info:
@@ -1127,6 +1221,11 @@ components:
           type: number
           description: 建物面積のページ番号
           example: 1
+        version:
+          type: number
+          description: バージョン番号（楽観的排他制御用）
+          example: 0
+          minimum: 0
     UpdatePropertyRequest:
       type: object
       properties:
@@ -1241,61 +1340,7 @@ components:
         - note
         - createdAt
         - updatedAt
-    DocumentItemResponse:
-      type: object
-      properties:
-        type:
-          type: string
-          description: ファイルまたはフォルダのタイプ
-          enum:
-            - file
-            - folder
-          example: file
-        name:
-          type: string
-          description: ファイル名またはフォルダ名
-          example: 契約書_2024年度.pdf
-        filePath:
-          type: string
-          description: ファイルパス
-          example: /uploads/documents/contracts/契約書_2024年度.pdf
-        updatedAt:
-          format: date-time
-          type: string
-          description: 最終更新日時
-          example: '2024-01-15T10:30:00.000Z'
-        createdAt:
-          format: date-time
-          type: string
-          description: 登録日時
-          example: '2024-01-01T09:00:00.000Z'
-        updatedById:
-          type: string
-          description: 更新者のユーザーID
-          example: user123
-        updatedByName:
-          type: string
-          description: 更新者の名前
-          example: 田中太郎
-      required:
-        - type
-        - name
-        - filePath
-        - updatedAt
-        - createdAt
-        - updatedById
-        - updatedByName
-    SearchDocumentsResponseDto:
-      type: object
-      properties:
-        data:
-          description: 検索結果の配列
-          type: array
-          items:
-            $ref: '#/components/schemas/DocumentItemResponse'
-      required:
-        - data
-    PublishDocumentUploadUrlRequest:
+    RenameFolderRequest:
       type: object
       properties:
         propertyId:
@@ -1303,8 +1348,20 @@ components:
           description: 物件ID
           example: 11111111-1111-1111-1111-111111111111
           maxLength: 100
+        currentPath:
+          type: string
+          description: 現在のフォルダパス
+          example: /hoge/before-folder
+          maxLength: 255
+        folderName:
+          type: string
+          description: 新しいフォルダ名
+          example: after-folder
+          maxLength: 255
       required:
         - propertyId
+        - currentPath
+        - folderName
     PublishDocumentUploadUrlResponse:
       type: object
       properties:
@@ -1317,6 +1374,10 @@ components:
     PropertySummaryResponse:
       type: object
       properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 12345678-1234-1234-1234-123456789012
         propertyName:
           type: string
           description: 物件名
@@ -1395,6 +1456,7 @@ components:
           description: version
           example: int
       required:
+        - propertyId
         - propertyName
         - projectName
         - mainUsage
@@ -1419,3 +1481,71 @@ components:
             $ref: '#/components/schemas/PropertySummaryResponse'
       required:
         - items
+    PublishDocumentUploadUrlRequest:
+      type: object
+      properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+      required:
+        - propertyId
+    DocumentItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ドキュメントID（フォルダの場合は空文字）
+          example: 123e4567-e89b-12d3-a456-426614174000
+        type:
+          type: string
+          description: ファイルまたはフォルダのタイプ
+          enum:
+            - file
+            - folder
+          example: file
+        name:
+          type: string
+          description: ファイル名またはフォルダ名
+          example: 契約書_2024年度.pdf
+        filePath:
+          type: string
+          description: ファイルパス
+          example: /uploads/documents/contracts/契約書_2024年度.pdf
+        updatedAt:
+          format: date-time
+          type: string
+          description: 最終更新日時
+          example: '2024-01-15T10:30:00.000Z'
+        createdAt:
+          format: date-time
+          type: string
+          description: 登録日時
+          example: '2024-01-01T09:00:00.000Z'
+        updatedById:
+          type: string
+          description: 更新者のユーザーID
+          example: user123
+        updatedByName:
+          type: string
+          description: 更新者の名前
+          example: 田中太郎
+      required:
+        - id
+        - type
+        - name
+        - filePath
+        - updatedAt
+        - createdAt
+        - updatedById
+        - updatedByName
+    SearchDocumentsResponse:
+      type: object
+      properties:
+        data:
+          description: 検索結果の配列
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentItem'
+      required:
+        - data
