@@ -1,21 +1,33 @@
+import { useQuery } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
+import { searchProperties } from '@/feature/properties/services/propertyService';
 import type { SearchPropertiesQuery } from '@/feature/properties/types/properties';
-import { $api } from '@/shared/libs/api';
 
 /**
  * 物件検索用のReact Queryフック
  */
-export function useProperties(query: SearchPropertiesQuery = {}) {
-  return $api.useQuery(
-    'get',
-    '/api/v1/qs/searchProperties',
-    {
-      params: {
-        query: query,
-      },
-    },
-    {
-      retry: false,
-      cache: 'no-store',
-    }
-  );
+export function useProperties(initialQuery: SearchPropertiesQuery = {}) {
+  const [query, setQuery] = useState<SearchPropertiesQuery>(initialQuery);
+
+  const queryResult = useQuery({
+    queryKey: ['properties', 'search', query],
+    queryFn: () => searchProperties(query),
+    retry: false,
+    staleTime: 0, // 相当于 cache: 'no-store'
+  });
+
+  const updateQuery = useCallback((newQuery: SearchPropertiesQuery) => {
+    setQuery(newQuery);
+  }, []);
+
+  const clearQuery = useCallback(() => {
+    setQuery({});
+  }, []);
+
+  return {
+    ...queryResult,
+    query,
+    updateQuery,
+    clearQuery,
+  };
 }

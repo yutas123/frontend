@@ -25,7 +25,10 @@ interface PropertiesTableProps {
  */
 const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading }) => {
   const router = useRouter();
-  const data = useMemo(() => properties?.items || [], [properties]);
+  const data = useMemo(
+    () => (properties?.items || []).map((item, index) => ({ ...item, _index: index })),
+    [properties]
+  );
   const total = useMemo(() => properties?.items.length || 0, [properties]);
   /**
    * ページネーションは0ベースであるが、UIは1ベースなので+1する
@@ -237,7 +240,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       <DataGrid
         rows={data}
         columns={columns}
-        getRowId={(row) => `${row.propertyName}-${row.projectName}-${row.assigneeId}-${row.createdAt}`} // 複数フィールドの組み合わせでユニークIDを生成
+        getRowId={(row) => `${row.propertyName}-${row.projectName}-${row.assigneeId}-${row.createdAt}-${row._index}`} // 複数フィールドの組み合わせ+インデックスでユニークIDを生成
         initialState={{
           pagination: {
             paginationModel: {

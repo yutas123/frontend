@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
+import { usePropertyId } from '@/feature/properties';
 import { useHead } from '@/modules/head';
 /**
  * 書類詳細画面
@@ -11,7 +12,10 @@ import { useHead } from '@/modules/head';
 
 export default function PropertiesDocumentDetailsPage() {
   const searchParams = useSearchParams();
-  const propertyId = searchParams.get('property_id');
+  // TODO: 一旦こちらで実装しているが、properties/hooks/usePropertyId.tsに移行する
+  // const propertyId = searchParams.get('property_id');
+  const { propertyId } = usePropertyId();
+
   const documentId = searchParams.get('document_id');
 
   const { meta, updateHead } = useHead({ title: '書類詳細' });
@@ -24,7 +28,7 @@ export default function PropertiesDocumentDetailsPage() {
   return (
     <div>
       <h1>{meta.title}</h1>
-      <p>物件ID: {propertyId}</p>
+      <p>物件ID: {propertyId ? propertyId : ''}</p>
       <p>書類ID: {documentId}</p>
     </div>
   );

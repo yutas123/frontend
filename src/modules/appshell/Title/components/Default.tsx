@@ -1,6 +1,7 @@
-import { MoreHoriz, Share } from '@mui/icons-material';
-import { Box, Button, IconButton, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
+import { TitleMenu } from '@/feature/properties';
+import AddPropertyButton from '@/feature/properties/components/AddProperty/Button';
 import { Search } from '@/shared/ui/Search';
 import { Title } from '@/shared/ui/Title';
 
@@ -34,14 +35,10 @@ const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
   ];
   const rightSlot = [
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
-      <Button variant='contained' startIcon={<Share />} onClick={props.onShareClick}>
-        共有
-      </Button>
+      <AddPropertyButton />
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
-      <IconButton>
-        <MoreHoriz />
-      </IconButton>
+      <TitleMenu />
     </Box>,
   ];
   return <Title leftSlot={leftSlot} centerSlot={centerSlot} rightSlot={rightSlot} />;

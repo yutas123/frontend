@@ -5,13 +5,13 @@
  * URL: /properties/summary/?property_id=xxxxx
  * 仕様: PRP-02-01
  */
-import { SummaryMockTable } from '@/feature/propertiesDeatils/components/SummaryMockTable';
+import { SummaryTable } from '@/feature/propertiesDetails/components/SummaryTable';
 
 export default function PropertiesSummaryPage() {
   return (
     <div>
       <section style={{ marginTop: '2rem' }}>
-        <SummaryMockTable />
+        <SummaryTable propertyId='your-property-id' />
       </section>
     </div>
   );
