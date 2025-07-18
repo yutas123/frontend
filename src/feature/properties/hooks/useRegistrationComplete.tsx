@@ -13,8 +13,8 @@ export const RegistrationCompleteProvider = ({ children }: { children: ReactNode
   const [propertyId, setPropertyId] = useState<string>('');
 
   const openDialog = (newPropertyId: string) => {
-    setOpen(true);
     setPropertyId(newPropertyId);
+    setOpen(true);
   };
   const closeDialog = () => {
     setOpen(false);
@@ -25,8 +25,8 @@ export const RegistrationCompleteProvider = ({ children }: { children: ReactNode
       {children}
       <RegistrationCompleteDialog
         open={open}
-        propertyId={propertyId}
         onClose={closeDialog}
+        propertyId={propertyId}
       ></RegistrationCompleteDialog>
     </RegistrationCompleteContext.Provider>
   );
