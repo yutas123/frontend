@@ -4,7 +4,7 @@ import { FormControl, MenuItem, Select } from '@mui/material';
 import type { GridColDef, GridPaginationModel } from '@mui/x-data-grid';
 import { useRouter } from 'next/navigation';
 import type React from 'react';
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@/feature/properties/components';
 import type { SearchPropertiesResponse } from '@/feature/properties/types/properties';
 import {
@@ -12,6 +12,7 @@ import {
   DROP_REASON_OPTIONS,
   PROPERTY_STATUS_OPTIONS,
 } from '@/feature/properties/types/schema';
+import { updateProperty } from '@/feature/propertiesDetails/services';
 import { DataGrid } from '@/shared/ui/DataGrid';
 
 interface PropertiesTableProps {
@@ -29,6 +30,15 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     () => (properties?.items || []).map((item, index) => ({ ...item, _index: index })),
     [properties]
   );
+
+  /**
+   * DataGrid に表示する行データ（ローカルで状態管理して即時反映）
+   */
+  const [rows, setRows] = useState<typeof data>(data);
+
+  useEffect(() => {
+    setRows(data);
+  }, [data]);
   const total = useMemo(() => properties?.items.length || 0, [properties]);
   /**
    * ページネーションは0ベースであるが、UIは1ベースなので+1する
@@ -49,10 +59,84 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
   };
 
   // 値変更ハンドラー
-  const handleFieldChange = (rowId: string, field: string, newValue: any) => {
-    console.log('Field changed:', { rowId, field, newValue });
-    // TODO: ここで実際のデータ更新処理を実装
-  };
+  const handleFieldChange = useCallback(
+    async (rowId: string, field: string, newValue: unknown) => {
+      console.log('Field changed:', { rowId, field, newValue });
+
+      // rowId は複数フィールドを連結しているため、元データから該当行を特定する
+      const propertyData = rows.find(
+        (item) =>
+          `${item.propertyName}-${item.projectName}-${item.assigneeId}-${item.createdAt}-${item._index}` === rowId
+      );
+
+      if (!propertyData?.propertyId) {
+        console.error('物件データが見つかりません:', rowId);
+        return;
+      }
+
+      const propertyId = propertyData.propertyId;
+
+      const createUpdateData = (field: string, value: unknown): Record<string, unknown> => {
+        const updateData: Record<string, unknown> = {};
+
+        switch (field) {
+          case 'acquisitionRoute':
+            updateData.acquisitionRoute = value;
+            break;
+          case 'status':
+            updateData.status = value;
+            break;
+          case 'dropReason':
+            updateData.dropReason = value;
+            break;
+          case 'assigneeId':
+            updateData.assignedTo = value;
+            break;
+          case 'propertyName':
+            updateData.name = value;
+            break;
+          case 'evaluationStartDate':
+            updateData.evaluationStart = value;
+            break;
+          case 'purchaseDate':
+            updateData.purchaseDate = value;
+            break;
+          case 'dealDeadline':
+            updateData.dealDeadline = value;
+            break;
+          default:
+            updateData[field] = value;
+            break;
+        }
+
+        return updateData;
+      };
+
+      const updateData = createUpdateData(field, newValue);
+
+      try {
+        await updateProperty(propertyId, updateData as any);
+
+        setRows((prev) =>
+          prev.map((r) =>
+            `${r.propertyName}-${r.projectName}-${r.assigneeId}-${r.createdAt}-${r._index}` === rowId
+              ? { ...r, [field]: newValue }
+              : r
+          )
+        );
+
+        console.log('更新成功:', {
+          propertyId,
+          field,
+          newValue,
+          updateData,
+        });
+      } catch (error) {
+        console.error('更新エラー:', error);
+      }
+    },
+    [rows]
+  );
 
   // TODO: yamlで全てのAPIが定義されてから、カラムを追加する
   const columns: GridColDef[] = [
@@ -240,7 +324,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
         onPageChange={onPageChange}
       />
       <DataGrid
-        rows={data}
+        rows={rows}
         columns={columns}
         getRowId={(row) => `${row.propertyName}-${row.projectName}-${row.assigneeId}-${row.createdAt}-${row._index}`} // 複数フィールドの組み合わせ+インデックスでユニークIDを生成
         initialState={{
