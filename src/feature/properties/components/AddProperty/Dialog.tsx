@@ -18,7 +18,8 @@ import type React from 'react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { createProperty } from '@/feature/properties/services';
-import type { AddPropertyFormData, AddPropertyRequestBody } from '@/feature/properties/types/properties';
+import { addPropertyFormSchema, type AddPropertyFormData, type CreatePropertyRequest } from '@/feature/properties/types/schema';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -51,20 +52,21 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
     reset,
     watch,
   } = useForm<AddPropertyFormData>({
+    resolver: zodResolver(addPropertyFormSchema),
     defaultValues: {
       propertyName: '',
       personInCharge: undefined,
-      informationSourceRoute: '',
+      informationSourceRoute: undefined,
     },
   });
 
   const handleClickConfirm = async (data: AddPropertyFormData) => {
     setIsLoading(true);
     try {
-      const requestData: AddPropertyRequestBody = {
+      const requestData: CreatePropertyRequest = {
         name: data.propertyName,
         assignedTo: data.personInCharge || undefined,
-        acquisitionRoute: data.informationSourceRoute as 'DIRECT' | 'DOMESTIC' | 'INTERMEDIATION' | undefined,
+        acquisitionRoute: data.informationSourceRoute,
       };
 
       const result = await createProperty(requestData);
@@ -124,6 +126,8 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
               fullWidth
               placeholder='入力してください'
               {...register('propertyName')}
+              error={!!errors.propertyName}
+              helperText={errors.propertyName?.message}
               size='medium'
               disabled={isLoading}
             />
@@ -141,6 +145,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 displayEmpty
                 size='medium'
                 disabled={isLoading}
+                error={!!errors.personInCharge}
               >
                 <MenuItem value=''>
                   {/* TODO: emとはチェック */}
@@ -152,6 +157,11 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                   </MenuItem>
                 ))}
               </Select>
+              {errors.personInCharge && (
+                <Typography variant='caption' color='error' sx={{ mt: 0.5, ml: 1.75 }}>
+                  {errors.personInCharge.message}
+                </Typography>
+              )}
             </FormControl>
           </Stack>
 
@@ -163,10 +173,11 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <FormControl fullWidth>
               <Select
                 {...register('informationSourceRoute')}
-                value={watchedValues.informationSourceRoute}
+                value={watchedValues.informationSourceRoute || ''}
                 displayEmpty
                 size='medium'
                 disabled={isLoading}
+                error={!!errors.informationSourceRoute}
               >
                 <MenuItem value=''>
                   {/* TODO: emとはチェック */}
@@ -178,6 +189,11 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                   </MenuItem>
                 ))}
               </Select>
+              {errors.informationSourceRoute && (
+                <Typography variant='caption' color='error' sx={{ mt: 0.5, ml: 1.75 }}>
+                  {errors.informationSourceRoute.message}
+                </Typography>
+              )}
             </FormControl>
           </Stack>
         </Stack>
