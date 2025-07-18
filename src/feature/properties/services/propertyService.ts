@@ -8,15 +8,8 @@ import type { components } from '@/shared/libs/api/types/schema';
  * @returns 作成された物件情報
  */
 export const createProperty = async (data: components['schemas']['CreatePropertyRequest']) => {
-  const response = await client.POST('/api/v1/properties', {
-    params: {
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': 'dummy-user-oid', // TODO: ユーザーOIDを取得する
-        'x-user-id': 'dummy-user-id', // TODO: ユーザーIDを取得する
-        'x-tenant-id': 'dummy-tenant-id', // TODO: テナントIDを取得する
-      },
-    },
+  // TODO: OpenAPI型定義を更新してheaderを任意にする
+  const response = await (client.POST as any)('/api/v1/properties', {
     body: data,
   });
 
@@ -36,10 +29,6 @@ export const searchProperties = async (query: SearchPropertiesQuery = {}): Promi
   const response = await client.GET('/api/v1/qs/searchProperties', {
     params: {
       query,
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': 'dummy-user-oid', // TODO: ユーザーOIDを取得する
-      },
     },
   });
 

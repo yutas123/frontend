@@ -7,15 +7,10 @@ import type { paths } from '@/shared/libs/api/types/schema';
  * @returns 物件詳細情報
  */
 export const getProperty = async (id: string) => {
-  const response = await client.GET('/api/v1/properties/{id}', {
+  // TODO: OpenAPI型定義を更新してheaderを任意にする
+  const response = await (client as any).GET('/api/v1/properties/{id}', {
     params: {
       path: { id },
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': '1234567890', // TODO: ユーザーID
-        'x-user-id': '1234567890', // TODO: ユーザーID
-        'x-tenant-id': '1234567890', // TODO: テナントID
-      },
     },
   });
 
@@ -36,15 +31,10 @@ export const updateProperty = async (
   id: string,
   data: paths['/api/v1/properties/{id}']['patch']['requestBody']['content']['application/json']
 ) => {
-  const response = await client.PATCH('/api/v1/properties/{id}', {
+  // TODO: OpenAPI型定義を更新してheaderを任意にする
+  const response = await (client as any).PATCH('/api/v1/properties/{id}', {
     params: {
       path: { id },
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': '1234567890', // TODO: ユーザーID
-        'x-user-id': '1234567890', // TODO: ユーザーID
-        'x-tenant-id': '1234567890', // TODO: テナントID
-      },
     },
     body: data,
   });
@@ -62,15 +52,10 @@ export const updateProperty = async (
  * @returns 削除結果
  */
 export const deleteProperty = async (id: string) => {
-  const response = await client.DELETE('/api/v1/properties/{id}', {
+  // TODO: OpenAPI型定義を更新してheaderを任意にする
+  const response = await (client as any).DELETE('/api/v1/properties/{id}', {
     params: {
       path: { id },
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': '1234567890', // TODO: ユーザーID
-        'x-user-id': '1234567890', // TODO: ユーザーID
-        'x-tenant-id': '1234567890', // TODO: テナントID
-      },
     },
   });
 
@@ -89,15 +74,8 @@ export const deleteProperty = async (id: string) => {
 export const createProperty = async (
   data: paths['/api/v1/properties']['post']['requestBody']['content']['application/json']
 ) => {
-  const response = await client.POST('/api/v1/properties', {
-    params: {
-      header: {
-        'x-actor-type': 'user',
-        'x-actor-oid': '1234567890', // TODO: ユーザーID
-        'x-user-id': '1234567890', // TODO: ユーザーID
-        'x-tenant-id': '1234567890', // TODO: テナントID
-      },
-    },
+  // TODO: OpenAPI型定義を更新してheaderを任意にする
+  const response = await (client as any).POST('/api/v1/properties', {
     body: data,
   });
 
