@@ -1,18 +1,19 @@
 'use client';
 
+import { v4 as uuidv4 } from 'uuid';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AuthResult, AuthState, User } from '@/modules/auth/types/auth';
 
 const mockUser: User = {
-  id: '1',
+  id: uuidv4(),
   username: 'mock_user',
-  tenantId: '1',
+  tenantId: uuidv4(),
   email: 'mock@example.com',
   name: 'Mock User',
   avatar: 'https://mui.com/static/images/avatar/1.jpg',
   actorType: 'user',
-  actorOid: 'mock-user-oid',
+  actorOid: uuidv4(),
 };
 
 const useAuthStore = create<AuthState>()(

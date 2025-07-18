@@ -4,20 +4,19 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import { usePropertyId } from '@/feature/properties/hooks/usePropertyId';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import { EditableTableCell } from './EditableTableCell';
-
-interface SummaryTableProps {
-  propertyId: string;
-}
 
 /**
  * 物件詳細サマリーテーブル表示コンポーネント
  * 実際のAPIデータを使用してテーブルを表示する
  */
-export const SummaryTable = ({ propertyId }: SummaryTableProps) => {
-  const { summary, isLoading, error, update } = usePropertyDetails(propertyId);
+export const SummaryTable = () => {
+  const { propertyId } = usePropertyId();
+
+  const { summary, isLoading, error, update } = usePropertyDetails(propertyId || '');
 
   // ローディング状態
   if (isLoading) {

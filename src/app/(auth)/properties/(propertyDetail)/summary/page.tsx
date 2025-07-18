@@ -11,7 +11,7 @@ export default function PropertiesSummaryPage() {
   return (
     <div>
       <section style={{ marginTop: '2rem' }}>
-        <SummaryTable propertyId='your-property-id' />
+        <SummaryTable />
       </section>
     </div>
   );
