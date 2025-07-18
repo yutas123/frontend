@@ -1,4 +1,3 @@
-import { BlockBlobClient } from '@azure/storage-blob';
 import { createHmac } from 'crypto';
 import { client } from '@/shared/libs/api';
 import type { UploadFile } from '../types/documentUpload';
@@ -139,53 +138,44 @@ export class DocumentUploadService {
   }
 
   async uploadFiles(
-    sas: { uploadUrl: string; sas: string },
+    _sas: { uploadUrl: string; sas: string },
     file: UploadFile,
     onProgress: (percent: number) => void
   ): Promise<void> {
-    try {
-      const blobName = encodeURIComponent(file.relativePath || file.file.name);
-      const blockBlobClient = new BlockBlobClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
+    await _fakeRequestUpload(file, onProgress);
 
-      console.log('blobName', blobName);
-      console.log(`${sas.uploadUrl}/${blobName}/${sas.sas}`);
+    // BlockBlobClient 使うパターン
+    // try {
+    //   const blobName = encodeURIComponent(file.relativePath || file.file.name);
+    //   const blockBlobClient = new BlockBlobClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
 
-      // 検証用のURLだと動かない
-      await blockBlobClient.uploadData(file.file, {
-        blobHTTPHeaders: { blobContentType: file.file.type },
-        onProgress: (progress) => {
-          const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
-          onProgress(percent);
-        },
-      });
-    } catch (error) {
-      // TODO: エラーハンドリング
-      console.error('Upload error:', error);
-    }
+    //   console.log('blobName', blobName);
+    //   console.log(`${sas.uploadUrl}/${blobName}/${sas.sas}`);
+
+    //   // 検証用のURLだと動かない
+    //   await blockBlobClient.uploadData(file.file, {
+    //     blobHTTPHeaders: { blobContentType: file.file.type },
+    //     onProgress: (progress) => {
+    //       const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
+    //       onProgress(percent);
+    //     },
+    //   });
+    // } catch (error) {
+    //   // TODO: エラーハンドリング
+    //   console.error('Upload error:', error);
+    // }
+
+    // DataLakeFileClient 使うパターン
+    // const blobName = encodeURI(file.relativePath || file.file.name);
+    // const fileClient = new DataLakeFileClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
+    // const data = await file.file.arrayBuffer();
+
+    // await fileClient.create();
+    // await fileClient.append(data, 0, data.byteLength);
+    // await fileClient.flush(data.byteLength);
+
+    // await fileClient.upload(data);
   }
-
-  // async uploadFiles(sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
-  //   console.log(sasUrl);
-  //   try {
-  //     const blobName = encodeURIComponent(file.relativePath || file.file.name);
-  //     const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
-
-  //     console.log('blobName', blobName);
-  //     console.log('sasUrl + blobName', sasUrl + blobName);
-
-  //     // 検証用のURLだと動かない
-  //     await blockBlobClient.uploadData(file.file, {
-  //       blobHTTPHeaders: { blobContentType: file.file.type },
-  //       onProgress: (progress) => {
-  //         const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
-  //         onProgress(percent);
-  //       },
-  //     });
-  //   } catch (error) {
-  //     // TODO: エラーハンドリング
-  //     console.error('Upload error:', error);
-  //   }
-  // }
 }
 
 export const documentUploadService = new DocumentUploadService();
