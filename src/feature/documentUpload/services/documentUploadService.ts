@@ -124,7 +124,7 @@ export class DocumentUploadService {
       const { data, error } = await client.POST('/api/v1/qs/publishUploadUrl', {
         params: {
           header: {
-            'x-user-id': '',
+            'x-user-id': 'c63053a7-c8ea-d0a7-c3f0-90dd5e883c4f', // TODO: ユーザーID 必須
           },
         },
         body: {
