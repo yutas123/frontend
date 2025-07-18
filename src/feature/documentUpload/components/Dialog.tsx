@@ -12,12 +12,12 @@ import { SelectedFileList } from './List';
 import { SelectFile } from './SelectFile';
 
 interface DocumentUploadDialogProps {
-  open: boolean;
+  // open: boolean;
   onClose: () => void;
   propertyId: string;
 }
 
-export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ open, onClose, propertyId }) => {
+export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onClose, propertyId }) => {
   const STATUS = {
     READY: 'ready',
     IN_PROGRESS: 'inProgress',
@@ -106,7 +106,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ open
   };
 
   return (
-    <Dialog open={open} maxWidth='sm' fullWidth>
+    <Dialog open maxWidth='sm' fullWidth>
       <DialogTitle>
         <Typography variant='body_md_bold'>書類アップロード</Typography>
       </DialogTitle>

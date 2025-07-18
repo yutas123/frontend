@@ -2,23 +2,17 @@
 
 import { Button, Dialog, DialogActions, DialogContent, Stack, Typography } from '@mui/material';
 import type React from 'react';
-import { useDocumentUploadDialog } from '@/feature/documentUpload/hooks/useDialog';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
 
 interface RegistrationCompleteDialogProps {
   open: boolean;
-  propertyId: string;
   onClose: () => void;
 }
 
-export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({
-  open,
-  propertyId,
-  onClose,
-}) => {
-  const { openDialog } = useDocumentUploadDialog();
+export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, onClose }) => {
   const onNext = () => {
     onClose();
-    openDialog(propertyId);
   };
 
   return (
@@ -48,9 +42,11 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
           <Button variant='outlined' onClick={onClose}>
             スキップ
           </Button>
-          <Button variant='contained' onClick={onNext}>
-            アップロード
-          </Button>
+          <DocumentUploadDialogProvider>
+            <DocumentUploadButton variant='contained' onClick={onNext}>
+              アップロード
+            </DocumentUploadButton>
+          </DocumentUploadDialogProvider>
         </Stack>
       </DialogActions>
     </Dialog>

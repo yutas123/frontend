@@ -23,7 +23,7 @@ export const DocumentUploadDialogProvider = ({ children }: { children: ReactNode
   return (
     <DocumentUploadDialogContext.Provider value={{ openDialog, closeDialog }}>
       {children}
-      <DocumentUploadDialog onClose={closeDialog} open={open} propertyId={propertyId} />
+      {open && <DocumentUploadDialog onClose={closeDialog} propertyId={propertyId} />}
     </DocumentUploadDialogContext.Provider>
   );
 };
