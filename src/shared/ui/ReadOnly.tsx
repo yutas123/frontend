@@ -1,12 +1,13 @@
-import { inputBaseClasses, TextField } from '@mui/material';
+import { inputBaseClasses, type SxProps, TextField, type Theme } from '@mui/material';
 
 export type ReadOnlyProps = {
   label: string;
   value: string;
+  sx?: SxProps<Theme>;
 };
 
 const ReadOnly = (props: ReadOnlyProps) => {
-  const { label, value } = props;
+  const { label, value, sx } = props;
   return (
     <TextField
       value={value}
@@ -31,6 +32,7 @@ const ReadOnly = (props: ReadOnlyProps) => {
         [`& .${inputBaseClasses.input}`]: {
           p: 0,
         },
+        ...sx,
       }}
     />
   );

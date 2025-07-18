@@ -16,6 +16,7 @@ export interface SidePeakProps {
   onSecondaryAction?: () => void;
   actionLabel?: string;
   secondaryActionLabel?: string;
+  actionLoading?: boolean;
   sx?: SxProps<Theme>;
   isOpen?: boolean;
   onClose?: () => void;
@@ -30,6 +31,7 @@ const SidePeak: React.FC<SidePeakProps> = ({
   onSecondaryAction,
   actionLabel,
   secondaryActionLabel,
+  actionLoading,
   sx = {},
   isOpen,
   onClose,
@@ -116,12 +118,23 @@ const SidePeak: React.FC<SidePeakProps> = ({
           }}
         >
           {secondaryActionLabel && (
-            <Button variant='outlined' color='inherit' onClick={onSecondaryAction} sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}>
+            <Button
+              variant='outlined'
+              color='inherit'
+              onClick={onSecondaryAction}
+              sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}
+            >
               {secondaryActionLabel}
             </Button>
           )}
           {actionLabel && (
-            <Button variant='contained' color='primary' onClick={onAction} sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}>
+            <Button
+              variant='contained'
+              color='primary'
+              onClick={onAction}
+              sx={actionLabel && secondaryActionLabel ? { flex: 1 } : {}}
+              loading={actionLoading}
+            >
               {actionLabel}
             </Button>
           )}

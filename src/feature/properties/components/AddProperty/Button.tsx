@@ -5,7 +5,7 @@ const AddPropertyButton = () => {
   const { openDialog } = useAddPropertyDialog();
   return (
     <Button variant='contained' onClick={openDialog}>
-      書類アップロード
+      物件登録
     </Button>
   );
 };

@@ -1,3 +1,4 @@
+// TODO: feature/documentDetailsに移行する
 export * from './components';
 export * from './hooks';
 export { createPDFStore } from './stores/usePDFStore';

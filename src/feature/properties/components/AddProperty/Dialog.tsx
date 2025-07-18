@@ -155,6 +155,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 disabled={isLoading}
               >
                 <MenuItem value=''>
+                  {/* TODO: emとはチェック */}
                   <em>選択してください</em>
                 </MenuItem>
                 {informationSourceOptions.map((option) => (
