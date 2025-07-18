@@ -8,6 +8,15 @@
       "createdAt": "2024-01-01T09:00:00.000Z",
       "updatedById": "user123",
       "updatedByName": "田中太郎"
+    },
+    {
+      "type": "folder",
+      "name": "契約書_2025年度",
+      "filePath": "/uploads/documents/contracts/契約書_2025年度",
+      "updatedAt": "2024-01-15T10:30:00.000Z",
+      "createdAt": "2024-01-01T09:00:00.000Z",
+      "updatedById": "user124",
+      "updatedByName": "田中一郎"
     }
   ]
 }

@@ -1,3 +1,5 @@
+import type { components, operations } from '@/shared/libs/api/types/schema';
+
 export interface DocumentRow {
   id: string;
   type: 'file' | 'folder';
@@ -5,7 +7,8 @@ export interface DocumentRow {
   filePath: string;
   createdAt: string;
   updatedAt: string;
-  updatedBy: { id: string; name: string };
+  updatedById: string;
+  updatedByName: string;
 }
 
 export interface SearchDocumentsParams {
@@ -18,3 +21,10 @@ export interface SearchDocumentsParams {
   createdAtTo?: string;
   updatedBy?: string[];
 }
+
+// APIレスポンス型
+export type SearchDocumentsResponse = components['schemas']['SearchDocumentsResponseDto'];
+export type DocumentItemResponse = components['schemas']['DocumentItemResponse'];
+
+// APIクエリ型
+export type SearchDocumentsQuery = operations['DocumentController_searchDocuments']['parameters']['query'];

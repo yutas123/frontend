@@ -1,101 +1,188 @@
+'use client';
+
 import { Box, Button, Checkbox, Chip, FormControlLabel, FormGroup, Stack, TextField, Typography } from '@mui/material';
+import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useState } from 'react';
 import NarrowDownDrawer from '@/shared/ui/NarrowDownDrawer';
+import { useDocuments } from '../hooks/useDocuments';
+import type { SearchDocumentsQuery } from '../types/documents';
 
 interface SideBarProps {
   isOpen: boolean;
   onToggle: () => void;
-  onSearch: () => void;
-  isLoading: boolean;
+  propertyId: string;
 }
 
-export const SideBar = ({ isOpen, onToggle, onSearch, isLoading }: SideBarProps) => {
+export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
+  const { documents, searchParams, search, isLoading, currentDirectory } = useDocuments();
+
+  // --- local filter state ---
+  const [createdAtFrom, setCreatedAtFrom] = useState('');
+  const [createdAtTo, setCreatedAtTo] = useState('');
+  const [updatedAtFrom, setUpdatedAtFrom] = useState('');
+  const [updatedAtTo, setUpdatedAtTo] = useState('');
+  const [otherInput, setOtherInput] = useState('');
+  const [otherItems, setOtherItems] = useState<string[]>([]);
+  const [selectedBy, setSelectedBy] = useState<string[]>([]);
+
+  // When drawer opens, seed from store.searchParams
+  useEffect(() => {
+    if (!isOpen) return;
+    setCreatedAtFrom(searchParams?.createdAtFrom ?? '');
+    setCreatedAtTo(searchParams?.createdAtTo ?? '');
+    setUpdatedAtFrom(searchParams?.updatedAtFrom ?? '');
+    setUpdatedAtTo(searchParams?.updatedAtTo ?? '');
+    setOtherItems(searchParams?.otherItems ?? []);
+    setSelectedBy(searchParams?.updatedBy ?? []);
+    setOtherInput('');
+  }, [isOpen, searchParams]);
+
+  // Build unique updatedBy options from API data
+  const updateByOptions = useMemo(() => {
+    const m = new Map<string, string>();
+    documents.forEach((d) => {
+      m.set(d.updatedById, d.updatedByName);
+    });
+    return Array.from(m.entries()).map(([id, name]) => ({ id, name }));
+  }, [documents]);
+
+  // handlers for “その他の項目”
+  const handleOtherKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' && otherInput.trim()) {
+      const v = otherInput.trim();
+      if (!otherItems.includes(v)) setOtherItems((p) => [...p, v]);
+      setOtherInput('');
+      e.preventDefault();
+    }
+  };
+  const handleDeleteOther = (val: string) => setOtherItems((p) => p.filter((x) => x !== val));
+
+  // toggle each 更新者 checkbox
+  const toggleBy = (id: string) => setSelectedBy((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  // “絞り込む”: assemble params, call search(), close drawer
   const handleSearch = () => {
-    onSearch();
-    //絞り込み押した後、クローズ
+    const params: SearchDocumentsQuery = {
+      propertyId,
+      currentDirectory,
+      createdAtFrom: createdAtFrom ? new Date(createdAtFrom).toISOString() : undefined,
+      createdAtTo: createdAtTo ? new Date(createdAtTo).toISOString() : undefined,
+      updatedAtFrom: updatedAtFrom ? new Date(updatedAtFrom).toISOString() : undefined,
+      updatedAtTo: updatedAtTo ? new Date(updatedAtTo).toISOString() : undefined,
+      otherItems: otherItems.length ? otherItems : undefined,
+      updatedBy: selectedBy.length ? selectedBy : undefined,
+    };
+    search(params);
     onToggle();
   };
 
-  const updateBydummy = ['田中太郎', '高橋美咲', '山田一郎', '佐藤花子'];
+  // “クリア”: reset local inputs, re-search with defaults, close
+  const handleClear = () => {
+    setCreatedAtFrom('');
+    setCreatedAtTo('');
+    setUpdatedAtFrom('');
+    setUpdatedAtTo('');
+    setOtherItems([]);
+    setSelectedBy([]);
+    setOtherInput('');
+    search({ propertyId, currentDirectory });
+  };
 
   return (
     <NarrowDownDrawer
       title='絞り込み検索'
+      open={isOpen}
+      onToggle={onToggle}
       items={[
         {
           label: '登録日時',
           children: (
-            <Stack direction='row' spacing={2} sx={{ color: 'common.white' }}>
-              {/* TODO: 日付ピッカーを使用する */}
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+            <Stack direction='row' spacing={2}>
+              <TextField
+                value={createdAtFrom}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtFrom(e.target.value)}
+                placeholder='YYYY-MM-DD'
+                size='small'
+                fullWidth
+              />
               <Typography>〜</Typography>
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+              <TextField
+                value={createdAtTo}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtTo(e.target.value)}
+                placeholder='YYYY-MM-DD'
+                size='small'
+                fullWidth
+              />
             </Stack>
           ),
         },
         {
           label: '更新日時',
           children: (
-            <Stack direction='row' spacing={2} sx={{ color: 'common.white' }}>
-              {/* TODO: 日付ピッカーを使用する */}
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+            <Stack direction='row' spacing={2}>
+              <TextField
+                value={updatedAtFrom}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtFrom(e.target.value)}
+                placeholder='YYYY-MM-DD'
+                size='small'
+                fullWidth
+              />
               <Typography>〜</Typography>
-              <TextField placeholder='YYYY/M/D' variant='outlined' size='small' fullWidth />
+              <TextField
+                value={updatedAtTo}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtTo(e.target.value)}
+                placeholder='YYYY-MM-DD'
+                size='small'
+                fullWidth
+              />
             </Stack>
           ),
         },
         {
           label: '更新者',
           children: (
-            <FormGroup sx={{ color: 'common.white' }}>
-              {updateBydummy.map((item) => (
-                <FormControlLabel control={<Checkbox />} label={item} />
+            <FormGroup>
+              {updateByOptions.map(({ id, name }) => (
+                <FormControlLabel
+                  key={id}
+                  control={<Checkbox checked={selectedBy.includes(id)} onChange={() => toggleBy(id)} />}
+                  label={name}
+                />
               ))}
             </FormGroup>
           ),
         },
-
         {
           label: 'その他の項目',
           children: (
-            <Box sx={{ color: 'common.white' }}>
+            <Box>
               <TextField
-                placeholder='単語を入力してください'
-                variant='outlined'
+                value={otherInput}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setOtherInput(e.target.value)}
+                onKeyDown={handleOtherKeyDown}
+                placeholder='キーワードを入力して Enter'
                 size='small'
                 fullWidth
-                sx={{ mb: 2 }}
+                sx={{ mb: 1 }}
               />
-              <Stack direction='row' spacing={1} flexWrap='wrap' gap={1} sx={{ color: 'common.white' }}>
-                <Chip label='AAAA' onDelete={() => {}} size='small' />
-                <Chip label='BBBBB' onDelete={() => {}} size='small' />
+              <Stack direction='row' spacing={1} flexWrap='wrap'>
+                {otherItems.map((item) => (
+                  <Chip key={item} label={item} onDelete={() => handleDeleteOther(item)} size='small' />
+                ))}
               </Stack>
             </Box>
           ),
         },
       ]}
       actions={
-        <>
-          <Stack bgcolor='common.white' borderRadius={1} sx={{ color: 'common.white' }}>
-            <Button variant='outlined' color='inherit'>
-              クリア
-            </Button>
-          </Stack>
-          <Button
-            variant='contained'
-            color='primary'
-            sx={{ flexGrow: 1, color: 'common.white' }}
-            onClick={handleSearch}
-            loading={isLoading}
-          >
+        <Stack direction='row' spacing={1} sx={{ p: 1 }}>
+          <Button variant='outlined' onClick={handleClear} disabled={isLoading}>
+            クリア
+          </Button>
+          <Button variant='contained' onClick={handleSearch} disabled={isLoading} sx={{ flex: 1 }}>
             絞り込む
           </Button>
-        </>
+        </Stack>
       }
-      open={isOpen}
-      onToggle={onToggle}
-      sx={{
-        color: 'common.white',
-      }}
     />
   );
 };
