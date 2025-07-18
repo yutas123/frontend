@@ -1,3 +1,4 @@
+import { BlockBlobClient } from '@azure/storage-blob';
 import { createHmac } from 'crypto';
 import { client } from '@/shared/libs/api';
 import type { UploadFile } from '../types/documentUpload';
@@ -120,7 +121,12 @@ export class DocumentUploadService {
     }
 
     try {
-      const { data, error } = await client.POST('/api/v1/documents', {
+      const { data, error } = await client.POST('/api/v1/qs/publishUploadUrl', {
+        params: {
+          header: {
+            'x-user-id': '',
+          },
+        },
         body: {
           propertyId: propertyId,
         },
@@ -138,29 +144,19 @@ export class DocumentUploadService {
     }
   }
 
-  async uploadFiles(_sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
+  async uploadFiles(sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
     try {
-      if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
-        await _fakeRequestUpload(file, onProgress);
-        return;
-      }
-
-      // const blobName = encodeURIComponent(file.relativePath || file.file.name);
-      // const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
+      const blobName = encodeURIComponent(file.relativePath || file.file.name);
+      const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
 
       // 検証用のURLだと動かない
-      // await blockBlobClient.uploadData(file.file, {
-      //   blobHTTPHeaders: { blobContentType: file.file.type },
-      //   onProgress: (progress) => {
-      //     const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
-      //     onProgress(percent);
-      //   },
-      // });
-
-      // 以下検証用コード
-      // TODO: 削除する
-      await _requestUploadTest(file);
-      onProgress(100);
+      await blockBlobClient.uploadData(file.file, {
+        blobHTTPHeaders: { blobContentType: file.file.type },
+        onProgress: (progress) => {
+          const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
+          onProgress(percent);
+        },
+      });
     } catch (error) {
       // TODO: エラーハンドリング
       console.error('Upload error:', error);
