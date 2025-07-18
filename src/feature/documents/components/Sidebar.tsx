@@ -64,10 +64,10 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
     const params: SearchDocumentsQuery = {
       propertyId,
       currentDirectory,
-      createdAtFrom: createdAtFrom || undefined,
-      createdAtTo: createdAtTo || undefined,
-      updatedAtFrom: updatedAtFrom || undefined,
-      updatedAtTo: updatedAtTo || undefined,
+      createdAtFrom: createdAtFrom ? new Date(createdAtFrom).toISOString() : undefined,
+      createdAtTo: createdAtTo ? new Date(createdAtTo).toISOString() : undefined,
+      updatedAtFrom: updatedAtFrom ? new Date(updatedAtFrom).toISOString() : undefined,
+      updatedAtTo: updatedAtTo ? new Date(updatedAtTo).toISOString() : undefined,
       otherItems: otherItems.length ? otherItems : undefined,
       updatedBy: selectedBy.length ? selectedBy : undefined,
     };

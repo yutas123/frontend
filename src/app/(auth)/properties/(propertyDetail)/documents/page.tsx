@@ -43,7 +43,6 @@ export default function PropertiesDocumentsPage() {
           <h1>{meta.title}</h1>
           <TableWrapper propertyId={propertyId} />
         </Container>
-        /{' '}
       </NarrowDownLayout>
     </DocumentsProvider>
   );

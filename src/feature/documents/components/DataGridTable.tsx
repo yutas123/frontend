@@ -116,7 +116,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
       valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
     },
     {
-      field: 'updatedBy',
+      field: 'updatedByName',
       headerName: '更新者',
       minWidth: 160,
       valueGetter: (_value, row) => row.updatedByName,

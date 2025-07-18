@@ -35,7 +35,7 @@ export default function TableWrapper({ propertyId }: TableWrapperProps) {
 
   // 初回ロード
   useEffect(() => {
-    search({ propertyId, currentDirectory: '' });
+    search({ propertyId });
   }, [propertyId, search]);
 
   // 2️ フォルダクリック時ハンドラ
