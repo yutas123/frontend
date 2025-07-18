@@ -115,39 +115,40 @@ const _requestUploadTest = async (file: UploadFile) => {
 };
 
 export class DocumentUploadService {
-  async getUploadUrl(propertyId: string): Promise<string> {
-    if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
-      return 'https://mock-upload-url.com/test';
+  async getUploadUrl(propertyId: string) {
+    // if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
+    //   return 'https://mock-upload-url.com/test';
+    // }
+
+    const response = await client.POST('/api/v1/qs/publishUploadUrl', {
+      params: {
+        header: {
+          'x-user-id': 'c63053a7-c8ea-d0a7-c3f0-90dd5e883c4f', // TODO: ユーザーID 後で然るべきものに変更する
+        },
+      },
+      body: {
+        propertyId: propertyId,
+      },
+    });
+
+    if (response.error) {
+      throw new Error(response.error);
     }
 
-    try {
-      const { data, error } = await client.POST('/api/v1/qs/publishUploadUrl', {
-        params: {
-          header: {
-            'x-user-id': 'c63053a7-c8ea-d0a7-c3f0-90dd5e883c4f', // TODO: ユーザーID 後で然るべきものに変更する
-          },
-        },
-        body: {
-          propertyId: propertyId,
-        },
-      });
-
-      if (data && !error) {
-        return data.uploadUrl;
-      } else {
-        return '';
-      }
-    } catch (error) {
-      // TODO: エラーハンドリング
-      console.error('error:', error);
-      return '';
-    }
+    return response.data;
   }
 
-  async uploadFiles(sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
+  async uploadFiles(
+    sas: { uploadUrl: string; sas: string },
+    file: UploadFile,
+    onProgress: (percent: number) => void
+  ): Promise<void> {
     try {
       const blobName = encodeURIComponent(file.relativePath || file.file.name);
-      const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
+      const blockBlobClient = new BlockBlobClient(`${sas.uploadUrl}/${blobName}?${sas.sas}`);
+
+      console.log('blobName', blobName);
+      console.log(`${sas.uploadUrl}/${blobName}/${sas.sas}`);
 
       // 検証用のURLだと動かない
       await blockBlobClient.uploadData(file.file, {
@@ -162,6 +163,29 @@ export class DocumentUploadService {
       console.error('Upload error:', error);
     }
   }
+
+  // async uploadFiles(sasUrl: string, file: UploadFile, onProgress: (percent: number) => void): Promise<void> {
+  //   console.log(sasUrl);
+  //   try {
+  //     const blobName = encodeURIComponent(file.relativePath || file.file.name);
+  //     const blockBlobClient = new BlockBlobClient(sasUrl + blobName);
+
+  //     console.log('blobName', blobName);
+  //     console.log('sasUrl + blobName', sasUrl + blobName);
+
+  //     // 検証用のURLだと動かない
+  //     await blockBlobClient.uploadData(file.file, {
+  //       blobHTTPHeaders: { blobContentType: file.file.type },
+  //       onProgress: (progress) => {
+  //         const percent = Math.round((progress.loadedBytes / file.file.size) * 100);
+  //         onProgress(percent);
+  //       },
+  //     });
+  //   } catch (error) {
+  //     // TODO: エラーハンドリング
+  //     console.error('Upload error:', error);
+  //   }
+  // }
 }
 
 export const documentUploadService = new DocumentUploadService();
