@@ -6,9 +6,11 @@ import { persist } from 'zustand/middleware';
 import type { AuthResult, AuthState, User } from '@/modules/auth/types/auth';
 
 const mockUser: User = {
-  id: uuidv4(),
+  // id: uuidv4(),
+  id: '5eb42818-5a63-4821-938f-cd75c05bcf0d',
   username: 'mock_user',
-  tenantId: uuidv4(),
+  // tenantId: uuidv4(),
+  tenantId: 'd27ad44e-5f93-48e3-a5ba-ffaa1b035ae6',
   email: 'mock@example.com',
   name: 'Mock User',
   avatar: 'https://mui.com/static/images/avatar/1.jpg',
