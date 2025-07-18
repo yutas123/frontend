@@ -1,12 +1,12 @@
 'use client';
 
-import { MoreHoriz } from '@mui/icons-material';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
 import { useDocumentUploadDialog } from '@/feature/documentUpload/hooks/useDialog';
 import { usePropertyId } from '@/feature/properties';
 import { BasicInfoDrawer } from '@/feature/propertiesDetails/components/BasicInfoDrawer';
+import TitleMenu from '@/feature/propertiesDetails/components/TitleMenu';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
 import { Title } from '@/shared/ui/Title';
@@ -94,7 +94,7 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
       <IconButton>
-        <MoreHoriz />
+        <TitleMenu />
       </IconButton>
     </Box>,
   ];

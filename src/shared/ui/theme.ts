@@ -104,6 +104,7 @@ declare module '@mui/material/styles' {
     title_l_regular: React.CSSProperties;
     title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
+    input_label: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     body_sm_regular: React.CSSProperties;
@@ -117,6 +118,7 @@ declare module '@mui/material/styles' {
     title_l_regular: React.CSSProperties;
     title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
+    input_label: React.CSSProperties;
   }
   interface BreakpointOverrides {
     max: true;
@@ -136,6 +138,7 @@ declare module '@mui/material/Typography' {
     title_l_regular: true;
     title_l_bold: true;
     caption: true;
+    input_label: true;
   }
 }
 
@@ -272,6 +275,11 @@ export const themeObject: ThemeOptions = {
       fontWeight: 400,
       lineHeight: '1.66',
       letterSpacing: '0.04px',
+    },
+    input_label: {
+      fontSize: '10px',
+      fontWeight: 500,
+      lineHeight: '14px',
     },
   },
   breakpoints: {
