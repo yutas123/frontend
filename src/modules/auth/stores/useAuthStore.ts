@@ -48,10 +48,7 @@ const useAuthStore = create<AuthState>()(
             console.log('login tenantId', tenantId);
             if (!tenantId) {
               set({ isLoading: false });
-              setTimeout(() => {
-                throw new Error('tenant_id が指定されていません。URLに ?tenant_id=xxxx を追加してください。');
-              }, 1000);
-              return;
+              throw new Error('tenant_id が指定されていません。URLに ?tenant_id=xxxx を追加してください。');
             }
 
             // tenant_id がある場合はそれを使用、ない場合はデフォルト値を使用
