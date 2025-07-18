@@ -42,8 +42,23 @@ const useAuthStore = create<AuthState>()(
 
         return new Promise<void>((resolve) => {
           setTimeout(() => {
+            // URLから tenant_id を取得
+            const urlParams = new URLSearchParams(window.location.search);
+            const tenantId = urlParams.get('tenant_id');
+            console.log('login tenantId', tenantId);
+            if (!tenantId) {
+              set({ isLoading: false });
+              setTimeout(() => {
+                throw new Error('tenant_id が指定されていません。URLに ?tenant_id=xxxx を追加してください。');
+              }, 1000);
+              return;
+            }
+
+            // tenant_id がある場合はそれを使用、ない場合はデフォルト値を使用
+            const userWithTenantId = tenantId ? { ...mockUser, tenantId } : mockUser;
+
             set({
-              user: mockUser,
+              user: userWithTenantId,
               isAuthenticated: true,
               isLoading: false,
             });
