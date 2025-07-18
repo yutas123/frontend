@@ -1,7 +1,8 @@
 'use client';
 
 import { Divider, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { usePropertyId } from '@/feature/properties';
 import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 type NavItem = { ja: string; en: string };
@@ -15,14 +16,15 @@ const navItems: NavItem[] = [
 ];
 
 export default function SideNaviList() {
-  const _searchParams = useSearchParams();
+  // const _searchParams = useSearchParams();
   const bathPath = useBasePath();
   const pathname = usePathname();
   //cons_searchParamsseRouter();
   //const propertyId = searchParams.get('property_id') || '';
 
   //仮
-  const propertyId = '1';
+  // const propertyId = '1';
+  const { propertyId } = usePropertyId();
   // TODO: propertyId not found 処理
   // useEffect(() => {
   //   if (!propertyId) {
@@ -40,7 +42,7 @@ export default function SideNaviList() {
       {navItems.map((item) => (
         <div key={item.en}>
           <ListItem disablePadding>
-            <ListItemButton component='a' href={generateUrl(item.en, propertyId)} selected={isSelected(item.en)}>
+            <ListItemButton component='a' href={generateUrl(item.en, propertyId || '')} selected={isSelected(item.en)}>
               <ListItemText primary={item.ja} />
             </ListItemButton>
           </ListItem>

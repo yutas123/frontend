@@ -15,11 +15,20 @@ import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 export default function PropertiessPage() {
   const [open, setOpen] = useState(false);
   const toggleDrawer = () => setOpen(!open);
-  const { data: searchResponse, isLoading, refetch } = useProperties();
+
+  const { data: searchResponse, isLoading, query, updateQuery } = useProperties();
 
   return (
     <NarrowDownLayout
-      sidebar={<SideBar isOpen={open} onToggle={toggleDrawer} onSearch={refetch} isLoading={isLoading} />}
+      sidebar={
+        <SideBar
+          isOpen={open}
+          onToggle={toggleDrawer}
+          onSearch={updateQuery}
+          isLoading={isLoading}
+          currentQuery={query}
+        />
+      }
       isOpen={open}
     >
       <Container>

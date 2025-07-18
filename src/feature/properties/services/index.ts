@@ -1,0 +1,1 @@
+export { createProperty } from './propertyService';

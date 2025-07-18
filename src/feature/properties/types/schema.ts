@@ -56,3 +56,9 @@ export const propertyRegistrationSchema = z.object({
     errorMap: () => ({ message: '情報入力ルートを選択してください' }),
   }),
 });
+
+export const addPropertySchema = z.object({
+  propertyName: z.string().min(1, '物件名は必須です'),
+  personInCharge: z.string().optional(),
+  informationSourceRoute: z.string().optional(),
+});

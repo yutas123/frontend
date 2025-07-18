@@ -54,7 +54,7 @@ export const useDocumentUpload = (
               newFileList[index] = {
                 ...newFileList[index],
                 progress: percent,
-                hasUploaded: percent === 100
+                hasUploaded: percent === 100,
               };
               return newFileList;
             });

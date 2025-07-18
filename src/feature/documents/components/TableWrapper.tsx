@@ -24,23 +24,25 @@ const convertApiDataToDocumentRow = (apiData: DocumentItemResponse[]): DocumentR
 };
 
 interface TableWrapperProps {
-  propertyId: string;
+  propertyId: string | null;
 }
 
 export default function TableWrapper({ propertyId }: TableWrapperProps) {
-  // 物件IDを取得
-
   // Documents hook を使用（初期パラメータは渡さない）
   const { documents, search, isLoading, error, currentDirectory, setCurrentDirectory } = useDocuments();
 
   // 初回ロード
   useEffect(() => {
+    // TODO: 一旦こちらで実装しているが、propertyIdがない時の実装が決まり次第、こちらの実装を削除する
+    if (!propertyId) return;
     search({ propertyId });
   }, [propertyId, search]);
 
   // 2️ フォルダクリック時ハンドラ
   const handleFolderClick = (path: string) => {
     setCurrentDirectory(path);
+    // TODO: 一旦こちらで実装しているが、propertyIdがない時の実装が決まり次第、こちらの実装を削除する
+    if (!propertyId) return;
     search({ propertyId, currentDirectory: path });
   };
 

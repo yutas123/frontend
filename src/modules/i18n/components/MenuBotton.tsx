@@ -21,7 +21,7 @@ type LanguageOption = (typeof languages)[number];
 
 const LanguageMenuButton = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageOption>(languages[0]); // デフォルトは日本語
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageOption>(languages[0]);
   const open = Boolean(anchorEl);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {

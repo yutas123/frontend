@@ -1,0 +1,143 @@
+'use client';
+
+import { Delete, MoreHoriz } from '@mui/icons-material';
+import { CircularProgress, Divider, IconButton, Menu, MenuItem, paperClasses } from '@mui/material';
+
+import type React from 'react';
+import { useState } from 'react';
+import MenuTitle from '@/shared/ui/MenuTitle';
+
+const ToolbarMenu = () => {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    event.stopPropagation();
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleDownload = (type: string) => {
+    setIsDownloading(true);
+    console.log(`Downloading: ${type}`);
+    setTimeout(() => {
+      setIsDownloading(false);
+      handleClose();
+    }, 1000);
+  };
+
+  const handleCopy = (destination: string) => {
+    console.log(`Copying to: ${destination}`);
+    handleClose();
+  };
+
+  const handleDelete = () => {
+    console.log('Deleting property');
+    handleClose();
+  };
+
+  return (
+    <>
+      <IconButton key='toolbar-menu' onClick={handleClick}>
+        <MoreHoriz />
+      </IconButton>
+      <Menu
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        disableScrollLock={true}
+        elevation={8}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        sx={{
+          mt: 0.5,
+          [`& .${paperClasses.root}`]: {
+            minWidth: 243,
+            boxShadow: 2,
+          },
+        }}
+      >
+        <MenuTitle title='ダウンロード' />
+        <MenuItem onClick={() => handleDownload('アップロード済み書類一式')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          アップロード済み書類一式（zip）
+        </MenuItem>
+        <MenuItem onClick={() => handleDownload('書類一覧')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          書類一覧（csv）
+        </MenuItem>
+        <MenuItem onClick={() => handleDownload('リスク一覧')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          リスク一覧（csv）
+        </MenuItem>
+        <MenuItem onClick={() => handleDownload('不足書類一覧')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          不足書類一覧（csv）
+        </MenuItem>
+        <MenuItem onClick={() => handleDownload('必要書類一覧')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          必要書類一覧（csv）
+        </MenuItem>
+        <MenuItem onClick={() => handleDownload('物件一覧')} disabled={isDownloading}>
+          {isDownloading && (
+            <IconButton>
+              <CircularProgress size={12} />
+            </IconButton>
+          )}
+          物件一覧（csv）
+        </MenuItem>
+        <Divider sx={{ my: 1 }} />
+        <MenuTitle title='ダウンロード' />
+        <MenuItem onClick={() => handleCopy('SharePoint')}>SharePointにコピー</MenuItem>
+        <MenuItem onClick={() => handleCopy('Box')}>Boxにコピー</MenuItem>
+        <Divider sx={{ my: 1 }} />
+        <MenuItem
+          onClick={handleDelete}
+          sx={{
+            color: (theme) => theme.palette.error.main,
+            '&:hover': {
+              backgroundColor: (theme) => `${theme.palette.error.light}20`,
+            },
+          }}
+        >
+          <IconButton color='error' sx={{ mr: 1 }}>
+            <Delete />
+          </IconButton>
+          物件削除
+        </MenuItem>
+      </Menu>
+    </>
+  );
+};
+
+export default ToolbarMenu;

@@ -56,7 +56,7 @@ paths:
       summary: 物件詳細取得
       tags:
         - 物件
-    put:
+    patch:
       description: 指定されたIDの物件情報を更新します。
       operationId: PropertyController_updateProperty
       parameters:
@@ -856,47 +856,29 @@ components:
         - id
         - propertyId
         - buildingAddress
-        - buildingAddressDocumentId
-        - buildingAddressPageNumber
         - buildingAddressUpdatedBy
         - buildingAddressUpdatedAt
-        - constructionYearDocumentId
-        - constructionYearPageNumber
         - constructionYearUpdatedBy
         - constructionYearUpdatedAt
         - designer
-        - designerDocumentId
-        - designerPageNumber
         - designerUpdatedBy
         - designerUpdatedAt
         - zoning
-        - zoningDocumentId
-        - zoningPageNumber
         - zoningUpdatedBy
         - zoningUpdatedAt
         - fireProtectionZone
-        - fireProtectionZoneDocumentId
-        - fireProtectionZonePageNumber
         - fireProtectionZoneUpdatedBy
         - fireProtectionZoneUpdatedAt
         - otherZone
-        - otherZoneDocumentId
-        - otherZonePageNumber
         - otherZoneUpdatedBy
         - otherZoneUpdatedAt
         - mainUsage
-        - mainUsageDocumentId
-        - mainUsagePageNumber
         - mainUsageUpdatedBy
         - mainUsageUpdatedAt
         - siteArea
-        - siteAreaDocumentId
-        - siteAreaPageNumber
         - siteAreaUpdatedBy
         - siteAreaUpdatedAt
         - buildingArea
-        - buildingAreaDocumentId
-        - buildingAreaPageNumber
         - buildingAreaUpdatedBy
         - buildingAreaUpdatedAt
         - version
@@ -922,18 +904,24 @@ components:
         status:
           type: string
           description: 物件ステータス
-          example: available
+          example: HOLDING
           enum:
-            - available
-            - pending
-            - sold
-            - rented
+            - HOLDING
+            - PENDING
+            - SOLD
+            - DROP
+        assignedTo:
+          type: string
+          description: 担当者ID
+          example: 123e4567-e89b-12d3-a456-426614174000
         acquisitionRoute:
           type: string
           description: 情報入手ルート
-          example: BANK
+          example: DIRECT
           enum:
-            - BANK
+            - DIRECT
+            - DOMESTIC
+            - INTERMEDIATION
         evaluationStart:
           format: date-time
           type: string
@@ -951,12 +939,21 @@ components:
           example: '2024-06-15T00:00:00.000Z'
         dropReason:
           type: string
-          description: 取下理由
-          example: 価格条件不一致
+          description: ドロップ理由
+          example: PRICE
+          enum:
+            - PRICE
+            - LOCATION
+            - COMPETITION
+            - OTHER
         note:
           type: string
           description: 備考
           example: 特別な取引条件あり
+        version:
+          type: number
+          description: バージョン
+          example: 1
         deletedAt:
           format: date-time
           type: string
@@ -972,6 +969,10 @@ components:
           type: string
           description: 更新日時
           example: '2024-01-01T00:00:00.000Z'
+        deletedBy:
+          type: string
+          description: 削除者
+          example: user-123
         createdBy:
           type: string
           description: 作成者
@@ -980,10 +981,6 @@ components:
           type: string
           description: 更新者
           example: user-456
-        location:
-          type: string
-          description: 住所
-          example: 東京都港区六本木1-1-1
         propertyAttribute:
           description: 物件属性
           allOf:
@@ -993,7 +990,7 @@ components:
         - tenantId
         - name
         - status
-        - acquisitionRoute
+        - version
         - createdAt
         - createdBy
         - updatedBy
@@ -1019,6 +1016,117 @@ components:
           example: DIRECT
       required:
         - name
+    UpdatePropertyAttributeRequest:
+      type: object
+      properties:
+        buildingAddress:
+          type: string
+          description: 建物住所
+          example: 東京都新宿区西新宿1-1-1
+        buildingAddressDocumentId:
+          type: string
+          description: 建物住所のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAddressPageNumber:
+          type: number
+          description: 建物住所のページ番号
+          example: 1
+        constructionYear:
+          type: string
+          description: 竣工年
+          example: '2020-03-31T00:00:00Z'
+        constructionYearDocumentId:
+          type: string
+          description: 竣工年のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        constructionYearPageNumber:
+          type: number
+          description: 竣工年のページ番号
+          example: 1
+        designer:
+          type: string
+          description: 設計主
+          example: 株式会社設計事務所
+        designerDocumentId:
+          type: string
+          description: 設計主のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        designerPageNumber:
+          type: number
+          description: 設計主のページ番号
+          example: 1
+        zoning:
+          type: string
+          description: 用途地域
+          example: 商業地域
+        zoningDocumentId:
+          type: string
+          description: 用途地域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        zoningPageNumber:
+          type: number
+          description: 用途地域のページ番号
+          example: 1
+        fireProtectionZone:
+          type: string
+          description: 防火地域
+          example: 防火地域
+        fireProtectionZoneDocumentId:
+          type: string
+          description: 防火地域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        fireProtectionZonePageNumber:
+          type: number
+          description: 防火地域のページ番号
+          example: 1
+        otherZone:
+          type: string
+          description: その他区域
+          example: 高度利用地区
+        otherZoneDocumentId:
+          type: string
+          description: その他区域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        otherZonePageNumber:
+          type: number
+          description: その他区域のページ番号
+          example: 1
+        mainUsage:
+          type: string
+          description: 主要用途
+          example: 事務所
+        mainUsageDocumentId:
+          type: string
+          description: 主要用途のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        mainUsagePageNumber:
+          type: number
+          description: 主要用途のページ番号
+          example: 1
+        siteArea:
+          type: string
+          description: 敷地面積
+          example: '1000.50'
+        siteAreaDocumentId:
+          type: string
+          description: 敷地面積のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        siteAreaPageNumber:
+          type: number
+          description: 敷地面積のページ番号
+          example: 1
+        buildingArea:
+          type: string
+          description: 建物面積
+          example: '800.25'
+        buildingAreaDocumentId:
+          type: string
+          description: 建物面積のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAreaPageNumber:
+          type: number
+          description: 建物面積のページ番号
+          example: 1
     UpdatePropertyRequest:
       type: object
       properties:
@@ -1036,6 +1144,10 @@ components:
             - SOLD
             - DROP
           example: HOLDING
+        assignedTo:
+          type: string
+          description: 担当者ID
+          example: 123e4567-e89b-12d3-a456-426614174000
         acquisitionRoute:
           type: string
           description: 情報入手ルート
@@ -1044,10 +1156,40 @@ components:
             - DOMESTIC
             - INTERMEDIATION
           example: DIRECT
+        evaluationStart:
+          type: string
+          description: 評価開始日
+          example: '2024-01-01T00:00:00Z'
+        dealDeadline:
+          type: string
+          description: 取引期限
+          example: '2024-12-31T23:59:59Z'
+        purchaseDate:
+          type: string
+          description: 購入日
+          example: '2024-06-15T00:00:00Z'
+        dropReason:
+          type: string
+          description: ドロップ理由
+          enum:
+            - PRICE
+            - LOCATION
+            - COMPETITION
+            - OTHER
+          example: PRICE
         note:
           type: string
           description: 備考
           example: 特別な取引条件あり
+        version:
+          type: number
+          description: バージョン番号（楽観的排他制御用）
+          example: 0
+          minimum: 0
+        propertyAttribute:
+          description: 物件属性
+          allOf:
+            - $ref: '#/components/schemas/UpdatePropertyAttributeRequest'
     RenameDocumentRequest:
       type: object
       properties:
