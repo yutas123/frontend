@@ -31,12 +31,21 @@ export const updateProperty = async (
   id: string,
   data: paths['/api/v1/properties/{id}']['patch']['requestBody']['content']['application/json']
 ) => {
+  /**
+   * バージョンをが必須！
+   */
+  const propertyData = await getProperty(id);
+  const updateData = {
+    ...data,
+    version: propertyData.version,
+  };
+
   // TODO: OpenAPI型定義を更新してheaderを任意にする
   const response = await (client as any).PATCH('/api/v1/properties/{id}', {
     params: {
       path: { id },
     },
-    body: data,
+    body: updateData,
   });
 
   if (response.error) {
