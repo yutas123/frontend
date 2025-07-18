@@ -45,7 +45,7 @@ export const createDocumentsStore = () =>
     setError: (error: string | null) => set({ error }),
 
     // 現在のディレクトリ
-    currentDirectory: '',
+    currentDirectory: '/',
     setCurrentDirectory: (directory: string) => set({ currentDirectory: directory }),
 
     // 検索結果のクリア
