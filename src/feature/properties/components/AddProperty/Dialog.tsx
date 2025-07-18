@@ -19,11 +19,9 @@ import type React from 'react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { createProperty } from '@/feature/properties/services';
-import {
-  type AddPropertyFormData,
-  addPropertyFormSchema,
-  type CreatePropertyRequest,
-} from '@/feature/properties/types/schema';
+import type { AddPropertyFormData } from '@/feature/properties/types/properties';
+import { useRegistrationComplete } from '../../hooks/useRegistrationComplete';
+import { addPropertyFormSchema, type CreatePropertyRequest } from '../../types/schema';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -48,6 +46,8 @@ const staffOptions = [
 
 export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
+
+  const { openDialog } = useRegistrationComplete();
 
   const {
     register,
@@ -76,6 +76,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
       const result = await createProperty(requestData);
       console.log('物件登録成功:', result);
       handleClose(); // 成功后关闭对话框
+      openDialog(result.id);
     } catch (error) {
       console.error('物件登録エラー:', error);
       // TODO: エラー処理の実装（例：トーストメッセージ表示）
