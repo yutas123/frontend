@@ -1,4 +1,5 @@
-import z from 'zod';
+import { z } from 'zod';
+import type { components } from '@/shared/libs/api/types/schema';
 
 export const INFORMATION_ROUTES = [
   { value: 'direct', label: '直接入力' },
@@ -47,18 +48,23 @@ export const getDropReasonLabel = (value: DropReason): string => {
   return DROP_REASON_OPTIONS.find((option) => option.value === value)?.label || value;
 };
 
-export const propertyRegistrationSchema = z.object({
-  propertyName: z.string().min(1, '物件名を入力してください').max(100, '物件名は100文字以内で入力してください'),
+// フォーム用のZodスキーマ
+export const addPropertyFormSchema = z.object({
+  propertyName: z.string().max(100, '物件名は100文字以内で入力してください'),
 
-  personInCharge: z.string().max(10, '担当者名は10文字以内で入力してください'),
+  personInCharge: z
+    .string()
+    .optional()
+    .refine(
+      (value) => !value || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value),
+      '担当者IDは有効なUUID形式である必要があります'
+    ),
 
-  informationRoute: z.enum(['direct', 'import', 'api'], {
-    errorMap: () => ({ message: '情報入力ルートを選択してください' }),
-  }),
+  informationSourceRoute: z.enum(['DIRECT', 'DOMESTIC', 'INTERMEDIATION']).optional(),
 });
 
-export const addPropertySchema = z.object({
-  propertyName: z.string().min(1, '物件名は必須です'),
-  personInCharge: z.string().optional(),
-  informationSourceRoute: z.string().optional(),
-});
+// API型定義をエクスポート（OpenAPIスキーマから）
+export type CreatePropertyRequest = components['schemas']['CreatePropertyRequest'];
+
+// フォーム用の型定義
+export type AddPropertyFormData = z.infer<typeof addPropertyFormSchema>;
