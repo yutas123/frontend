@@ -1,5 +1,6 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
   CircularProgress,
@@ -18,8 +19,11 @@ import type React from 'react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { createProperty } from '@/feature/properties/services';
-import { addPropertyFormSchema, type AddPropertyFormData, type CreatePropertyRequest } from '@/feature/properties/types/schema';
-import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  type AddPropertyFormData,
+  addPropertyFormSchema,
+  type CreatePropertyRequest,
+} from '@/feature/properties/types/schema';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -189,11 +193,6 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                   </MenuItem>
                 ))}
               </Select>
-              {errors.informationSourceRoute && (
-                <Typography variant='caption' color='error' sx={{ mt: 0.5, ml: 1.75 }}>
-                  {errors.informationSourceRoute.message}
-                </Typography>
-              )}
             </FormControl>
           </Stack>
         </Stack>
