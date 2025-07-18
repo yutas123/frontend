@@ -253,7 +253,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
         pageSizeOptions={[10]}
         onPaginationModelChange={setPaginationModel}
         loading={isLoading}
-        onRowClick={(params) => handlePropertyClick(params.row.assigneeId)}
+        onRowClick={(params) => handlePropertyClick(params.row.propertyId)}
         disableRowSelectionOnClick
         hideFooterPagination={true}
       />
