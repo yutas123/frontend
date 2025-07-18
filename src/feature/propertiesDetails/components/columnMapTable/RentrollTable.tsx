@@ -4,12 +4,18 @@ import { Box, Typography } from '@mui/material';
 import type { GridColDef } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useState } from 'react';
+import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import type { RentrollDetailsResponse } from '../../types/details';
 import { rentrollDummy } from '../dummy/rentroll';
 import { GenericDataGrid } from '../GenericDataGrid';
 import TenantDetailsModal from '../TenantDetailsModal';
 
-export default function RentrollTable() {
+interface RentrollTableProps {
+  propertyId?: string;
+}
+
+export default function RentrollTable({ propertyId }: RentrollTableProps) {
+  const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
   const [isModalOpen, setModalOpen] = useState(false);
   const [_activeRow, setActiveRow] = useState<RentrollDetailsResponse | null>(null);
 
@@ -65,6 +71,19 @@ export default function RentrollTable() {
       valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
     },
   ];
+
+  if (isLoading) {
+    return <div>読み込み中...</div>;
+  }
+
+  if (error) {
+    return <div>エラー: {error}</div>;
+  }
+
+  // TODO: 実際のレントロールデータを使用してテーブルを実装
+  if (propertyDetails) {
+    console.log('Rentroll data:', propertyDetails);
+  }
 
   return (
     <>

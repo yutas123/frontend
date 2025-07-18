@@ -24,9 +24,14 @@ const AuthMenu = () => {
   };
 
   const handleLogin = async () => {
-    await login();
-    handleClose();
-    router.push('/properties');
+    try {
+      await login();
+    } catch (error) {
+      console.error('Error logging in:', error);
+    } finally {
+      handleClose();
+      router.push('/properties');
+    }
   };
 
   const handleLogout = () => {
