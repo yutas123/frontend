@@ -1,75 +1,1551 @@
-openapi: 3.1.0
-info:
-  title: Mitsui Real Estate API
-  version: 1.0.0
-  description: API for Mitsui Real Estate property management system
-  contact:
-    name: Mitsui Real Estate
-    email: api@mitsui.com
-  license:
-    name: MIT
-    url: https://opensource.org/licenses/MIT
-
+openapi: 3.0.0
 paths:
-  /properties:
+  /api/v1/health:
     get:
-      operationId: getProperties
-      summary: Get list of properties
-      description: Retrieve a list of all available properties
+      operationId: HealthController_getHealth
+      parameters: []
       responses:
         '200':
-          description: Successful response
+          description: ''
+      tags:
+        - Health
+  /api/v1/properties/{id}:
+    get:
+      description: 指定されたIDの物件詳細を取得します。
+      operationId: PropertyController_getProperty
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+        - name: x-tenant-id
+          in: header
+          description: テナントID
+          required: true
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: path
+          description: 物件ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      responses:
+        '200':
+          description: 物件詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPropertyResponse'
+        '404':
+          description: 物件が見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 物件詳細取得
+      tags:
+        - 物件
+    patch:
+      description: 指定されたIDの物件情報を更新します。
+      operationId: PropertyController_updateProperty
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+        - name: x-tenant-id
+          in: header
+          description: テナントID
+          required: true
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: path
+          description: 物件ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePropertyRequest'
+      responses:
+        '200':
+          description: 物件が正常に更新されました
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPropertyResponse'
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: 物件が見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 物件更新
+      tags:
+        - 物件
+    delete:
+      description: 指定されたIDの物件を論理削除します。
+      operationId: PropertyController_deleteProperty
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+        - name: x-tenant-id
+          in: header
+          description: テナントID
+          required: true
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: path
+          description: 物件ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      responses:
+        '204':
+          description: 物件が正常に削除されました
+        '404':
+          description: 物件が見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 物件削除
+      tags:
+        - 物件
+  /api/v1/properties:
+    post:
+      description: 名前を指定して新しい物件を登録します。
+      operationId: PropertyController_createProperty
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+        - name: x-tenant-id
+          in: header
+          description: テナントID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequest'
+      responses:
+        '201':
+          description: 物件が正常に登録されました
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPropertyResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 物件登録
+      tags:
+        - 物件
+  /api/v1/analyses/import/{propertyId}:
+    post:
+      description: 指定された物件の書類解析結果を取り込みます。
+      operationId: AnalysisController_importAnalysis
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: propertyId
+          required: true
+          in: path
+          description: 物件ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      responses:
+        '200':
+          description: 解析結果が正常に取り込まれました
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Property'
-              examples:
-                properties:
-                  value:
-                    - label: '物件A'
-                      value: 'property-a'
-                    - label: '物件B'
-                      value: 'property-b'
-                    - label: '物件C'
-                      value: 'property-c'
-                    - label: '物件D'
-                      value: 'property-d'
-                    - label: '物件E'
-                      value: 'property-e'
-                    - label: '物件F'
-                      value: 'property-f'
+                  type: string
+                example:
+                  - /documents/property-123/contract.pdf
+                  - /documents/property-123/floor-plan.pdf
+                  - /documents/property-123/inspection-report.pdf
         '500':
-          description: Internal server error
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類解析結果取込
+      tags:
+        - 書類解析
+  /api/v1/documents/{documentId}/rename:
+    put:
+      description: 指定されたIDの書類のファイル名を変更します。
+      operationId: DocumentController_renameDocument
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: documentId
+          required: true
+          in: path
+          description: 書類ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RenameDocumentRequest'
+      responses:
+        '200':
+          description: 書類が正常にリネームされました
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-
+                $ref: '#/components/schemas/GetDocumentResponse'
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: 書類が見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類リネーム
+      tags:
+        - 書類
+  /api/v1/documents/renameFolder:
+    put:
+      description: 指定されたフォルダの名称を変更します。
+      operationId: DocumentController_renameFolder
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RenameFolderRequest'
+      responses:
+        '200':
+          description: フォルダが正常にリネームされました
+          content:
+            application/json:
+              schema:
+                type: string
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: フォルダが見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: フォルダリネーム
+      tags:
+        - 書類
+  /api/v1/documents:
+    post:
+      description: 書類アップロードURLを発行します。物件IDとファイル名を指定します。
+      operationId: DocumentController_publishDocumentUploadUrl
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 書類アップロードURLが発行されました。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishDocumentUploadUrlResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類アップロードURL発行
+      tags:
+        - 書類
+  /api/v1/qs/searchProperties:
+    get:
+      description: 指定された条件で物件を検索します。
+      operationId: QueryController_searchProperties
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: status
+          required: false
+          in: query
+          description: 物件ステータス
+          schema:
+            example:
+              - HOLDING
+            type: array
+            items:
+              type: string
+              enum:
+                - HOLDING
+                - PENDING
+                - SOLD
+                - DROP
+        - name: acquisitionRoute
+          required: false
+          in: query
+          description: 情報入手ルート
+          schema:
+            example:
+              - DIRECT
+            type: array
+            items:
+              type: string
+              enum:
+                - DIRECT
+                - DOMESTIC
+                - INTERMEDIATION
+        - name: dropReason
+          required: false
+          in: query
+          description: ドロップ理由
+          schema:
+            example:
+              - PRICE
+            type: array
+            items:
+              type: string
+              enum:
+                - PRICE
+                - LOCATION
+                - COMPETITION
+                - OTHER
+        - name: evaluationStartFrom
+          required: false
+          in: query
+          description: 検討開始日（開始）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: evaluationStartTo
+          required: false
+          in: query
+          description: 検討開始日（終了）
+          schema:
+            format: date-time
+            example: '2024-12-31T00:00:00.000Z'
+            type: string
+        - name: purchaseDateFrom
+          required: false
+          in: query
+          description: 購入日（開始）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: purchaseDateTo
+          required: false
+          in: query
+          description: 購入日（終了）
+          schema:
+            format: date-time
+            example: '2024-12-31T00:00:00.000Z'
+            type: string
+        - name: mainUsage
+          required: false
+          in: query
+          description: 主要用途
+          schema:
+            type: array
+            items:
+              type: string
+        - name: others
+          required: false
+          in: query
+          description: その他の項目
+          schema:
+            type: array
+            items:
+              type: string
+      responses:
+        '200':
+          description: 検索結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchPropertyResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 物件検索
+      tags:
+        - クエリ
+  /api/v1/qs/publishUploadUrl:
+    post:
+      description: 書類アップロードURLを発行します。物件IDを指定します。
+      operationId: QueryController_publishDocumentUploadUrl
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: x-user-id
+          in: header
+          description: ユーザーID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishDocumentUploadUrlRequest'
+      responses:
+        '200':
+          description: 書類アップロードURLが発行されました。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishDocumentUploadUrlResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類アップロードURL発行
+      tags:
+        - クエリ
+  /api/v1/qs/searchDocuments:
+    get:
+      description: 指定された条件で書類を検索します。
+      operationId: QueryController_searchDocuments
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: propertyId
+          required: true
+          in: query
+          description: 物件ID
+          schema:
+            example: 09928419-8161-4255-8413-28635f9a5a2c
+            type: string
+        - name: otherItems
+          required: false
+          in: query
+          description: その他の項目（部分一致検索）の配列。複数の検索文字列を指定可能
+          schema:
+            example:
+              - 契約書
+              - 請求書
+            type: array
+            items:
+              type: string
+        - name: currentDirectory
+          required: true
+          in: query
+          description: 現在表示中のディレクトリパス（検索対象のディレクトリを指定）。先頭は必ず"/"で始まり、末尾に"/"は付けない。ルートディレクトリの場合は"/"のみ。
+          schema:
+            example: /uploads/documents/contracts
+            type: string
+        - name: updatedAtFrom
+          required: false
+          in: query
+          description: 更新日時の範囲指定（From）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: updatedAtTo
+          required: false
+          in: query
+          description: 更新日時の範囲指定（To）
+          schema:
+            format: date-time
+            example: '2024-12-31T23:59:59.999Z'
+            type: string
+        - name: createdAtFrom
+          required: false
+          in: query
+          description: 登録日時の範囲指定（From）
+          schema:
+            format: date-time
+            example: '2024-01-01T00:00:00.000Z'
+            type: string
+        - name: createdAtTo
+          required: false
+          in: query
+          description: 登録日時の範囲指定（To）
+          schema:
+            format: date-time
+            example: '2024-12-31T23:59:59.999Z'
+            type: string
+        - name: updatedBy
+          required: false
+          in: query
+          description: 更新者のユーザーIDの配列。複数の更新者を指定可能
+          schema:
+            example:
+              - user1
+              - user2
+            type: array
+            items:
+              type: string
+      responses:
+        '200':
+          description: 検索結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchDocumentsResponse'
+        '400':
+          description: バリデーションエラー
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類検索
+      tags:
+        - クエリ
+info:
+  title: Real Estate API
+  description: 不動産検索API - マルチテナント対応
+  version: '1.0'
+  contact: {}
+tags: []
+servers: []
 components:
+  securitySchemes:
+    tenant-id:
+      type: apiKey
+      in: header
+      name: x-tenant-id
+      description: テナントIDヘッダー（必須）
   schemas:
-    Property:
+    GetPropertyAttributeResponse:
       type: object
-      required:
-        - label
-        - value
       properties:
-        label:
+        id:
           type: string
-          description: Display name of the property
-          example: '物件A'
-        value:
+          description: 物件属性ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        propertyId:
           type: string
-          description: Unique identifier for the property
-          example: 'property-a'
-
-    Error:
+          description: 物件ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAddress:
+          type: string
+          description: 建物住所
+          example: 東京都港区六本木1-1-1
+        buildingAddressDocumentId:
+          type: string
+          description: 建物住所ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAddressPageNumber:
+          type: number
+          description: 建物住所ページ番号
+          example: 1
+        buildingAddressUpdatedBy:
+          type: string
+          description: 建物住所更新者
+          example: user-123
+        buildingAddressUpdatedAt:
+          format: date-time
+          type: string
+          description: 建物住所更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        constructionYear:
+          format: date-time
+          type: string
+          description: 竣工年
+          example: '2020-01-01T00:00:00.000Z'
+        constructionYearDocumentId:
+          type: string
+          description: 竣工年ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        constructionYearPageNumber:
+          type: number
+          description: 竣工年ページ番号
+          example: 1
+        constructionYearUpdatedBy:
+          type: string
+          description: 竣工年更新者
+          example: user-123
+        constructionYearUpdatedAt:
+          format: date-time
+          type: string
+          description: 竣工年更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        designer:
+          type: string
+          description: 設計主
+          example: 設計事務所A
+        designerDocumentId:
+          type: string
+          description: 設計主ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        designerPageNumber:
+          type: number
+          description: 設計主ページ番号
+          example: 1
+        designerUpdatedBy:
+          type: string
+          description: 設計主更新者
+          example: user-123
+        designerUpdatedAt:
+          format: date-time
+          type: string
+          description: 設計主更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        zoning:
+          type: string
+          description: 用途地域
+          example: 商業地域
+        zoningDocumentId:
+          type: string
+          description: 用途地域ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        zoningPageNumber:
+          type: number
+          description: 用途地域ページ番号
+          example: 1
+        zoningUpdatedBy:
+          type: string
+          description: 用途地域更新者
+          example: user-123
+        zoningUpdatedAt:
+          format: date-time
+          type: string
+          description: 用途地域更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        fireProtectionZone:
+          type: string
+          description: 防火地域
+          example: 防火地域
+        fireProtectionZoneDocumentId:
+          type: string
+          description: 防火地域ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        fireProtectionZonePageNumber:
+          type: number
+          description: 防火地域ページ番号
+          example: 1
+        fireProtectionZoneUpdatedBy:
+          type: string
+          description: 防火地域更新者
+          example: user-123
+        fireProtectionZoneUpdatedAt:
+          format: date-time
+          type: string
+          description: 防火地域更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        otherZone:
+          type: string
+          description: その他区域
+          example: 風致地区
+        otherZoneDocumentId:
+          type: string
+          description: その他区域ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        otherZonePageNumber:
+          type: number
+          description: その他区域ページ番号
+          example: 1
+        otherZoneUpdatedBy:
+          type: string
+          description: その他区域更新者
+          example: user-123
+        otherZoneUpdatedAt:
+          format: date-time
+          type: string
+          description: その他区域更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        mainUsage:
+          type: string
+          description: 主要用途
+          example: 共同住宅
+        mainUsageDocumentId:
+          type: string
+          description: 主要用途ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        mainUsagePageNumber:
+          type: number
+          description: 主要用途ページ番号
+          example: 1
+        mainUsageUpdatedBy:
+          type: string
+          description: 主要用途更新者
+          example: user-123
+        mainUsageUpdatedAt:
+          format: date-time
+          type: string
+          description: 主要用途更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        siteArea:
+          type: number
+          description: 敷地面積
+          example: 100.5
+        siteAreaDocumentId:
+          type: string
+          description: 敷地面積ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        siteAreaPageNumber:
+          type: number
+          description: 敷地面積ページ番号
+          example: 1
+        siteAreaUpdatedBy:
+          type: string
+          description: 敷地面積更新者
+          example: user-123
+        siteAreaUpdatedAt:
+          format: date-time
+          type: string
+          description: 敷地面積更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        buildingArea:
+          type: number
+          description: 建物面積
+          example: 80.25
+        buildingAreaDocumentId:
+          type: string
+          description: 建物面積ドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAreaPageNumber:
+          type: number
+          description: 建物面積ページ番号
+          example: 1
+        buildingAreaUpdatedBy:
+          type: string
+          description: 建物面積更新者
+          example: user-123
+        buildingAreaUpdatedAt:
+          format: date-time
+          type: string
+          description: 建物面積更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        version:
+          type: number
+          description: バージョン
+          example: 1
+        deletedAt:
+          format: date-time
+          type: string
+          description: 削除日時
+          example: '2024-01-01T00:00:00.000Z'
+        createdAt:
+          format: date-time
+          type: string
+          description: 作成日時
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          format: date-time
+          type: string
+          description: 更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        deletedBy:
+          type: string
+          description: 削除者
+          example: user-123
+        createdBy:
+          type: string
+          description: 作成者
+          example: user-123
+        updatedBy:
+          type: string
+          description: 更新者
+          example: user-123
+      required:
+        - id
+        - propertyId
+        - buildingAddress
+        - buildingAddressUpdatedBy
+        - buildingAddressUpdatedAt
+        - constructionYearUpdatedBy
+        - constructionYearUpdatedAt
+        - designer
+        - designerUpdatedBy
+        - designerUpdatedAt
+        - zoning
+        - zoningUpdatedBy
+        - zoningUpdatedAt
+        - fireProtectionZone
+        - fireProtectionZoneUpdatedBy
+        - fireProtectionZoneUpdatedAt
+        - otherZone
+        - otherZoneUpdatedBy
+        - otherZoneUpdatedAt
+        - mainUsage
+        - mainUsageUpdatedBy
+        - mainUsageUpdatedAt
+        - siteArea
+        - siteAreaUpdatedBy
+        - siteAreaUpdatedAt
+        - buildingArea
+        - buildingAreaUpdatedBy
+        - buildingAreaUpdatedAt
+        - version
+        - createdAt
+        - updatedAt
+        - createdBy
+        - updatedBy
+    GetPropertyResponse:
       type: object
-      required:
-        - message
       properties:
-        message:
+        id:
           type: string
-          description: Error message
-          example: 'プロパティの取得に失敗しました'
+          description: 物件ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        tenantId:
+          type: string
+          description: テナントID
+          example: tenant-123
+        name:
+          type: string
+          description: 物件名
+          example: タワーマンション東京
+        status:
+          type: string
+          description: 物件ステータス
+          example: HOLDING
+          enum:
+            - HOLDING
+            - PENDING
+            - SOLD
+            - DROP
+        assignedTo:
+          type: string
+          description: 担当者ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        acquisitionRoute:
+          type: string
+          description: 情報入手ルート
+          example: DIRECT
+          enum:
+            - DIRECT
+            - DOMESTIC
+            - INTERMEDIATION
+        evaluationStart:
+          format: date-time
+          type: string
+          description: 評価開始日
+          example: '2024-01-01T00:00:00.000Z'
+        dealDeadline:
+          format: date-time
+          type: string
+          description: 取引期限
+          example: '2024-12-31T00:00:00.000Z'
+        purchaseDate:
+          format: date-time
+          type: string
+          description: 購入日
+          example: '2024-06-15T00:00:00.000Z'
+        dropReason:
+          type: string
+          description: ドロップ理由
+          example: PRICE
+          enum:
+            - PRICE
+            - LOCATION
+            - COMPETITION
+            - OTHER
+        note:
+          type: string
+          description: 備考
+          example: 特別な取引条件あり
+        version:
+          type: number
+          description: バージョン
+          example: 1
+        deletedAt:
+          format: date-time
+          type: string
+          description: 削除日時
+          example: '2024-01-01T00:00:00.000Z'
+        createdAt:
+          format: date-time
+          type: string
+          description: 作成日時
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          format: date-time
+          type: string
+          description: 更新日時
+          example: '2024-01-01T00:00:00.000Z'
+        deletedBy:
+          type: string
+          description: 削除者
+          example: user-123
+        createdBy:
+          type: string
+          description: 作成者
+          example: user-123
+        updatedBy:
+          type: string
+          description: 更新者
+          example: user-456
+        propertyAttribute:
+          description: 物件属性
+          allOf:
+            - $ref: '#/components/schemas/GetPropertyAttributeResponse'
+      required:
+        - id
+        - tenantId
+        - name
+        - status
+        - version
+        - createdAt
+        - createdBy
+        - updatedBy
+    CreatePropertyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 物件名
+          example: 新宿タワーマンション
+          maxLength: 100
+        assignedTo:
+          type: string
+          description: 担当者
+          example: 550e8400-e29b-41d4-a716-446655440000
+        acquisitionRoute:
+          type: string
+          description: 情報入手ルート
+          enum:
+            - DIRECT
+            - DOMESTIC
+            - INTERMEDIATION
+          example: DIRECT
+      required:
+        - name
+    UpdatePropertyAttributeRequest:
+      type: object
+      properties:
+        buildingAddress:
+          type: string
+          description: 建物住所
+          example: 東京都新宿区西新宿1-1-1
+        buildingAddressDocumentId:
+          type: string
+          description: 建物住所のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAddressPageNumber:
+          type: number
+          description: 建物住所のページ番号
+          example: 1
+        constructionYear:
+          type: string
+          description: 竣工年
+          example: '2020-03-31T00:00:00Z'
+        constructionYearDocumentId:
+          type: string
+          description: 竣工年のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        constructionYearPageNumber:
+          type: number
+          description: 竣工年のページ番号
+          example: 1
+        designer:
+          type: string
+          description: 設計主
+          example: 株式会社設計事務所
+        designerDocumentId:
+          type: string
+          description: 設計主のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        designerPageNumber:
+          type: number
+          description: 設計主のページ番号
+          example: 1
+        zoning:
+          type: string
+          description: 用途地域
+          example: 商業地域
+        zoningDocumentId:
+          type: string
+          description: 用途地域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        zoningPageNumber:
+          type: number
+          description: 用途地域のページ番号
+          example: 1
+        fireProtectionZone:
+          type: string
+          description: 防火地域
+          example: 防火地域
+        fireProtectionZoneDocumentId:
+          type: string
+          description: 防火地域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        fireProtectionZonePageNumber:
+          type: number
+          description: 防火地域のページ番号
+          example: 1
+        otherZone:
+          type: string
+          description: その他区域
+          example: 高度利用地区
+        otherZoneDocumentId:
+          type: string
+          description: その他区域のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        otherZonePageNumber:
+          type: number
+          description: その他区域のページ番号
+          example: 1
+        mainUsage:
+          type: string
+          description: 主要用途
+          example: 事務所
+        mainUsageDocumentId:
+          type: string
+          description: 主要用途のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        mainUsagePageNumber:
+          type: number
+          description: 主要用途のページ番号
+          example: 1
+        siteArea:
+          type: string
+          description: 敷地面積
+          example: '1000.50'
+        siteAreaDocumentId:
+          type: string
+          description: 敷地面積のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        siteAreaPageNumber:
+          type: number
+          description: 敷地面積のページ番号
+          example: 1
+        buildingArea:
+          type: string
+          description: 建物面積
+          example: '800.25'
+        buildingAreaDocumentId:
+          type: string
+          description: 建物面積のドキュメントID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        buildingAreaPageNumber:
+          type: number
+          description: 建物面積のページ番号
+          example: 1
+        version:
+          type: number
+          description: バージョン番号（楽観的排他制御用）
+          example: 0
+          minimum: 0
+    UpdatePropertyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 物件名
+          example: 新宿タワーマンション
+          maxLength: 100
+        status:
+          type: string
+          description: 物件ステータス
+          enum:
+            - HOLDING
+            - PENDING
+            - SOLD
+            - DROP
+          example: HOLDING
+        assignedTo:
+          type: string
+          description: 担当者ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        acquisitionRoute:
+          type: string
+          description: 情報入手ルート
+          enum:
+            - DIRECT
+            - DOMESTIC
+            - INTERMEDIATION
+          example: DIRECT
+        evaluationStart:
+          type: string
+          description: 評価開始日
+          example: '2024-01-01T00:00:00Z'
+        dealDeadline:
+          type: string
+          description: 取引期限
+          example: '2024-12-31T23:59:59Z'
+        purchaseDate:
+          type: string
+          description: 購入日
+          example: '2024-06-15T00:00:00Z'
+        dropReason:
+          type: string
+          description: ドロップ理由
+          enum:
+            - PRICE
+            - LOCATION
+            - COMPETITION
+            - OTHER
+          example: PRICE
+        note:
+          type: string
+          description: 備考
+          example: 特別な取引条件あり
+        version:
+          type: number
+          description: バージョン番号（楽観的排他制御用）
+          example: 0
+          minimum: 0
+        propertyAttribute:
+          description: 物件属性
+          allOf:
+            - $ref: '#/components/schemas/UpdatePropertyAttributeRequest'
+    RenameDocumentRequest:
+      type: object
+      properties:
+        fileName:
+          type: string
+          description: 新しいファイル名
+          example: renamed-document.pdf
+          maxLength: 255
+      required:
+        - fileName
+    GetDocumentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: 書類ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+        fileName:
+          type: string
+          description: ファイル名
+          example: document.pdf
+        filePath:
+          type: string
+          description: ファイルパス
+          example: /uploads/documents/document.pdf
+        note:
+          type: string
+          description: 備考
+          example: 重要な契約書類
+        createdAt:
+          format: date-time
+          type: string
+          description: 作成日時
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          format: date-time
+          type: string
+          description: 更新日時
+          example: '2024-01-01T00:00:00.000Z'
+      required:
+        - id
+        - propertyId
+        - fileName
+        - filePath
+        - note
+        - createdAt
+        - updatedAt
+    RenameFolderRequest:
+      type: object
+      properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 11111111-1111-1111-1111-111111111111
+          maxLength: 100
+        currentPath:
+          type: string
+          description: 現在のフォルダパス
+          example: /hoge/before-folder
+          maxLength: 255
+        folderName:
+          type: string
+          description: 新しいフォルダ名
+          example: after-folder
+          maxLength: 255
+      required:
+        - propertyId
+        - currentPath
+        - folderName
+    PublishDocumentUploadUrlResponse:
+      type: object
+      properties:
+        uploadUrl:
+          type: string
+          description: 書類アップロードURL
+          example: https://account-name.dfs.core.windows.net/my-filesystem/sas-token
+      required:
+        - uploadUrl
+    PropertySummaryResponse:
+      type: object
+      properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 12345678-1234-1234-1234-123456789012
+        propertyName:
+          type: string
+          description: 物件名
+          example: タワーマンション東京
+        projectName:
+          type: string
+          description: プロジェクト名
+          example: プロジェクトA
+        mainUsage:
+          type: string
+          description: 主要用途
+          example: 住宅
+        location:
+          type: string
+          description: 所在地
+          example: 東京都新宿区西新宿1-1-1
+        assigneeId:
+          type: string
+          description: 担当者ID
+          example: 11111111-1111-1111-1111-111111111111
+        acquisitionRoute:
+          type: string
+          description: 情報入手ルート
+          enum:
+            - DIRECT
+            - DOMESTIC
+            - INTERMEDIATION
+          example: DIRECT
+        status:
+          type: string
+          description: ステータス
+          enum:
+            - HOLDING
+            - PENDING
+            - SOLD
+            - DROP
+          example: HOLDING
+        evaluationStartDate:
+          format: date-time
+          type: string
+          description: 検討開始日
+          example: '2024-01-01'
+        dealDeadline:
+          type: boolean
+          description: 優先交渉期限
+          example: true
+        purchaseDate:
+          format: date-time
+          type: string
+          description: 購入日
+          example: '2024-03-01'
+        dropReason:
+          type: string
+          description: ドロップ理由
+          enum:
+            - PRICE
+            - LOCATION
+            - COMPETITION
+            - OTHER
+          example: PRICE
+        inspectionNotes:
+          type: boolean
+          description: 定期点検指摘事項
+          example: false
+        missingDocuments:
+          type: boolean
+          description: 不足書類
+          example: false
+        createdAt:
+          format: date-time
+          type: string
+          description: 作成日
+          example: '2024-03-01'
+        version:
+          type: number
+          description: version
+          example: int
+      required:
+        - propertyId
+        - propertyName
+        - projectName
+        - mainUsage
+        - location
+        - assigneeId
+        - acquisitionRoute
+        - status
+        - evaluationStartDate
+        - dealDeadline
+        - purchaseDate
+        - inspectionNotes
+        - missingDocuments
+        - createdAt
+        - version
+    SearchPropertyResponse:
+      type: object
+      properties:
+        items:
+          description: 物件リスト
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertySummaryResponse'
+      required:
+        - items
+    PublishDocumentUploadUrlRequest:
+      type: object
+      properties:
+        propertyId:
+          type: string
+          description: 物件ID
+          example: 123e4567-e89b-12d3-a456-426614174000
+      required:
+        - propertyId
+    DocumentItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ドキュメントID（フォルダの場合は空文字）
+          example: 123e4567-e89b-12d3-a456-426614174000
+        type:
+          type: string
+          description: ファイルまたはフォルダのタイプ
+          enum:
+            - file
+            - folder
+          example: file
+        name:
+          type: string
+          description: ファイル名またはフォルダ名
+          example: 契約書_2024年度.pdf
+        filePath:
+          type: string
+          description: ファイルパス
+          example: /uploads/documents/contracts/契約書_2024年度.pdf
+        updatedAt:
+          format: date-time
+          type: string
+          description: 最終更新日時
+          example: '2024-01-15T10:30:00.000Z'
+        createdAt:
+          format: date-time
+          type: string
+          description: 登録日時
+          example: '2024-01-01T09:00:00.000Z'
+        updatedById:
+          type: string
+          description: 更新者のユーザーID
+          example: user123
+        updatedByName:
+          type: string
+          description: 更新者の名前
+          example: 田中太郎
+      required:
+        - id
+        - type
+        - name
+        - filePath
+        - updatedAt
+        - createdAt
+        - updatedById
+        - updatedByName
+    SearchDocumentsResponse:
+      type: object
+      properties:
+        data:
+          description: 検索結果の配列
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentItem'
+      required:
+        - data

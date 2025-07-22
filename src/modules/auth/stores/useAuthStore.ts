@@ -1,18 +1,24 @@
 'use client';
 
+import { v4 as uuidv4 } from 'uuid';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AuthResult, AuthState, User } from '@/modules/auth/types/auth';
 
 const mockUser: User = {
-  id: '1',
+  // id: uuidv4(),
+  id: '5eb42818-5a63-4821-938f-cd75c05bcf0d',
   username: 'mock_user',
+  // tenantId: uuidv4(),
+  tenantId: 'd27ad44e-5f93-48e3-a5ba-ffaa1b035ae6',
   email: 'mock@example.com',
   name: 'Mock User',
   avatar: 'https://mui.com/static/images/avatar/1.jpg',
+  actorType: 'user',
+  actorOid: uuidv4(),
 };
 
-export const useAuthStore = create<AuthState>()(
+const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
@@ -21,6 +27,7 @@ export const useAuthStore = create<AuthState>()(
 
       initialize: () => {
         set({ isLoading: true });
+        // TODO: 本実装の際に仮ログインするロジックを削除する
         setTimeout(() => {
           const currentUser = get().user;
           set({
@@ -35,8 +42,20 @@ export const useAuthStore = create<AuthState>()(
 
         return new Promise<void>((resolve) => {
           setTimeout(() => {
+            // URLから tenant_id を取得
+            const urlParams = new URLSearchParams(window.location.search);
+            const tenantId = urlParams.get('tenant_id');
+            console.log('login tenantId', tenantId);
+            if (!tenantId) {
+              set({ isLoading: false });
+              throw new Error('tenant_id が指定されていません。URLに ?tenant_id=xxxx を追加してください。');
+            }
+
+            // tenant_id がある場合はそれを使用、ない場合はデフォルト値を使用
+            const userWithTenantId = tenantId ? { ...mockUser, tenantId } : mockUser;
+
             set({
-              user: mockUser,
+              user: userWithTenantId,
               isAuthenticated: true,
               isLoading: false,
             });
@@ -97,3 +116,5 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
+
+export default useAuthStore;
