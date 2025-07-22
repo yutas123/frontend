@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PropertiesTable } from '@/feature/properties/components';
 import { SideBar } from '@/feature/properties/components/Properties/SideBar';
 import { useProperties } from '@/feature/properties/hooks';
+import { useSnackbar } from '@/modules/Snackbar/components';
 import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 
 /**
@@ -14,6 +15,11 @@ import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 export default function PropertiessPage() {
   const [open, setOpen] = useState(false);
   const toggleDrawer = () => setOpen(!open);
+  const { openSnackbar } = useSnackbar();
+
+  useEffect(() => {
+    openSnackbar('test', 'success');
+  }, [openSnackbar]);
 
   const { data: searchResponse, isLoading, query, updateQuery } = useProperties();
 
