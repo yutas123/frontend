@@ -57,6 +57,7 @@ export interface MaintenanceInspectionResponse {
   lastUpdated: string;
 }
 
+//TODO: MonthKey一元管理
 export type MonthKey =
   | '2025-04'
   | '2025-05'

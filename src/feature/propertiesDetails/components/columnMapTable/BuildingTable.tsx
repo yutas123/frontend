@@ -20,7 +20,7 @@ export default function BuildingTable() {
     {
       field: 'item',
       headerName: '項目',
-      // 下記のクラス名は何も反映されていないです。陳さん実装後、対応お願いします！
+      // TODO： shared/uiのDataGridに行タイトルの色設定
       cellClassName: 'highlight-item-column',
       width: 150,
     },
@@ -74,6 +74,7 @@ export default function BuildingTable() {
         }
       },
     },
+    //TODO: dayjs一元管理
     {
       field: 'lastUpdated',
       headerName: '最終更新日時',
