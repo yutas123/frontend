@@ -89,6 +89,12 @@ const mapFormDataToApiData = (formData: FormDataType) => {
   };
 };
 
+const maxLengthMap: Partial<Record<keyof FormDataType, number>> = {
+  propertyName: 100,
+  projectName: 100,
+  remarks: 300,
+};
+
 export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
   open,
   mode,
@@ -167,20 +173,6 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
       secondaryActionLabel={isEdit ? 'キャンセル' : '編集'}
     >
       <Stack spacing={2} sx={{ width: '100%' }}>
-        {!isEdit && (
-          <Stack direction='row' spacing={1} alignItems='center'>
-            <Typography variant='caption'>最終更新</Typography>
-            <Typography>
-              {formData.lastUpdated
-                ? new Date(formData.lastUpdated).toLocaleString('ja-JP', {
-                    dateStyle: 'short',
-                    timeStyle: 'short',
-                  })
-                : ''}
-            </Typography>
-          </Stack>
-        )}
-
         {fields.map((field) => (
           <Stack key={field.id} spacing={0}>
             {isEdit ? (
@@ -210,7 +202,13 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
                     fullWidth
                     multiline
                     value={formData[field.id] as string}
-                    onChange={(e) => handleChange(field.id, e.target.value)}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      const maxLength = maxLengthMap[field.id] ?? 100;
+                      if (value.length <= maxLength) {
+                        handleChange(field.id, value);
+                      }
+                    }}
                     error={field.id === 'propertyName' && propertyNameError}
                     helperText={field.id === 'propertyName' && propertyNameError ? '物件名は必須です' : ''}
                     disabled={isSaving}
