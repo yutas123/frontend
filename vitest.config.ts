@@ -15,6 +15,7 @@ const vitestConfig = defineConfig({
     alias: {
       '@': path.resolve(dirname, 'src'),
       '@mui/material/colors': path.resolve(dirname, 'src/shared/ui/colors'),
+      crypto: 'crypto-js',
     },
   },
   define: {
@@ -63,7 +64,7 @@ const vitestConfig = defineConfig({
             provider: 'playwright',
             instances: [{ browser: 'chromium' }],
           },
-          include: ['src/**/{features,modules}/**/*.spec.{ts,tsx}'],
+          include: ['src/**/{feature,features,modules}/**/*.spec.{ts,tsx}'],
           exclude: ['node_modules/**', 'src/shared/ui/**', 'src/shared/storybook/**'],
         },
       },
