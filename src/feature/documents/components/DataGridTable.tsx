@@ -22,12 +22,6 @@ interface TableProps {
 }
 
 export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
-  //const bathPath = useBasePath();
-  // const buildFolderLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // // TODO : file link 未定
-  // const buildFileLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
   const { propertyId } = usePropertyId();
@@ -83,10 +77,15 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
         if (row.type === 'folder') {
           return (
             <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
-              <Typography component='span' sx={{ cursor: 'pointer' }} onClick={() => onFolderClick(row.filePath)}>
+              <Typography
+                data-id-spec:DOC-01-01-B-3
+                component='span'
+                sx={{ cursor: 'pointer' }}
+                onClick={() => onFolderClick(row.filePath)}
+              >
                 {row.name}
               </Typography>
-              <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
+              <IconButton data-id-spec:DOC-01-01-B-6 size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
                 <MoreHorizIcon fontSize='small' />
               </IconButton>
             </Box>
@@ -94,7 +93,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
         }
         return (
           <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
-            <Typography component='span' onClick={() => handleClickFile(row.filePath)}>
+            <Typography data-id-spec:DOC-01-01-B-5 component='span' onClick={() => handleClickFile(row.filePath)}>
               {row.name}
             </Typography>
             <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
@@ -164,6 +163,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
   return (
     <Box sx={{ height: 600, width: '100%' }}>
       <DataGrid
+        data-id-spec:DOC-01-01-B-0
         rows={data}
         columns={columns}
         checkboxSelection
