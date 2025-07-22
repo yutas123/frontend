@@ -306,9 +306,76 @@ if (!fs.existsSync(mockDir)) {
   fs.mkdirSync(mockDir, { recursive: true });
 }
 
+console.log('APIエンドポイントを生成中...');
+const endpoints: Array<{ method: string; path: string }> = [];
+
+apiPaths.forEach((apiPath) => {
+  const pathDefinition = openapiObject.paths[apiPath];
+  const httpMethods: HttpMethod[] = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+  
+  httpMethods.forEach((method) => {
+    if (pathDefinition[method]) {
+      endpoints.push({
+        method: method.toUpperCase(),
+        path: apiPath
+      });
+    }
+  });
+});
+
+// Mockデータインポートコードを生成
+console.log('Mockデータインポートコードを生成中...');
+const mockMappings: string[] = [];
+
+endpoints.forEach((endpoint) => {
+  const key = `${endpoint.method}:${endpoint.path}`;
+  const mockPath = `../../../../../__mock__${endpoint.path}/${endpoint.method.toLowerCase()}.json`;
+  
+  // mockファイルが存在するか確認
+  const fullMockPath = path.resolve(__dirname, `../__mock__${endpoint.path}/${endpoint.method.toLowerCase()}.json`);
+  
+  if (fs.existsSync(fullMockPath)) {
+    mockMappings.push(`  '${key}': (() => {
+    try { return require('${mockPath}'); } catch { return null; }
+  })()`);
+  } else {
+    console.log(`⚠️  Mock file not found: ${fullMockPath}`);
+    mockMappings.push(`  // '${key}': null, // Mock file not found`);
+  }
+});
+
+// エンドポイント配置とMockデータを1つのファイルに結合
+const endpointsContent = `
+/**
+ * 自動生成のAPIエンドポイント配置とMockデータマッピング
+ * 手動編集禁止、npm run generate:data で再生成してください
+ * 更新日: ${new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' })}
+ */
+
+export const API_ENDPOINTS = ${JSON.stringify(endpoints, null, 2)} as const;
+
+export type ApiEndpoint = typeof API_ENDPOINTS[number];
+
+// 静的にすべてのmockデータをインポート - webpackの動的require警告を回避
+export const MOCK_DATA_MAP: Record<string, any> = {
+${mockMappings.join(',\n')}
+};
+
+// null値を除外
+export const CLEAN_MOCK_DATA = Object.fromEntries(
+  Object.entries(MOCK_DATA_MAP).filter(([, value]) => value !== null)
+);
+
+console.log(\`[Mock Data] 静的に読み込まれた \${Object.keys(CLEAN_MOCK_DATA).length} 個のmockエンドポイント\`);
+`;
+
+const endpointsPath = path.resolve(__dirname, '../src/shared/libs/api/middleware/endpoints.ts');
+fs.writeFileSync(endpointsPath, endpointsContent, 'utf-8');
+console.log(`✅ Generated ${endpoints.length} endpoints and mock mappings to ${endpointsPath}`);
+
 console.log('データファイルを生成中...');
 if (forceOverwrite) {
-  console.log('--force オプションが有効です。既存のファイルを上書きします。');
+  console.log('--force オプションが有効です。既存のファイルを上書きします');
 }
 
 let totalGenerated = 0;
