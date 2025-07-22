@@ -1,10 +1,19 @@
 import { describe, it } from 'vitest';
 
 describe('useRegistrationComplete', () => {
-  // openDialog()が呼び出されたらモーダルが描画される
-  // propertyIdが正しくセットされるか？
-  it('openDialog()が呼び出されたらモーダルが描画される', async () => {});
+  it('openDialog()の呼び出し', async () => {
+    // test_method:
+    // 1. openDialog()を呼び出し
+    // 2. 引数に値を与える
+    // expected:
+    // 1. 引数で受け取った値がpropertyIdにセットされること
+    // 2. モーダルが描画されること
+  });
 
-  // closeDialog()が呼び出されたらモーダルが描画される
-  it('closeDialog()が呼び出されたらモーダルが非表示になる', async () => {});
+  it('closeDialog()の呼び出し', async () => {
+    // test_method:
+    // 1. closeDialog()の呼び出し
+    // expected:
+    // 2. モーダルが非表示になること
+  });
 });
