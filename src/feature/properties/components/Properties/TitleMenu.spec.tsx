@@ -12,138 +12,169 @@ describe('ToolbarMenu', () => {
     vi.clearAllMocks();
   });
 
-  it('メニューボタンが正しく表示される', async () => {
-    const { container } = render(<ToolbarMenu />);
+  /**
+   * case_id: PRP-01-01-A-4-1
+   * case: 3点リーダーボタンの表示確認
+   * test_method: コンポーネントをレンダリングする
+   * expected: 3点リーダーボタンが表示される
+   */
+  it('3点リーダーボタンが正しく表示される', async () => {
+    const { getByTestId } = render(<ToolbarMenu />);
 
-    // メニューボタンが表示される
-    const menuButton = container.querySelector('button');
+    // 3点リーダーボタンが表示される（data-testid=PRP-01-01-A-4）
+    const menuButton = getByTestId('PRP-01-01-A-4');
     expect(menuButton).toBeInTheDocument();
 
     // MoreHorizアイコンが含まれる
-    const icon = container.querySelector('[data-testid="MoreHorizIcon"]');
+    const icon = getByTestId('MoreHorizIcon');
     expect(icon).toBeInTheDocument();
   });
 
-  it('メニューボタンをクリックするとメニューが開く', async () => {
-    const { container } = render(<ToolbarMenu />);
+  /**
+   * case_id: PRP-01-01-A-4-2
+   * case: 3点リーダーボタンクリック時の動作
+   * test_method: 3点リーダーボタンをクリックする
+   * expected: PRP-01-01-C ポップアップが表示される
+   */
+  it('3点リーダーボタンをクリックするとポップアップが開く', async () => {
+    const { getByTestId, getByText } = render(<ToolbarMenu />);
 
-    // 初期状態ではメニューは表示されていない
-    expect(container.textContent).not.toContain('ダウンロード');
+    // 初期状態ではポップアップは表示されていない
+    const initialPopup = getByTestId('PRP-01-01-C');
+    expect(initialPopup).toBeNull();
 
-    // メニューボタンをクリック
-    const menuButton = container.querySelector('button') as HTMLButtonElement;
+    // 3点リーダーボタンをクリック
+    const menuButton = getByTestId('PRP-01-01-A-4');
+    expect(menuButton).toBeInTheDocument();
     menuButton.click();
 
-    // メニューが表示される
+    // ポップアップ（PRP-01-01-C）が表示される
     await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(container.textContent).toContain('ダウンロード');
-    expect(container.textContent).toContain('物件一覧（csv）');
+    const popup = getByTestId('PRP-01-01-C');
+    expect(popup).toBeInTheDocument();
+
+    // ポップアップ内のラベル（PRP-01-01-C-1）が表示される
+    expect(getByText('ダウンロード')).toBeInTheDocument();
+
+    // ポップアップ内の項目（PRP-01-01-C-2）が表示される
+    const menuItem = getByTestId('PRP-01-01-C-2');
+    expect(menuItem).toBeInTheDocument();
+    expect(getByText('物件一覧（csv）')).toBeInTheDocument();
   });
 
-  it('ダウンロードメニューをクリックするとローディング状態になる', async () => {
-    const { container } = render(<ToolbarMenu />);
+  /**
+   * case_id: PRP-01-01-C-2-1
+   * case: ダウンロード項目クリック時の動作
+   * test_method: ダウンロード項目をクリックする
+   * expected: ローディング状態になりCSVダウンロードが実行される
+   */
+  it('ダウンロード項目をクリックするとローディング状態になる', async () => {
+    const { getByTestId } = render(<ToolbarMenu />);
 
-    // メニューボタンをクリック
-    const menuButton = container.querySelector('button') as HTMLButtonElement;
+    // 3点リーダーボタンをクリック
+    const menuButton = getByTestId('PRP-01-01-A-4');
     menuButton.click();
 
-    // メニューが表示されるのを待つ
+    // ポップアップが表示されるのを待つ
     await new Promise((resolve) => setTimeout(resolve, 100));
 
-    // ダウンロードメニューアイテムをクリック
-    const downloadItem = Array.from(container.querySelectorAll('[role="menuitem"]')).find((item) =>
-      item.textContent?.includes('物件一覧（csv）')
-    ) as HTMLElement;
+    // ダウンロード項目（PRP-01-01-C-2）をクリック
+    const downloadItem = getByTestId('PRP-01-01-C-2');
+    expect(downloadItem).toBeInTheDocument();
 
-    if (downloadItem) {
-      downloadItem.click();
+    downloadItem.click();
 
-      // ローディング状態の確認
-      await new Promise((resolve) => setTimeout(resolve, 50));
+    // ローディング状態の確認
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
-      // ローディングアイコンが表示される
-      const loadingIcon = container.querySelector('.MuiCircularProgress-root');
-      expect(loadingIcon).toBeInTheDocument();
+    // ローディングアイコンが表示される
+    const loadingIcon = getByTestId('.MuiCircularProgress-root');
+    expect(loadingIcon).toBeInTheDocument();
 
-      // メニューアイテムが無効になる
-      expect(downloadItem.classList.contains('Mui-disabled')).toBe(true);
+    // メニューアイテムが無効になる
+    expect(downloadItem).toHaveClass('Mui-disabled');
+  });
+
+  /**
+   * case_id: PRP-01-01-C-2-2
+   * case: ダウンロード完了後の動作
+   * test_method: ダウンロード項目をクリックし完了まで待機する
+   * expected: ポップアップが閉じる
+   */
+  it('ダウンロード完了後にポップアップが閉じる', async () => {
+    const { getByTestId } = render(<ToolbarMenu />);
+
+    // 3点リーダーボタンをクリック
+    const menuButton = getByTestId('[data-testid="PRP-01-01-A-4"]');
+    menuButton.click();
+
+    // ポップアップが表示されるのを待つ
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    // ダウンロード項目をクリック
+    const downloadItem = getByTestId('[data-testid="PRP-01-01-C-2"]');
+    expect(downloadItem).toBeInTheDocument();
+    downloadItem.click();
+
+    // ダウンロード完了まで待つ（1秒 + バッファ）
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+
+    // ポップアップ（PRP-01-01-C）が閉じることを確認
+    const popup = getByTestId('[data-testid="PRP-01-01-C"]');
+    expect(popup).toBeNull();
+  });
+
+  /**
+   * case_id: PRP-01-01-C-3
+   * case: outsideClickでポップアップが閉じる動作
+   * test_method: ポップアップの外側をクリックする
+   * expected: ポップアップが非表示になる
+   */
+  it('ポップアップ外をクリックするとポップアップが閉じる', async () => {
+    const { getByTestId } = render(<ToolbarMenu />);
+
+    // 3点リーダーボタンをクリック
+    const menuButton = getByTestId('[data-testid="PRP-01-01-A-4"]');
+    menuButton.click();
+
+    // ポップアップが表示されるのを待つ
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const popup = getByTestId('[data-testid="PRP-01-01-C"]');
+    expect(popup).toBeInTheDocument();
+
+    // 外側をクリック（backdrop）
+    const backdrop = getByTestId('.MuiBackdrop-root');
+    if (backdrop) {
+      backdrop.click();
+
+      // ポップアップが閉じるのを待つ
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      // ポップアップ（PRP-01-01-C）が閉じることを確認
+      const closedPopup = getByTestId('[data-testid="PRP-01-01-C"]');
+      expect(closedPopup).toBeNull();
     }
   });
 
-  it('ダウンロード完了後にメニューが閉じる', async () => {
-    const { container } = render(<ToolbarMenu />);
+  /**
+   * case_id: PRP-01-01-C-1-1
+   * case: ポップアップのラベル表示確認
+   * test_method: ポップアップを開いてラベルを確認する
+   * expected: ダウンロードラベルが正しく表示される
+   */
+  it('ポップアップのラベルが正しく表示される', async () => {
+    const { getByTestId, baseElement } = render(<ToolbarMenu />);
 
-    // メニューボタンをクリック
-    const menuButton = container.querySelector('button') as HTMLButtonElement;
+    // 3点リーダーボタンをクリック
+    const menuButton = getByTestId('[data-testid="PRP-01-01-A-4"]');
     menuButton.click();
 
-    // メニューが表示されるのを待つ
+    // ポップアップが表示されるのを待つ
     await new Promise((resolve) => setTimeout(resolve, 100));
 
-    // ダウンロードメニューアイテムをクリック
-    const downloadItem = Array.from(container.querySelectorAll('[role="menuitem"]')).find((item) =>
-      item.textContent?.includes('物件一覧（csv）')
-    ) as HTMLElement;
-
-    if (downloadItem) {
-      downloadItem.click();
-
-      // ダウンロード完了まで待つ（1秒 + バッファ）
-      await new Promise((resolve) => setTimeout(resolve, 1100));
-
-      // メニューが閉じることを確認
-      // メニューが閉じるとメニューアイテムが見えなくなる
-      const visibleDownloadItems = Array.from(container.querySelectorAll('[role="menuitem"]')).filter((item) =>
-        item.textContent?.includes('物件一覧（csv）')
-      );
-      expect(visibleDownloadItems.length).toBe(0);
-    }
-  });
-
-  it('メニュー外をクリックするとメニューが閉じる', async () => {
-    const { container } = render(<ToolbarMenu />);
-
-    // メニューボタンをクリック
-    const menuButton = container.querySelector('button') as HTMLButtonElement;
-    menuButton.click();
-
-    // メニューが表示されるのを待つ
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(container.textContent).toContain('ダウンロード');
-
-    // 外側をクリック（Escapeキーをシミュレート）
-    const menuRoot = container.querySelector('[role="presentation"]');
-    if (menuRoot) {
-      // MUIのMenuが提供するbackdropをクリック
-      const backdrop = container.querySelector('.MuiBackdrop-root') as HTMLElement;
-      if (backdrop) {
-        backdrop.click();
-
-        // メニューが閉じるのを待つ
-        await new Promise((resolve) => setTimeout(resolve, 100));
-
-        // メニューが閉じることを確認
-        const visibleMenu = container.querySelector('[role="menu"]');
-        expect(visibleMenu).toBeNull();
-      }
-    }
-  });
-
-  it('メニューが正しいアンカー位置に表示される', async () => {
-    const { container } = render(<ToolbarMenu />);
-
-    // メニューボタンをクリック
-    const menuButton = container.querySelector('button') as HTMLButtonElement;
-    menuButton.click();
-
-    // メニューが表示されるのを待つ
-    await new Promise((resolve) => setTimeout(resolve, 100));
-
-    // メニューコンポーネントが存在することを確認
-    const menu = container.querySelector('.MuiMenu-root');
-    expect(menu).toBeInTheDocument();
-
-    // メニューのタイトルが表示される
-    expect(container.textContent).toContain('ダウンロード');
+    // ラベル（PRP-01-01-C-1）の内容を確認
+    const labelElement = getByTestId('[data-testid="PRP-01-01-C-1"]');
+    expect(labelElement).toBeInTheDocument();
+    expect(baseElement.textContent).toContain('ダウンロード');
   });
 });

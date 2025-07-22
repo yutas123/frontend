@@ -9,7 +9,7 @@ vi.mock('@/feature/properties/stores/usePropertyIdStore', () => ({
     getState: vi.fn(() => ({ propertyId: null })),
     setState: vi.fn(),
     subscribe: vi.fn(),
-    destroy: vi.fn(),
+    getInitialState: vi.fn(),
   })),
 }));
 
@@ -26,23 +26,7 @@ describe('usePropertyIdContext', () => {
     }).toThrow('usePropertyIdContext must be used within PropertyIdProvider');
   });
 
-  it('should provide access to store state through selector', () => {
-    const mockStore = {
-      getState: vi.fn(() => ({ propertyId: 'test-property-id' })),
-      setState: vi.fn(),
-      subscribe: vi.fn(),
-      destroy: vi.fn(),
-    };
-
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
-    vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
-
-    const { result } = renderHook(() => usePropertyIdContext((state) => state.propertyId), { wrapper });
-
-    expect(result.current).toBe('test-property-id');
-  });
-
-  it('should allow different selectors', () => {
+  it('should provide access to store state through selector', async () => {
     const mockStore = {
       getState: vi.fn(() => ({
         propertyId: 'test-property-id',
@@ -51,10 +35,30 @@ describe('usePropertyIdContext', () => {
       })),
       setState: vi.fn(),
       subscribe: vi.fn(),
-      destroy: vi.fn(),
+      getInitialState: vi.fn(),
     };
 
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
+    vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
+
+    const { result } = renderHook(() => usePropertyIdContext((state) => state.propertyId), { wrapper });
+
+    expect(result.current).toBe('test-property-id');
+  });
+
+  it('should allow different selectors', async () => {
+    const mockStore = {
+      getState: vi.fn(() => ({
+        propertyId: 'test-property-id',
+        setPropertyId: vi.fn(),
+        clearPropertyId: vi.fn(),
+      })),
+      setState: vi.fn(),
+      subscribe: vi.fn(),
+      getInitialState: vi.fn(),
+    };
+
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
     vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
 
     const { result: propertyIdResult } = renderHook(() => usePropertyIdContext((state) => state.propertyId), {
@@ -69,8 +73,8 @@ describe('usePropertyIdContext', () => {
     expect(typeof setPropertyIdResult.current).toBe('function');
   });
 
-  it('should create store only once per provider', () => {
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
+  it('should create store only once per provider', async () => {
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
     vi.mocked(createPropertyIdStore).mockClear();
 
     const TestComponent = () => {
@@ -89,10 +93,9 @@ describe('usePropertyIdContext', () => {
     expect(createPropertyIdStore).toHaveBeenCalledTimes(1);
   });
 
-  it('should handle complex state objects', () => {
+  it('should handle complex state objects', async () => {
     const mockState = {
       propertyId: 'complex-property-id',
-      metadata: { name: 'Test Property', status: 'active' },
       setPropertyId: vi.fn(),
       clearPropertyId: vi.fn(),
     };
@@ -101,24 +104,24 @@ describe('usePropertyIdContext', () => {
       getState: vi.fn(() => mockState),
       setState: vi.fn(),
       subscribe: vi.fn(),
-      destroy: vi.fn(),
+      getInitialState: vi.fn(),
     };
 
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
     vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
 
     const { result } = renderHook(
       () =>
         usePropertyIdContext((state) => ({
           id: state.propertyId,
-          meta: state.metadata,
+          setId: state.setPropertyId,
         })),
       { wrapper }
     );
 
     expect(result.current).toEqual({
       id: 'complex-property-id',
-      meta: { name: 'Test Property', status: 'active' },
+      setId: expect.any(Function),
     });
   });
 });
@@ -132,15 +135,15 @@ describe('usePropertyIdStore', () => {
     }).toThrow('usePropertyIdStore must be used within PropertyIdProvider');
   });
 
-  it('should return the store instance', () => {
+  it('should return the store instance', async () => {
     const mockStore = {
       getState: vi.fn(),
       setState: vi.fn(),
       subscribe: vi.fn(),
-      destroy: vi.fn(),
+      getInitialState: vi.fn(),
     };
 
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
     vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
 
     const { result } = renderHook(() => usePropertyIdStore(), { wrapper });
@@ -148,15 +151,15 @@ describe('usePropertyIdStore', () => {
     expect(result.current).toBe(mockStore);
   });
 
-  it('should provide access to store methods', () => {
+  it('should provide access to store methods', async () => {
     const mockStore = {
       getState: vi.fn(),
       setState: vi.fn(),
       subscribe: vi.fn(),
-      destroy: vi.fn(),
+      getInitialState: vi.fn(),
     };
 
-    const { createPropertyIdStore } = require('@/feature/properties/stores/usePropertyIdStore');
+    const { createPropertyIdStore } = await import('@/feature/properties/stores/usePropertyIdStore');
     vi.mocked(createPropertyIdStore).mockReturnValue(mockStore);
 
     const { result } = renderHook(() => usePropertyIdStore(), { wrapper });
@@ -164,6 +167,6 @@ describe('usePropertyIdStore', () => {
     expect(result.current.getState).toBe(mockStore.getState);
     expect(result.current.setState).toBe(mockStore.setState);
     expect(result.current.subscribe).toBe(mockStore.subscribe);
-    expect(result.current.destroy).toBe(mockStore.destroy);
+    expect(result.current.getInitialState).toBe(mockStore.getInitialState);
   });
 });
