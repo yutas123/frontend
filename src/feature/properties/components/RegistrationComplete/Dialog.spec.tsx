@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { RegistrationCompleteDialog } from './Dialog';
 
@@ -8,27 +9,45 @@ describe('RegistrationCompleteDialog', () => {
     const open = true;
 
     const { container } = render(
-      <RegistrationCompleteDialog open={open} onClose={mockMethod}></RegistrationCompleteDialog>
+      <RegistrationCompleteDialog open={open} onClose={mockMethod} propertyId={''}></RegistrationCompleteDialog>
     );
 
-    expect(container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"]')).toBeInTheDocument();
+    // expect(
+    //   container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"]') as HTMLElement
+    // ).toBeInTheDocument();
+
+    // await expect
+    //   .poll(
+    //     () => container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"].MuiDialog-root') as HTMLElement
+    //   )
+    //   .toBeInTheDocument();
+
+    await new Promise((resolve) => setTimeout(resolve, 350));
+
+    await vi.waitFor(() => {
+      expect(
+        container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"].MuiDialog-root') as HTMLElement
+      ).toBeInTheDocument();
+    });
   });
 
   it('open=falseの時にモーダルが表示されない', async () => {
     const open = false;
 
     const { container } = render(
-      <RegistrationCompleteDialog open={open} onClose={mockMethod}></RegistrationCompleteDialog>
+      <RegistrationCompleteDialog open={open} onClose={mockMethod} propertyId={''}></RegistrationCompleteDialog>
     );
 
-    expect(container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"]')).toBeNull();
+    expect(
+      container.querySelector('[data-id-spec="RegistrationComplete_PRP-01-03-A"].MuiDialog-root') as HTMLElement
+    ).toBeNull();
   });
 
   it('アップロードボタンをクリックで書類アップロードモーダルを開く', async () => {
     const open = true;
 
     const { container } = render(
-      <RegistrationCompleteDialog open={open} onClose={mockMethod}></RegistrationCompleteDialog>
+      <RegistrationCompleteDialog open={open} onClose={mockMethod} propertyId={''}></RegistrationCompleteDialog>
     );
 
     // 初期状態: ダイアログ表示
