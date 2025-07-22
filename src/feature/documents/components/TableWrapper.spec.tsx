@@ -4,7 +4,6 @@ describe('書類一覧テーブル-TableWrapper', () => {
   it('テーブル初期表示（ルートフォルダ）の API 呼び出しとローディング表示', async () => {
     // expected:
     //   1. 初回ロード時に search({ propertyId: 'ABC123', currentDirectory: '/' }) が呼ばれる
-    //   2. 再度クリックすると閉じる
   });
 
   it('API エラー時にエラーメッセージを表示', async () => {
