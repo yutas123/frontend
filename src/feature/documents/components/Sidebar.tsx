@@ -19,7 +19,6 @@ interface SideBarProps {
 export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
   const { documents, searchParams, search, isLoading, currentDirectory } = useDocuments();
 
-  // --- local filter state ---
   const [createdAtFrom, setCreatedAtFrom] = useState<Dayjs | null>(null);
   const [createdAtTo, setCreatedAtTo] = useState<Dayjs | null>(null);
   const [updatedAtFrom, setUpdatedAtFrom] = useState<Dayjs | null>(null);
@@ -28,19 +27,19 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
   const [otherItems, setOtherItems] = useState<string[]>([]);
   const [selectedBy, setSelectedBy] = useState<string[]>([]);
 
-  // When drawer opens, seed from store.searchParams
+  // 前回の絞り込み条件を取得
   useEffect(() => {
     if (!isOpen) return;
     setCreatedAtFrom(searchParams?.createdAtFrom ? dayjs(searchParams.createdAtFrom) : null);
-    +setCreatedAtTo(searchParams?.createdAtTo ? dayjs(searchParams.createdAtTo) : null);
-    +setUpdatedAtFrom(searchParams?.updatedAtFrom ? dayjs(searchParams.updatedAtFrom) : null);
-    +setUpdatedAtTo(searchParams?.updatedAtTo ? dayjs(searchParams.updatedAtTo) : null);
+    setCreatedAtTo(searchParams?.createdAtTo ? dayjs(searchParams.createdAtTo) : null);
+    setUpdatedAtFrom(searchParams?.updatedAtFrom ? dayjs(searchParams.updatedAtFrom) : null);
+    setUpdatedAtTo(searchParams?.updatedAtTo ? dayjs(searchParams.updatedAtTo) : null);
     setOtherItems(searchParams?.otherItems ?? []);
     setSelectedBy(searchParams?.updatedBy ?? []);
     setOtherInput('');
   }, [isOpen, searchParams]);
 
-  // Build unique updatedBy options from API data
+  // 更新者リスト
   const updateByOptions = useMemo(() => {
     const m = new Map<string, string>();
     documents.forEach((d) => {
@@ -49,17 +48,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
     return Array.from(m.entries()).map(([id, name]) => ({ id, name }));
   }, [documents]);
 
-  // handlers for “その他の項目”
-  // const handleOtherKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-  //   if (e.key === 'Enter' && otherInput.trim()) {
-  //     const v = otherInput.trim();
-  //     if (!otherItems.includes(v)) setOtherItems((p) => [...p, v]);
-  //     setOtherInput('');
-  //     e.preventDefault();
-  //   }
-  // };
-  // const handleDeleteOther = (val: string) => setOtherItems((p) => p.filter((x) => x !== val));
-
+  // その他の項目
   const handleAddOther = (keyword: string) => {
     const trimmed = keyword.trim();
     if (trimmed && !otherItems.includes(trimmed)) {
@@ -70,10 +59,10 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
     setOtherItems((prev) => prev.filter((x) => x !== keyword));
   };
 
-  // toggle each 更新者 checkbox
+  // 更新者のcheckbox操作
   const toggleBy = (id: string) => setSelectedBy((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
-  // “絞り込む”: assemble params, call search(), close drawer
+  // 絞り込む検索処理
   const handleSearch = () => {
     const params: SearchDocumentsQuery = {
       propertyId,
@@ -89,7 +78,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
     onToggle();
   };
 
-  // “クリア”: reset local inputs, re-search with defaults, close
+  // クリア処理
   const handleClear = () => {
     setCreatedAtFrom(null);
     setCreatedAtTo(null);
@@ -98,7 +87,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
     setOtherItems([]);
     setSelectedBy([]);
     setOtherInput('');
-    search({ propertyId, currentDirectory });
   };
 
   return (
@@ -125,23 +113,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
                 }}
               />
             </Stack>
-            // <Stack direction='row' spacing={2}>
-            //   <TextField
-            //     value={createdAtFrom}
-            //     onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtFrom(e.target.value)}
-            //     placeholder='YYYY-M-D'
-            //     size='small'
-            //     fullWidth
-            //   />
-            //   <Typography>〜</Typography>
-            //   <TextField
-            //     value={createdAtTo}
-            //     onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtTo(e.target.value)}
-            //     placeholder='YYYY-M-D'
-            //     size='small'
-            //     fullWidth
-            //   />
-            // </Stack>
           ),
         },
         {
@@ -162,23 +133,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
                 }}
               />
             </Stack>
-            // <Stack direction='row' spacing={2}>
-            //   <TextField
-            //     value={updatedAtFrom}
-            //     onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtFrom(e.target.value)}
-            //     placeholder='YYYY-M-D'
-            //     size='small'
-            //     fullWidth
-            //   />
-            //   <Typography>〜</Typography>
-            //   <TextField
-            //     value={updatedAtTo}
-            //     onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtTo(e.target.value)}
-            //     placeholder='YYYY-M-D'
-            //     size='small'
-            //     fullWidth
-            //   />
-            // </Stack>
           ),
         },
         {
