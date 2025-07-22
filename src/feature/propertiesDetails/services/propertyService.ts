@@ -94,3 +94,18 @@ export const createProperty = async (
 
   return response.data;
 };
+
+/**
+ * ユーザー一覧取得サービス
+ * @returns ユーザーのIDと名前のマッピング配列
+ */
+export const getUserIdNameMappings = async () => {
+  const response = await (client as any).GET('/api/v1/users/id-name-mappings', {
+  });
+
+  if (response.error) {
+    throw new Error('ユーザー一覧の取得に失敗しました');
+  }
+
+  return response.data;
+};

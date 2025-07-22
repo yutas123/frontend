@@ -1,11 +1,12 @@
 'use client';
 
 import { inputBaseClasses, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import type { PropertyDetailsResponse } from '@/feature/propertiesDetails/types/details';
 import ReadOnly from '@/shared/ui/ReadOnly';
 import SidePeak from '@/shared/ui/SidePeak';
+import { useUserIdNameMappings } from '../hooks/useUserIdNameMappings';
 
 interface Option {
   value: string;
@@ -65,10 +66,9 @@ const mapApiDataToFormData = (apiData: PropertyDetailsResponse | null): FormData
       lastUpdated: new Date().toISOString(),
     };
   }
-
   return {
     propertyName: apiData.name || '',
-    projectName: '', // API にプロジェクト名フィールドがないため空文字
+    projectName: '',
     owner: apiData.assignedTo || '',
     remarks: apiData.note || '',
     source: apiData.acquisitionRoute || '',
@@ -103,10 +103,11 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
   onCancelEdit,
   propertyId,
 }) => {
-  const { propertyDetails, isLoading, update } = usePropertyDetails(propertyId);
+  const { propertyDetails, update } = usePropertyDetails(propertyId);
   const [formData, setFormData] = React.useState<FormDataType>(mapApiDataToFormData(propertyDetails));
   const [propertyNameError, setPropertyNameError] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
+  const { userOptions: ownerOptions, isLoading: isUserLoading } = useUserIdNameMappings();
   const isEdit = mode === 'edit';
 
   React.useEffect(() => {
@@ -125,16 +126,13 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
       setPropertyNameError(true);
       return;
     }
-
     setIsSaving(true);
     try {
       const updateData = mapFormDataToApiData({
         ...formData,
         lastUpdated: new Date().toISOString(),
       });
-
       await update(updateData, '基本情報');
-
       onCancelEdit();
     } catch (error) {
       console.error('保存に失敗しました:', error);
@@ -153,8 +151,14 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     { id: 'remarks', label: '備考' },
   ] as const;
 
-  const getLabel = (type: keyof typeof optionsMap, value: string) => {
-    return optionsMap[type].find((o) => o.value === value)?.label || '';
+  const getSelectOptions = (fieldId: string): Option[] => {
+    if (fieldId === 'owner') return ownerOptions;
+    return optionsMap[fieldId as keyof typeof optionsMap];
+  };
+
+  const getLabel = (type: string, value: string): string => {
+    const options = type === 'owner' ? ownerOptions : optionsMap[type as keyof typeof optionsMap];
+    return options.find((o) => o.value === value)?.label || '';
   };
 
   return (
@@ -177,16 +181,16 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
                   {field.id === 'propertyName' && <span style={{ color: 'red' }}>✴︎</span>}
                   {field.label}
                 </Typography>
-                {field.id === 'source' || field.id === 'status' || field.id === 'dropReason' ? (
+                {field.id === 'owner' || field.id === 'source' || field.id === 'status' || field.id === 'dropReason' ? (
                   <Select
                     size='small'
                     fullWidth
                     value={formData[field.id]}
                     onChange={(e) => handleChange(field.id, e.target.value)}
-                    disabled={isSaving}
+                    disabled={isSaving || (field.id === 'owner' && isUserLoading)}
                   >
                     <MenuItem value=''>未選択</MenuItem>
-                    {optionsMap[field.id].map((opt) => (
+                    {getSelectOptions(field.id).map((opt) => (
                       <MenuItem key={opt.value} value={opt.value}>
                         {opt.label}
                       </MenuItem>
@@ -215,7 +219,7 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
               <ReadOnly
                 label={`${field.id === 'propertyName' ? '✴︎' : ''}${field.label}`}
                 value={
-                  field.id === 'source' || field.id === 'status' || field.id === 'dropReason'
+                  field.id === 'owner' || field.id === 'source' || field.id === 'status' || field.id === 'dropReason'
                     ? getLabel(field.id, formData[field.id] as string)
                     : formData[field.id] || '—'
                 }
