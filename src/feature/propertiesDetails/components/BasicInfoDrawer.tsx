@@ -1,19 +1,12 @@
 'use client';
 
-import {
-  inputBaseClasses,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
-import React from 'react';
+import { inputBaseClasses, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import React, { useEffect } from 'react';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import type { PropertyDetailsResponse } from '@/feature/propertiesDetails/types/details';
 import ReadOnly from '@/shared/ui/ReadOnly';
 import SidePeak from '@/shared/ui/SidePeak';
-import { getUserIdNameMappings } from '../services';
+import { useUserIdNameMappings } from '../hooks/useUserIdNameMappings';
 
 interface Option {
   value: string;
@@ -73,7 +66,6 @@ const mapApiDataToFormData = (apiData: PropertyDetailsResponse | null): FormData
       lastUpdated: new Date().toISOString(),
     };
   }
-
   return {
     propertyName: apiData.name || '',
     projectName: '',
@@ -109,30 +101,12 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
   const [formData, setFormData] = React.useState<FormDataType>(mapApiDataToFormData(propertyDetails));
   const [propertyNameError, setPropertyNameError] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
-  const [ownerOptions, setOwnerOptions] = React.useState<Option[]>([]);
-
+  const { userOptions: ownerOptions, isLoading: isUserLoading } = useUserIdNameMappings();
   const isEdit = mode === 'edit';
 
   React.useEffect(() => {
     setFormData(mapApiDataToFormData(propertyDetails));
   }, [propertyDetails]);
-
-  React.useEffect(() => {
-    const fetchOwners = async () => {
-      try {
-        const users = await getUserIdNameMappings();
-        const options = users.map((user: { id: string; name: string }) => ({
-          value: user.id,
-          label: user.name,
-        }));
-        setOwnerOptions(options);
-      } catch (error) {
-        console.error('ユーザー一覧の取得に失敗しました:', error);
-      }
-    };
-
-    fetchOwners();
-  }, []);
 
   const handleChange = (field: keyof FormDataType, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -146,14 +120,12 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
       setPropertyNameError(true);
       return;
     }
-
     setIsSaving(true);
     try {
       const updateData = mapFormDataToApiData({
         ...formData,
         lastUpdated: new Date().toISOString(),
       });
-
       await update(updateData, '基本情報');
       onCancelEdit();
     } catch (error) {
@@ -223,7 +195,7 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
                     fullWidth
                     value={formData[field.id]}
                     onChange={(e) => handleChange(field.id, e.target.value)}
-                    disabled={isSaving}
+                    disabled={isSaving || (field.id === 'owner' && isUserLoading)}
                   >
                     <MenuItem value=''>未選択</MenuItem>
                     {getSelectOptions(field.id).map((opt) => (
