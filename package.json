@@ -23,9 +23,9 @@
     "lint:fix": "bunx --bun biome check --write",
     "format": "bunx --bun biome format",
     "format:fix": "bunx --bun biome format --write",
-    "test": "vitest",
-    "test:storybook": "vitest --project=storybook",
-    "test:component": "vitest --project=component"
+    "test": "bunx --bun vitest",
+    "test:storybook": "bunx --bun vitest --project=storybook",
+    "test:component": "bunx --bun vitest --project=component"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.27.0",
