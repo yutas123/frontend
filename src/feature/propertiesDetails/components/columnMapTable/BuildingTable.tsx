@@ -4,6 +4,7 @@ import { Box } from '@mui/system';
 import type { GridColDef } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
+import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import ReferenceButton from '@/shared/ui/ReferenceButton';
 import type { LandDetailsResponse } from '../../types/details';
 import { buildingDummy } from '../dummy/building';
@@ -14,6 +15,7 @@ interface BuildingTableProps {
 }
 
 export const BuildingTable = ({ propertyId }: BuildingTableProps) => {
+  const router = useRouter();
   const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
 
   if (isLoading) {
@@ -27,8 +29,6 @@ export const BuildingTable = ({ propertyId }: BuildingTableProps) => {
   // TODO: 実際の建物データを使用してテーブルを実装
   // propertyDetails には API から取得したデータが含まれています
   console.log('Building data:', propertyDetails);
-
-  const router = useRouter();
 
   const handleReferenceClick = (path: string) => {
     router.push(path);
