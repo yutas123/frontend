@@ -13,6 +13,7 @@ import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
 import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
 import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
+import { usePropertyId } from '@/feature/properties';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
 
 interface TableProps {
@@ -29,6 +30,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
   //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
+  const { propertyId } = usePropertyId();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
@@ -150,7 +152,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
           書類解析を始めましょう！
         </Typography>
         <DocumentUploadDialogProvider>
-          <DocumentUploadButton variant='contained' sx={{ mt: 2 }}>
+          <DocumentUploadButton propertyId={propertyId} variant='contained' sx={{ mt: 2 }}>
             アップロード
           </DocumentUploadButton>
         </DocumentUploadDialogProvider>

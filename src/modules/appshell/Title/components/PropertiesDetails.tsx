@@ -83,7 +83,7 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
     <Search expand={true} isExpanded={false} key='right-0' color='white' onSearch={handleSearch} />,
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
       <DocumentUploadDialogProvider>
-        <DocumentUploadButton variant='contained' disabled={!propertyId}>
+        <DocumentUploadButton variant='contained' disabled={!propertyId} propertyId={propertyId}>
           書類アップロード
         </DocumentUploadButton>
       </DocumentUploadDialogProvider>
