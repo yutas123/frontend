@@ -407,10 +407,40 @@ const ApiPracticeComponent: React.FC = () => {
   // 📅 2025年の物件を絞り込み練習
   const practice2025Search = async () => {
     console.log('\n📅 特別練習: 2025年の物件を探す');
-    
+
     try {
       // 2025年1月1日から2025年12月31日までの物件
-      const response = await fetch('http://127.0.0.1:4010/api/v1/qs/searchProperties?evaluationStartFrom=2025-01-01T00:00:00.000Z&evaluationStartTo=2025-12-31T00:00:00.000Z', {
+      const response = await fetch(
+        'http://127.0.0.1:4010/api/v1/qs/searchProperties?evaluationStartFrom=2025-01-01T00:00:00.000Z&evaluationStartTo=2025-12-31T00:00:00.000Z',
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-tenant-id': 'mock-tenant-123',
+            'x-user-id': 'mock-user-456',
+            'x-actor-type': 'user',
+            'x-actor-oid': 'mock-actor-789',
+          },
+        }
+      );
+
+      const data = await response.json();
+      console.log('🎊 2025年の物件:', data);
+      console.log('🎊 2025年の件数:', data.items?.length || 0);
+      console.log('💡 既にバックエンドで日付絞り込み機能が提供されています！');
+    } catch (error) {
+      console.error('❌ エラーが発生:', error);
+    }
+  };
+
+  // 🔍 物件詳細取得練習
+  const practiceGetPropertyDetail = async () => {
+    console.log('\n🏠 物件詳細取得練習');
+
+    try {
+      // まず物件一覧を取得してIDを取得
+      console.log('📋 1. 物件一覧から最初の物件IDを取得...');
+      const listResponse = await fetch('http://127.0.0.1:4010/api/v1/qs/searchProperties', {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -418,14 +448,119 @@ const ApiPracticeComponent: React.FC = () => {
           'x-user-id': 'mock-user-456',
           'x-actor-type': 'user',
           'x-actor-oid': 'mock-actor-789',
-        }
+        },
       });
-      
-      const data = await response.json();
-      console.log('🎊 2025年の物件:', data);
-      console.log('🎊 2025年の件数:', data.items?.length || 0);
-      console.log('💡 既にバックエンドで日付絞り込み機能が提供されています！');
-      
+
+      const listData = await listResponse.json();
+
+      if (listData.items && listData.items.length > 0) {
+        const firstPropertyId = listData.items[0].propertyId;
+        console.log('✅ 最初の物件ID:', firstPropertyId);
+
+        // 2. 物件詳細を取得
+        console.log('🔍 2. 物件詳細を取得...');
+        const detailResponse = await fetch(`http://127.0.0.1:4010/api/v1/properties/${firstPropertyId}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-tenant-id': 'mock-tenant-123',
+            'x-user-id': 'mock-user-456',
+            'x-actor-type': 'user',
+            'x-actor-oid': 'mock-actor-789',
+          },
+        });
+
+        console.log('📡 詳細取得レスポンス情報:');
+        console.log('- ステータス:', detailResponse.status);
+        console.log('- URL:', detailResponse.url);
+
+        if (detailResponse.status === 200) {
+          const detailData = await detailResponse.json();
+          console.log('🏠 物件詳細データ:', detailData);
+          console.log('🎯 pathパラメータ {id} の使い方を確認！');
+          console.log(`💡 URL: /api/v1/properties/{id} → /api/v1/properties/${firstPropertyId}`);
+        } else if (detailResponse.status === 404) {
+          console.log('❌ 404: 物件が見つかりません');
+        } else {
+          console.log('❌ 予期しないエラー:', detailResponse.status);
+        }
+      } else {
+        console.log('❌ 物件一覧が空でした');
+      }
+    } catch (error) {
+      console.error('❌ エラーが発生:', error);
+    }
+  };
+
+  // ✏️ 物件更新練習
+  const practiceUpdateProperty = async () => {
+    console.log('\n✏️ 物件更新練習（PATCH）');
+
+    try {
+      // 1. 物件一覧から最初の物件IDを取得
+      console.log('📋 1. 更新対象の物件IDを取得...');
+      const listResponse = await fetch('http://127.0.0.1:4010/api/v1/qs/searchProperties', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-tenant-id': 'mock-tenant-123',
+          'x-user-id': 'mock-user-456',
+          'x-actor-type': 'user',
+          'x-actor-oid': 'mock-actor-789',
+        },
+      });
+
+      const listData = await listResponse.json();
+
+      if (listData.items && listData.items.length > 0) {
+        const firstPropertyId = listData.items[0].propertyId;
+        const currentName = listData.items[0].propertyName;
+        console.log('✅ 更新対象物件ID:', firstPropertyId);
+        console.log('📝 現在の物件名:', currentName);
+
+        // 2. 物件情報を更新
+        const updateData = {
+          name: `${currentName} - 更新されました`,
+          status: 'HOLDING',
+          assignedTo: 'mock-user-456',
+        };
+
+        console.log('🔄 2. 物件情報を更新...');
+        console.log('📤 送信データ:', updateData);
+
+        const updateResponse = await fetch(`http://127.0.0.1:4010/api/v1/properties/${firstPropertyId}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-tenant-id': 'mock-tenant-123',
+            'x-user-id': 'mock-user-456',
+            'x-actor-type': 'user',
+            'x-actor-oid': 'mock-actor-789',
+          },
+          body: JSON.stringify(updateData),
+        });
+
+        console.log('📡 更新レスポンス情報:');
+        console.log('- ステータス:', updateResponse.status);
+        console.log('- URL:', updateResponse.url);
+        console.log('- メソッド: PATCH');
+
+        if (updateResponse.status === 200) {
+          const updatedData = await updateResponse.json();
+          console.log('✅ 更新成功！');
+          console.log('🏠 更新後データ:', updatedData);
+          console.log('🎭 モックサーバーが「更新されたフリ」をしています！');
+          console.log('💡 実際のサーバーなら、データベースが更新されます');
+        } else if (updateResponse.status === 404) {
+          console.log('❌ 404: 更新対象の物件が見つかりません');
+        } else if (updateResponse.status === 400) {
+          console.log('❌ 400: 送信データが不正です');
+        } else {
+          console.log('❌ 予期しないエラー:', updateResponse.status);
+        }
+      } else {
+        console.log('❌ 更新対象の物件が見つかりませんでした');
+      }
     } catch (error) {
       console.error('❌ エラーが発生:', error);
     }
@@ -442,6 +577,8 @@ const ApiPracticeComponent: React.FC = () => {
     await queryParameterPractice4();
     await compareAllQueries();
     await practice2025Search();
+    await practiceGetPropertyDetail();
+    await practiceUpdateProperty();
 
     console.log('\n🎉 クエリパラメータ練習完了！');
   };
@@ -566,6 +703,24 @@ const ApiPracticeComponent: React.FC = () => {
 
         <Button variant='contained' onClick={practice2025Search} sx={{ justifyContent: 'flex-start' }} color='warning'>
           📅 特別: 2025年の物件を探す
+        </Button>
+
+        <Button
+          variant='contained'
+          onClick={practiceGetPropertyDetail}
+          sx={{ justifyContent: 'flex-start' }}
+          color='secondary'
+        >
+          🏠 物件詳細取得（pathパラメータ）
+        </Button>
+
+        <Button
+          variant='contained'
+          onClick={practiceUpdateProperty}
+          sx={{ justifyContent: 'flex-start' }}
+          color='error'
+        >
+          ✏️ 物件更新（PATCH）
         </Button>
 
         <Button
