@@ -379,43 +379,6 @@ paths:
       summary: フォルダリネーム
       tags:
         - 書類
-  /api/v1/documents:
-    post:
-      description: 書類アップロードURLを発行します。物件IDとファイル名を指定します。
-      operationId: DocumentController_publishDocumentUploadUrl
-      parameters:
-        - name: x-actor-type
-          in: header
-          description: Actorのタイプ（user / staff / batch）
-          required: false
-          schema:
-            type: string
-            enum:
-              - user
-              - staff
-              - batch
-        - name: x-actor-oid
-          in: header
-          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
-          required: false
-          schema:
-            type: string
-      responses:
-        '200':
-          description: 書類アップロードURLが発行されました。
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PublishDocumentUploadUrlResponse'
-        '400':
-          description: バリデーションエラー
-        '500':
-          description: サーバーエラー
-      security:
-        - tenant-id: []
-      summary: 書類アップロードURL発行
-      tags:
-        - 書類
   /api/v1/qs/searchProperties:
     get:
       description: 指定された条件で物件を検索します。
@@ -699,6 +662,40 @@ paths:
       summary: 書類検索
       tags:
         - クエリ
+  /api/v1/users:
+    get:
+      description: ユーザー一覧を取得します(削除済みユーザーは除外)
+      operationId: UserController_searchUsers
+      parameters: []
+      responses:
+        '200':
+          description: ユーザー一覧
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchUsersResponse'
+        '500':
+          description: サーバーエラー
+      summary: ユーザー一覧取得
+      tags:
+        - ユーザー
+  /api/v1/users/id-name-mappings:
+    get:
+      description: ユーザーIDと名称の一覧を取得します(削除済みユーザーは除外)
+      operationId: UserController_getUserIdAndNameMapping
+      parameters: []
+      responses:
+        '200':
+          description: ユーザーIDと名称の一覧
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUserIdAndNameMappingResponse'
+        '500':
+          description: サーバーエラー
+      summary: ユーザーIDと名称の一覧取得
+      tags:
+        - ユーザー
 info:
   title: Real Estate API
   description: 不動産検索API - マルチテナント対応
@@ -1362,15 +1359,6 @@ components:
         - propertyId
         - currentPath
         - folderName
-    PublishDocumentUploadUrlResponse:
-      type: object
-      properties:
-        uploadUrl:
-          type: string
-          description: 書類アップロードURL
-          example: https://account-name.dfs.core.windows.net/my-filesystem/sas-token
-      required:
-        - uploadUrl
     PropertySummaryResponse:
       type: object
       properties:
@@ -1490,6 +1478,20 @@ components:
           example: 123e4567-e89b-12d3-a456-426614174000
       required:
         - propertyId
+    PublishDocumentUploadUrlResponse:
+      type: object
+      properties:
+        uploadUrl:
+          type: string
+          description: 書類アップロードURL
+          example: https://account-name.dfs.core.windows.net/container-name
+        sas:
+          type: string
+          description: SASトークン
+          example: sp=racwd&st=2023-01-01T00:00:00Z&se=2023-01-02T00:00:00Z&spr=https&sv=2020-08-04&sr=c&sig=signature
+      required:
+        - uploadUrl
+        - sas
     DocumentItem:
       type: object
       properties:
@@ -1547,5 +1549,115 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DocumentItem'
+      required:
+        - data
+    SearchUserItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ユーザーID
+          example: e9a8e142-27f7-4f52-b2bd-33f2e54d1c15
+        name:
+          type: string
+          description: ユーザー名
+          example: 山田太郎
+        email:
+          type: string
+          description: メールアドレス
+          example: yamada@example.com
+        externalOid:
+          type: string
+          description: 外部ID
+          example: external-oid-123
+        version:
+          type: number
+          description: バージョン
+          example: 1
+        createdAt:
+          format: date-time
+          type: string
+          description: 登録日時
+          example: '2024-01-01T09:00:00.000Z'
+        createdBy:
+          type: string
+          description: 更新者のユーザーID
+          example: user123
+        createdByName:
+          type: string
+          description: 更新者の名前
+          example: 田中太郎
+        updatedAt:
+          format: date-time
+          type: string
+          description: 最終更新日時
+          example: '2024-01-15T10:30:00.000Z'
+        updatedBy:
+          type: string
+          description: 更新者のユーザーID
+          example: user123
+        updatedByName:
+          type: string
+          description: 更新者の名前
+          example: 田中太郎
+        deletedAt:
+          format: date-time
+          type: string
+          description: 削除日時
+          example: '2024-01-15T10:30:00.000Z'
+        deletedBy:
+          type: string
+          description: 削除者のユーザーID
+          example: user123
+        deletedByName:
+          type: string
+          description: 削除者の名前
+          example: 田中太郎
+      required:
+        - id
+        - name
+        - email
+        - version
+        - createdAt
+        - createdBy
+        - createdByName
+        - updatedAt
+        - updatedBy
+        - updatedByName
+        - deletedAt
+        - deletedBy
+        - deletedByName
+    SearchUsersResponse:
+      type: object
+      properties:
+        data:
+          description: ユーザー一覧
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchUserItem'
+      required:
+        - data
+    GetUserIdAndNameMappingItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ユーザーID
+          example: e9a8e142-27f7-4f52-b2bd-33f2e54d1c15
+        name:
+          type: string
+          description: ユーザー名
+          example: 山田太郎
+      required:
+        - id
+        - name
+    GetUserIdAndNameMappingResponse:
+      type: object
+      properties:
+        data:
+          description: IDと名称のマッピング一覧
+          type: array
+          items:
+            $ref: '#/components/schemas/GetUserIdAndNameMappingItem'
       required:
         - data

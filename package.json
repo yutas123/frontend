@@ -14,7 +14,6 @@
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook build",
     "chromatic": "bunx chromatic --project-token=chpt_592f2720a6f40d8",
     "mock:api": "prism mock src/shared/libs/api/openapi.yaml --port 4010",
-    "mock:data": "bun run scripts/mock-server.ts",
     "generate:data": "bun run scripts/generate-data.ts",
     "generate:data:force": "bun run scripts/generate-data.ts --force",
     "generate:api": "openapi-typescript src/shared/libs/api/openapi.yaml -o src/shared/libs/api/types/schema.ts",
