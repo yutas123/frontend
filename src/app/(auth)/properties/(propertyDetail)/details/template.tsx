@@ -1,12 +1,12 @@
 'use client';
 
-import { Box, Container, Divider } from '@mui/material';
+import { Box, Divider, Stack } from '@mui/material';
 import type React from 'react';
 import SideNaviList from '@/feature/propertiesDetails/components/sideNaviList';
 
 const Template = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Container sx={{ display: 'flex', flexDirection: 'row', gap: 2 }}>
+    <Stack direction='row' spacing={2}>
       <SideNaviList />
       <Divider orientation='vertical' flexItem sx={{ borderColor: 'divider' }} />
       <Box
@@ -17,7 +17,7 @@ const Template = ({ children }: { children: React.ReactNode }) => {
       >
         {children}
       </Box>
-    </Container>
+    </Stack>
   );
 };
 

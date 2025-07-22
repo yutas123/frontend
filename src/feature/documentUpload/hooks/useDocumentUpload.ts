@@ -22,6 +22,8 @@ export const useDocumentUpload = (
 
     const isValid = await trigger('fileWithPath');
 
+    console.log(files);
+
     if (!isValid) {
       const { error } = getFieldState('fileWithPath', formState);
       alert(error?.message ?? '不明なエラーです');
@@ -47,16 +49,20 @@ export const useDocumentUpload = (
     try {
       await Promise.all(
         fileList.map(async (file, index) => {
-          const sasUrl = await documentUploadService.getUploadUrl(propertyId);
-          await documentUploadService.uploadFiles(sasUrl, file, (percent) => {
-            setFileList((prev) => {
-              prev[index].progress = percent;
-              if (prev[index].progress === 100) {
-                prev[index].hasUploaded = true;
-              }
-              return prev;
+          const sas = await documentUploadService.getUploadUrl(propertyId);
+          if (sas) {
+            await documentUploadService.uploadFiles(sas, file, (percent) => {
+              setFileList((prev) => {
+                const newFileList = [...prev];
+                newFileList[index] = {
+                  ...newFileList[index],
+                  progress: percent,
+                  hasUploaded: percent === 100,
+                };
+                return newFileList;
+              });
             });
-          });
+          }
         })
       );
     } catch (error) {

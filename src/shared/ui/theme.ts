@@ -1,7 +1,7 @@
 'use client';
 
 import '@mui/material/styles';
-import { buttonBaseClasses, svgIconClasses, tableCellClasses } from '@mui/material';
+import { buttonBaseClasses, paginationItemClasses, svgIconClasses, tableCellClasses } from '@mui/material';
 import { linkClasses } from '@mui/material/Link';
 import { alpha, createTheme, type ThemeOptions } from '@mui/material/styles';
 import { typographyClasses } from '@mui/material/Typography';
@@ -104,6 +104,7 @@ declare module '@mui/material/styles' {
     title_l_regular: React.CSSProperties;
     title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
+    input_label: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     body_sm_regular: React.CSSProperties;
@@ -117,6 +118,7 @@ declare module '@mui/material/styles' {
     title_l_regular: React.CSSProperties;
     title_l_bold: React.CSSProperties;
     caption: React.CSSProperties;
+    input_label: React.CSSProperties;
   }
   interface BreakpointOverrides {
     max: true;
@@ -136,6 +138,7 @@ declare module '@mui/material/Typography' {
     title_l_regular: true;
     title_l_bold: true;
     caption: true;
+    input_label: true;
   }
 }
 
@@ -207,6 +210,7 @@ export const themeObject: ThemeOptions = {
     borderRadius: 6,
   },
   typography: {
+    fontFamily: 'var(--font-noto-sans-jp)',
     body_sm_regular: {
       fontSize: '0.875rem',
       fontWeight: 400,
@@ -272,6 +276,11 @@ export const themeObject: ThemeOptions = {
       fontWeight: 400,
       lineHeight: '1.66',
       letterSpacing: '0.04px',
+    },
+    input_label: {
+      fontSize: '10px',
+      fontWeight: 500,
+      lineHeight: '14px',
     },
   },
   breakpoints: {
@@ -367,6 +376,26 @@ export const themeObject: ThemeOptions = {
         }),
         separator: ({ theme }) => ({
           color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[500] : '#FFFFFF',
+        }),
+      },
+    },
+    MuiPagination: {
+      styleOverrides: {
+        root: ({ theme, ownerState }) => ({
+          ...(ownerState.color === 'secondary' &&
+            ownerState.shape === 'rounded' && {
+              [`& .${paginationItemClasses.root}`]: {
+                color: theme.palette.text.primary,
+                // backgroundColor: theme.palette.secondaryBlueGray[200],
+              },
+              [`& .${paginationItemClasses.root}.${paginationItemClasses.selected}`]: {
+                backgroundColor: `${theme.palette.secondaryBlueGray[200]}`,
+                color: theme.palette.text.primary,
+                '&:hover': {
+                  backgroundColor: `${theme.palette.secondaryBlueGray[300]}`,
+                },
+              },
+            }),
         }),
       },
     },

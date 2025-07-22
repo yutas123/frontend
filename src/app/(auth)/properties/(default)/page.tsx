@@ -1,6 +1,5 @@
 'use client';
 
-import { Container } from '@mui/material';
 import { useState } from 'react';
 import { PropertiesTable } from '@/feature/properties/components';
 import { SideBar } from '@/feature/properties/components/Properties/SideBar';
@@ -15,16 +14,23 @@ import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 export default function PropertiessPage() {
   const [open, setOpen] = useState(false);
   const toggleDrawer = () => setOpen(!open);
-  const { data: searchResponse, isLoading, refetch } = useProperties();
+
+  const { data: searchResponse, isLoading, query, updateQuery } = useProperties();
 
   return (
     <NarrowDownLayout
-      sidebar={<SideBar isOpen={open} onToggle={toggleDrawer} onSearch={refetch} isLoading={isLoading} />}
+      sidebar={
+        <SideBar
+          isOpen={open}
+          onToggle={toggleDrawer}
+          onSearch={updateQuery}
+          isLoading={isLoading}
+          currentQuery={query}
+        />
+      }
       isOpen={open}
     >
-      <Container>
-        <PropertiesTable properties={searchResponse} isLoading={isLoading} />
-      </Container>
+      <PropertiesTable properties={searchResponse} isLoading={isLoading} />
     </NarrowDownLayout>
   );
 }

@@ -12,6 +12,7 @@ import { SelectedFileList } from './List';
 import { SelectFile } from './SelectFile';
 
 interface DocumentUploadDialogProps {
+  // open: boolean;
   onClose: () => void;
   propertyId: string;
 }

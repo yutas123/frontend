@@ -1,10 +1,13 @@
 'use client';
 
-import { MoreHoriz } from '@mui/icons-material';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
-import { DocumentUploadDialog } from '@/feature/documentUpload';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
+import { usePropertyId } from '@/feature/properties';
+import { BasicInfoDrawer } from '@/feature/propertiesDetails/components/BasicInfoDrawer';
+import TitleMenu from '@/feature/propertiesDetails/components/TitleMenu';
 import { Search } from '@/shared/ui/Search';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
 import { Title } from '@/shared/ui/Title';
@@ -14,21 +17,15 @@ type PropertiesDetailsProps = {};
 const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
+  const { propertyId } = usePropertyId();
 
-  const [isOpenUploadDialog, setIsOpenUploadDialog] = useState<boolean>(false);
-  const onCloseUploadDialog = () => {
-    setIsOpenUploadDialog(false);
-  };
-  const onClickUploadButton = () => {
-    setIsOpenUploadDialog(true);
-  };
-  const mockData = {
-    propertyId: '11111111-1111-1111-1111-111111111111',
-  };
+  const [isOpenBasicInfoDrawer, setIsOpenBasicInfoDrawer] = useState(false);
+  const [basicInfoMode, setBasicInfoMode] = useState<'view' | 'edit' | null>('view');
 
   const handleSearch = (value: string) => {
     router.push(`/properties/search?q=${value}`);
   };
+
   const getPageTitle = () => {
     switch (segment) {
       case 'summary':
@@ -64,29 +61,39 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
         {getPageTitle()}
       </Typography>
       <Button
-        sx={{
-          pointerEvents: 'none',
+        onClick={() => {
+          setBasicInfoMode('view');
+          setIsOpenBasicInfoDrawer(true);
         }}
       >
         基本情報
       </Button>
-      {isOpenUploadDialog && <DocumentUploadDialog onClose={onCloseUploadDialog} propertyId={mockData.propertyId} />}
+      <BasicInfoDrawer
+        open={isOpenBasicInfoDrawer}
+        mode={basicInfoMode}
+        propertyId={propertyId || ''} // 空文字列をフォールバックとして使用
+        onClose={() => setIsOpenBasicInfoDrawer(false)}
+        onEdit={() => setBasicInfoMode('edit')}
+        onCancelEdit={() => setBasicInfoMode('view')}
+      />
     </Box>,
   ];
+
   const rightSlot = [
     <Search expand={true} isExpanded={false} key='right-0' color='white' onSearch={handleSearch} />,
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
-      <Button variant='contained' onClick={onClickUploadButton}>
-        書類アップロード
-      </Button>
+      <DocumentUploadDialogProvider>
+        <DocumentUploadButton variant='contained' disabled={!propertyId}>
+          書類アップロード
+        </DocumentUploadButton>
+      </DocumentUploadDialogProvider>
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
-      <IconButton>
-        <MoreHoriz />
-      </IconButton>
+      <TitleMenu />
     </Box>,
   ];
-  return <Title leftSlot={leftSlot} rightSlot={rightSlot} />;
+
+  return <Title leftSlot={leftSlot} rightSlot={rightSlot} component='nav' />;
 };
 
 export default PropertiesDetailsTitle;

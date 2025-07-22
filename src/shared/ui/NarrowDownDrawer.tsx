@@ -1,7 +1,9 @@
 'use client';
 
-import { Drawer, drawerClasses, Stack, type SxProps, type Theme, Typography } from '@mui/material';
+import { Box, Drawer, drawerClasses, Stack, type SxProps, svgIconClasses, type Theme, Typography } from '@mui/material';
+import { pickersInputBaseClasses, pickersSectionListClasses } from '@mui/x-date-pickers';
 import NarrowDown from './NarrowDown';
+import { theme } from './theme';
 
 export interface NarrowDownItem {
   label: string;
@@ -20,7 +22,7 @@ export interface NarrowDownDrawerProps {
 }
 
 const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
-  const { open, onToggle, title, items, sx, actions, drawerHeight = 92, drawerWidth = 240 } = props;
+  const { open, onToggle, title, items, sx, actions, drawerHeight = 92, drawerWidth = 297 } = props;
   return (
     <Drawer
       sx={{
@@ -33,6 +35,22 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
           top: drawerHeight,
           backgroundColor: (theme) => theme.palette.secondaryBlueGray['800'],
         },
+        // [`& .${svgIconClasses.root}`]: {
+        //   fill: theme.palette.common.white,
+        // },
+        [`& .${pickersInputBaseClasses.root}`]: {
+          backgroundColor: theme.palette.blueGrey[50],
+          fontSize: theme.typography.body_sm_regular,
+          [`& .${svgIconClasses.root}`]: {
+            // display: 'none',
+            fill: theme.palette.primary.main,
+            fontSize: '1rem',
+          },
+        },
+        [`& .${pickersSectionListClasses.root}`]: {
+          py: 1,
+          px: 0,
+        },
         ...sx,
       }}
       variant='persistent'
@@ -44,7 +62,7 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
         onClick={onToggle}
         sx={{ position: 'absolute', top: 0, right: '-40px', visibility: 'visible' }}
       />
-      <Stack p={3} sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'secondaryBlueGray.800' }}>
+      <Stack px={3} pt={2} pb={2} sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'secondaryBlueGray.800' }}>
         <Typography variant='body_sm_bold' color='secondaryBlueGray.300'>
           {title}
         </Typography>
@@ -52,17 +70,19 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
       <Stack
         direction='column'
         justifyContent='start'
-        p={3}
+        px={3}
+        pt={1}
+        pb={3}
         gap={3}
         sx={{ flexGrow: 1, overflow: 'auto', maxHeight: `calc(100vh - ${drawerHeight}px)` }}
       >
         {items?.map((item, index) => {
           return (
-            <Stack key={`${item.label}-${index}`} direction='column' justifyContent='start' gap={3}>
+            <Stack key={`${item.label}-${index}`} direction='column' justifyContent='start' gap={0.875}>
               <Typography variant='body_sm_regular' color='secondaryBlueGray.300'>
                 {item.label}
               </Typography>
-              {item.children}
+              <Box sx={{ fontSize: (theme) => theme.typography.body_md_regular }}>{item.children}</Box>
             </Stack>
           );
         })}

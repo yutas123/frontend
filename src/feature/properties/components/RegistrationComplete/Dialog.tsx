@@ -2,26 +2,21 @@
 
 import { Button, Dialog, DialogActions, DialogContent, Stack, Typography } from '@mui/material';
 import type React from 'react';
-import { useState } from 'react';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
 
 interface RegistrationCompleteDialogProps {
   open: boolean;
-  propertyId: string;
+  onClose: () => void;
 }
 
-export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, propertyId }) => {
-  const [isCompleteDialogOpen, setIsCompleteDialogOpen] = useState<boolean>(open);
-  const [_isUploadDialogOpen, setIsUploadDialogOpen] = useState<boolean>(false);
-  const onClose = () => {
-    setIsCompleteDialogOpen(false);
-  };
+export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, onClose }) => {
   const onNext = () => {
-    // TODO: 書類アップロードダイアログを開く
-    setIsUploadDialogOpen(true);
+    onClose();
   };
 
   return (
-    <Dialog maxWidth='xs' open={isCompleteDialogOpen}>
+    <Dialog maxWidth='xs' open={open}>
       <DialogContent dividers>
         <Stack
           alignItems='center'
@@ -47,9 +42,11 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
           <Button variant='outlined' onClick={onClose}>
             スキップ
           </Button>
-          <Button variant='contained' onClick={onNext}>
-            アップロード
-          </Button>
+          <DocumentUploadDialogProvider>
+            <DocumentUploadButton variant='contained' onClick={onNext}>
+              アップロード
+            </DocumentUploadButton>
+          </DocumentUploadDialogProvider>
         </Stack>
       </DialogActions>
     </Dialog>

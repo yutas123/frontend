@@ -18,7 +18,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const DRAWER_WIDTH = 240;
+const DRAWER_WIDTH = 296;
 const DRAWER_HEIGHT = 92;
 
 const Sidebar = ({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) => {

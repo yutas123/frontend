@@ -4,50 +4,53 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FolderIcon from '@mui/icons-material/Folder';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Box, Button, IconButton, Menu, MenuItem, Link as MuiLink, Typography } from '@mui/material';
+import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
+import type { DocumentRow } from '@/feature/documents/types/documents';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
-
-// TODO : 型 schemaから取得
-interface DocumentRow {
-  id: string;
-  type: 'file' | 'folder';
-  name: string;
-  filePath: string;
-  createdAt: string;
-  updatedAt: string;
-  updatedBy: { id: string; name: string };
-}
 
 interface TableProps {
   data: DocumentRow[];
-  propertyId: string;
+  onFolderClick: (path: string) => void;
 }
 
-export const DataGridTable = ({ data, propertyId }: TableProps) => {
-  // TODO : url確認properties/documents
-  const buildFolderLink = (folder: string) =>
-    `/properties/documents/?propertyId=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // TODO : file link 確認
-  const buildFileLink = (folder: string) =>
-    `/properties/documents/?propertyId=${propertyId}&file=${encodeURIComponent(folder)}`;
-
+export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
+  //const bathPath = useBasePath();
+  // const buildFolderLink = (folder: string) =>
+  //   `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
+  // // TODO : file link 未定
+  // const buildFileLink = (folder: string) =>
+  //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
+  const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
   const openMenu = Boolean(menuAnchorEl);
 
+  //idがないため、ここのid はfilepath
   const handleMenuOpen = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    if (!selectedIds.includes(id)) {
+      setSelectedIds([id]);
+    }
+
     setMenuAnchorEl(e.currentTarget);
     setMenuDocId(id);
   };
+
   const handleMenuClose = () => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
+  };
+  // url 未定
+  const handleClickFile = (path: string) => {
+    router.push(path);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
@@ -72,19 +75,26 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       field: 'name',
       headerName: '名前',
       flex: 1,
-      minWidth: 529,
+      minWidth: 300,
       renderCell: ({ row }) => {
-        const isFolder = row.type === 'folder';
-        const rawPath = row.filePath;
-        // リンク見つからない場合 404
-        const url = rawPath ? (isFolder ? buildFolderLink(rawPath) : buildFileLink(rawPath)) : '/404';
-        // linkのデザイン要確認,仮：hover underline
+        if (row.type === 'folder') {
+          return (
+            <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
+              <Typography component='span' sx={{ cursor: 'pointer' }} onClick={() => onFolderClick(row.filePath)}>
+                {row.name}
+              </Typography>
+              <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
+                <MoreHorizIcon fontSize='small' />
+              </IconButton>
+            </Box>
+          );
+        }
         return (
-          <Box display='flex' alignItems='center' justifyContent='space-between' width='100%'>
-            <MuiLink href={url} underline='hover' color={url === '/404' ? 'error' : 'inherit'}>
+          <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
+            <Typography component='span' onClick={() => handleClickFile(row.filePath)}>
               {row.name}
-            </MuiLink>
-            <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.id)}>
+            </Typography>
+            <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
               <MoreHorizIcon fontSize='small' />
             </IconButton>
           </Box>
@@ -108,10 +118,10 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
     },
     {
-      field: 'updatedBy',
+      field: 'updatedByName',
       headerName: '更新者',
-      minWidth: 297,
-      valueGetter: (_value, row) => row.updatedBy.name,
+      minWidth: 160,
+      valueGetter: (_value, row) => row.updatedByName,
     },
   ];
 
@@ -139,9 +149,11 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
           <br />
           書類解析を始めましょう！
         </Typography>
-        <Button variant='contained' sx={{ mt: 2 }}>
-          アップロード
-        </Button>
+        <DocumentUploadDialogProvider>
+          <DocumentUploadButton variant='contained' sx={{ mt: 2 }}>
+            アップロード
+          </DocumentUploadButton>
+        </DocumentUploadDialogProvider>
       </Box>
     );
   }
@@ -152,7 +164,7 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
         rows={data}
         columns={columns}
         checkboxSelection
-        // disableRowSelectionOnClick
+        disableRowSelectionOnClick
         disableColumnMenu
         hideFooter
         rowSelectionModel={{ type: 'include', ids: new Set<string>(selectedIds) }}
@@ -163,11 +175,27 @@ export const DataGridTable = ({ data, propertyId }: TableProps) => {
       {/* TODO: 名前変更＆削除モーダル */}
 
       <Menu anchorEl={menuAnchorEl} open={openMenu} onClose={handleMenuClose}>
-        <MenuItem onClick={() => alert(`Rename ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
-          名前を変更
+        {selectedIds.length === 1 && (
+          <MenuItem
+            onClick={() =>
+              alert(`名前変更, クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+            }
+          >
+            名前を変更
+          </MenuItem>
+        )}
+        <MenuItem
+          onClick={() =>
+            alert(`移動、 クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+          }
+        >
+          移動
         </MenuItem>
-        <MenuItem onClick={() => alert(`move ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>移動</MenuItem>
-        <MenuItem onClick={() => alert(`Delete ${menuDocId}, selected: ${selectedIds.join(', ')}`)}>
+        <MenuItem
+          onClick={() =>
+            alert(`削除、 クリックされた行のファイル: ${menuDocId}, 選択されたファイル: ${selectedIds.join(', ')}`)
+          }
+        >
           <DeleteIcon />
           削除
         </MenuItem>

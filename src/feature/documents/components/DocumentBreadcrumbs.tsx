@@ -1,39 +1,43 @@
 'use client';
-
-import { Breadcrumbs, Link as MuiLink } from '@mui/material';
-import { useSearchParams } from 'next/navigation';
+import { Breadcrumbs, Link, Typography } from '@mui/material';
 
 interface DocumentBreadcrumbsProps {
-  propertyId: string;
-  folderRootPath: string;
-  routeBase: string;
+  currentDirectory: string;
+  onCrumbClick: (newDir: string) => void;
 }
 
-export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ propertyId, folderRootPath, routeBase }) => {
-  const searchParams = useSearchParams();
+export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ currentDirectory, onCrumbClick }) => {
+  // ファイルパス分割
+  const segments = currentDirectory.replace(/^\//, '').split('/').filter(Boolean);
 
-  const folderParam = searchParams.get('folder');
-  const folderPath = decodeURIComponent(folderParam || folderRootPath);
-
-  const folderSegments = folderPath
-    .replace(new RegExp(`^${folderRootPath}`), '')
-    .split('/')
-    .filter(Boolean);
-
-  const buildFolderHref = (index: number) => {
-    const segmentPath = [folderRootPath, ...folderSegments.slice(0, index + 1)].join('/');
-    const encoded = encodeURIComponent(segmentPath);
-    return `${routeBase}?propertyId=${propertyId}&folder=${encoded}`;
-  };
+  // ファイルパス生成（currentDirectory用）
+  const paths = segments.map((_, idx) => `/${segments.slice(0, idx + 1).join('/')}`);
 
   return (
-    <Breadcrumbs aria-label='breadcrumb'>
-      <MuiLink href={`${routeBase}?propertyId=${propertyId}`}>書類一覧</MuiLink>
-      {folderSegments.map((seg, i) => (
-        <MuiLink key={buildFolderHref(i)} href={buildFolderHref(i)}>
-          {seg}
-        </MuiLink>
-      ))}
+    <Breadcrumbs aria-label='breadcrumb' sx={{ pl: 4 }}>
+      <Link component='button' underline='hover' onClick={() => onCrumbClick('')}>
+        書類一覧
+      </Link>
+
+      {segments.map((seg, idx) => {
+        const path = paths[idx];
+        const isLast = idx === segments.length - 1;
+
+        if (isLast) {
+          //現在のフォルダ名クリック不可
+          return (
+            <Typography key={path} color='text.primary' fontWeight='bold'>
+              {seg}
+            </Typography>
+          );
+        } else {
+          return (
+            <Link key={path} component='button' onClick={() => onCrumbClick(path)}>
+              {seg}
+            </Link>
+          );
+        }
+      })}
     </Breadcrumbs>
   );
 };

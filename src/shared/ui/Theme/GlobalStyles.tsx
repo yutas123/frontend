@@ -3,8 +3,8 @@ import { GlobalStyles as MaterialIconsGlobalStyles } from '@mui/material';
 const GlobalStyles = () => {
   return (
     <MaterialIconsGlobalStyles
-      styles={{
-        '.material-icons': {
+      styles={(theme) => ({
+        '.mater_themecons': {
           fontFamily: 'Material Icons',
           fontWeight: 'normal',
           fontStyle: 'normal',
@@ -19,7 +19,11 @@ const GlobalStyles = () => {
           WebkitFontFeatureSettings: "'liga'",
           WebkitFontSmoothing: 'antialiased',
         },
-      }}
+        body: {
+          fontFamily: 'var(--font-noto-sans-jp)',
+          minWidth: `${theme.breakpoints.values.max}px`,
+        },
+      })}
     />
   );
 };

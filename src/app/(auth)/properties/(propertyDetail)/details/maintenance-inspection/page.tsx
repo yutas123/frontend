@@ -1,7 +1,12 @@
-import { MaintenanceInspectionTable } from '@/feature/propertiesDetails/components/columnMapTable/MaintnanceInspectionTable';
+'use client';
+
+import { usePropertyId } from '@/feature/properties/hooks/usePropertyId';
+import MaintenanceInspectionTable from '@/feature/propertiesDetails/components/columnMapTable/MaintenanceInspectionTable';
 
 const MaintenanceInspectionPage = () => {
-  return <MaintenanceInspectionTable />;
+  const { propertyId } = usePropertyId();
+
+  return <MaintenanceInspectionTable propertyId={propertyId || ''} />;
 };
 
 export default MaintenanceInspectionPage;

@@ -3,14 +3,15 @@
 import { Stack } from '@mui/system';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
+import { usePropertyId } from '@/feature/properties/hooks/usePropertyId';
 import TabButton from '@/shared/ui/TabButton';
 import type { TabItem } from '../types';
 
 const Header = () => {
+  const { propertyId } = usePropertyId();
   const router = useRouter();
   const pathname = usePathname();
   const tabs: TabItem[] = useMemo(() => {
-    console.log(pathname);
     return [
       {
         children: '概要',
@@ -42,19 +43,19 @@ const Header = () => {
       },
     ];
   }, [pathname]);
+
   return (
-    <Stack
-      direction='row'
-      spacing={1}
-      sx={{
-        p: 2,
-      }}
-    >
+    <Stack direction='row' spacing={1} sx={{ mb: 2 }}>
       {tabs.map((tab) => (
         <TabButton
           key={tab.url}
           onClick={() => {
-            router.push(tab.url);
+            if (propertyId) {
+              const url = `${tab.url}?property_id=${propertyId}`;
+              router.push(url);
+            } else {
+              router.push('/properties');
+            }
           }}
           caption={tab.caption}
           isError={tab.isError}

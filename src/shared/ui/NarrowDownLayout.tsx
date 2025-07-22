@@ -7,15 +7,16 @@ import { type ReactNode, useEffect, useState } from 'react';
 const Main = styled('div', { shouldForwardProp: (prop) => prop !== 'open' })<{
   open?: boolean;
   drawerWidth?: number;
-}>(({ theme, drawerWidth = 240 }) => ({
+}>(({ theme, drawerWidth = 296 }) => ({
   flexGrow: 1,
-  padding: theme.spacing(3),
   transition: theme.transitions.create('margin', {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
   }),
   marginLeft: -drawerWidth,
+  // maxWidth: '100%',
   position: 'relative',
+  // overflow: 'hidden',
   variants: [
     {
       props: ({ open }) => open,
