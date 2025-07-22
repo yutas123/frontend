@@ -3,7 +3,7 @@
 import CircularProgress from '@mui/material/CircularProgress';
 import { styled } from '@mui/material/styles';
 
-export default function KalpaLoading({ fullMode }: { fullMode?: boolean }) {
+export default function Loading({ fullMode }: { fullMode?: boolean }) {
   return (
     <LoadingWrapper fullMode={fullMode}>
       <LoadingText>now loading</LoadingText>

@@ -1,6 +1,5 @@
 'use client';
 
-import { Container } from '@mui/material';
 import { useState } from 'react';
 import { PropertiesTable } from '@/feature/properties/components';
 import { SideBar } from '@/feature/properties/components/Properties/SideBar';
@@ -31,9 +30,7 @@ export default function PropertiessPage() {
       }
       isOpen={open}
     >
-      <Container>
-        <PropertiesTable properties={searchResponse} isLoading={isLoading} />
-      </Container>
+      <PropertiesTable properties={searchResponse} isLoading={isLoading} />
     </NarrowDownLayout>
   );
 }

@@ -32,14 +32,14 @@ type Story = StoryObj<typeof meta>;
 export const DesktopTimePickerStory: Story = {
   name: 'DesktopTimePicker',
   render: () => (
-    <DateTimePicker label='Select date and time' defaultValue={dayjs('2022-04-17T12:00')} format='MM/DD/YYYY hh:mm A' />
+    <DateTimePicker label='Select date and time' defaultValue={dayjs('2022-04-17T12:00')} format='YYYY/M/D hh:mm A' />
   ),
 };
 
 const DateTimeFieldComponent = (props: { clearable: boolean }) => (
   <MuiDateTimeField
     label='Label'
-    format='MM/DD/YYYY hh:mm aa'
+    format='YYYY/M/D hh:mm aa'
     clearable={props.clearable}
     defaultValue={dayjs('2023-12-14T12:00')}
     sx={{ minWidth: '320px' }}

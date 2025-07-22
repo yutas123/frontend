@@ -1,7 +1,7 @@
 'use client';
 
 import { Delete, MoreHoriz } from '@mui/icons-material';
-import { CircularProgress, Divider, IconButton, Menu, MenuItem, paperClasses } from '@mui/material';
+import { Box, CircularProgress, Divider, IconButton, Menu, MenuItem, paperClasses } from '@mui/material';
 
 import type React from 'react';
 import { useState } from 'react';
@@ -70,49 +70,49 @@ const ToolbarMenu = () => {
         <MenuTitle title='ダウンロード' />
         <MenuItem onClick={() => handleDownload('アップロード済み書類一式')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           アップロード済み書類一式（zip）
         </MenuItem>
         <MenuItem onClick={() => handleDownload('書類一覧')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           書類一覧（csv）
         </MenuItem>
         <MenuItem onClick={() => handleDownload('リスク一覧')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           リスク一覧（csv）
         </MenuItem>
         <MenuItem onClick={() => handleDownload('不足書類一覧')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           不足書類一覧（csv）
         </MenuItem>
         <MenuItem onClick={() => handleDownload('必要書類一覧')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           必要書類一覧（csv）
         </MenuItem>
         <MenuItem onClick={() => handleDownload('物件一覧')} disabled={isDownloading}>
           {isDownloading && (
-            <IconButton>
+            <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
               <CircularProgress size={12} />
-            </IconButton>
+            </Box>
           )}
           物件一覧（csv）
         </MenuItem>
@@ -130,9 +130,9 @@ const ToolbarMenu = () => {
             },
           }}
         >
-          <IconButton color='error' sx={{ mr: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', mr: 1, color: 'error.main' }}>
             <Delete />
-          </IconButton>
+          </Box>
           物件削除
         </MenuItem>
       </Menu>

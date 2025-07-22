@@ -8,11 +8,5 @@
 import { SummaryTable } from '@/feature/propertiesDetails/components/SummaryTable';
 
 export default function PropertiesSummaryPage() {
-  return (
-    <div>
-      <section style={{ marginTop: '2rem' }}>
-        <SummaryTable />
-      </section>
-    </div>
-  );
+  return <SummaryTable />;
 }

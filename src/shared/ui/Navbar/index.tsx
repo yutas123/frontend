@@ -4,15 +4,14 @@ import type React from 'react';
 
 const APP_BAR_HEIGHT = 40;
 
-export interface NavbarProps {
+export interface NavbarProps extends AppBarProps {
   logo: React.ReactNode;
   navbarItem: React.ReactNode[];
   toolbar: React.ReactNode[];
-  appBarProps?: AppBarProps;
 }
 
 export const Navbar: React.FC<NavbarProps> = (props) => {
-  const { logo, navbarItem, toolbar, appBarProps } = props;
+  const { logo, navbarItem, toolbar, ...appBarProps } = props;
   return (
     <AppBar
       position='fixed'
@@ -22,6 +21,9 @@ export const Navbar: React.FC<NavbarProps> = (props) => {
         backgroundColor: 'secondary.main',
         px: (theme) => theme.spacing(3),
         minHeight: APP_BAR_HEIGHT,
+        minWidth: (theme) => `${theme.breakpoints.values.max}px`,
+        left: 0,
+        right: 'auto',
       }}
     >
       <Toolbar

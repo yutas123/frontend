@@ -13,7 +13,6 @@ const Template = ({ children }: { children: React.ReactNode }) => {
     <RegistrationCompleteProvider>
       <AddPropertyDialogProvider>
         <Box
-          component='section'
           sx={{
             width: '100%',
             height: '100%',
@@ -22,7 +21,9 @@ const Template = ({ children }: { children: React.ReactNode }) => {
           }}
         >
           <DefaultTitle title={meta.title ?? ''} />
-          <Container sx={{ p: 2 }}>{children}</Container>
+          <Container maxWidth={false} sx={{ p: 3, flexGrow: 1, overflow: 'auto' }}>
+            {children}
+          </Container>
         </Box>
       </AddPropertyDialogProvider>
     </RegistrationCompleteProvider>

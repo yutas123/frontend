@@ -19,7 +19,7 @@ const Template = ({ children }: { children: React.ReactNode }) => {
         }}
       >
         <PropertiesDetailsTitle />
-        <Container sx={{ p: 2 }}>
+        <Container maxWidth={false} sx={{ p: 3 }}>
           <Header />
           {children}
         </Container>

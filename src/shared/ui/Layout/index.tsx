@@ -1,5 +1,4 @@
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
+import { Box } from '@mui/material';
 import type * as React from 'react';
 import DrawerHeader from '@/shared/ui/Layout/DrawerHeader';
 import Main from '@/shared/ui/Layout/Main';
@@ -13,19 +12,10 @@ export const Layout: React.FC<LayoutProps> = (props) => {
   const { children, navbar, sidebar } = props;
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
-      <AppBar
-        position='fixed'
-        elevation={0}
-        sx={{
-          backgroundColor: 'transparent',
-          minHeight: 40,
-        }}
-      >
-        {navbar}
-      </AppBar>
+    <Box sx={{ width: '100%' }}>
+      {navbar}
       {sidebar}
-      <Main>
+      <Main sx={{ height: '100vh' }}>
         <DrawerHeader />
         {children}
       </Main>

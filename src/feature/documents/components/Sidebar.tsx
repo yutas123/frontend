@@ -1,11 +1,12 @@
 'use client';
 
-import { Button, Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
+import { Button, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useEffect, useMemo, useState } from 'react';
 import { KeywordInput } from '@/modules/common/KeywordInput';
 import NarrowDownDrawer from '@/shared/ui/NarrowDownDrawer';
+import Checkbox from '@/shared/ui/NarrowDownDrawer/Checbox';
+import DatePicker from '@/shared/ui/NarrowDownDrawer/DatePicker';
 import { useDocuments } from '../hooks/useDocuments';
 import type { SearchDocumentsQuery } from '../types/documents';
 
@@ -111,7 +112,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
           children: (
             <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
               <DatePicker
-                label='YYY/M/D'
                 value={createdAtFrom}
                 onChange={(newValue) => {
                   setCreatedAtFrom(newValue);
@@ -119,7 +119,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
               />
               <Typography variant='body_sm_regular'>~</Typography>
               <DatePicker
-                label='YYY/M/D'
                 value={createdAtTo}
                 onChange={(newValue) => {
                   setCreatedAtTo(newValue);
@@ -130,7 +129,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
             //   <TextField
             //     value={createdAtFrom}
             //     onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtFrom(e.target.value)}
-            //     placeholder='YYYY-MM-DD'
+            //     placeholder='YYYY-M-D'
             //     size='small'
             //     fullWidth
             //   />
@@ -138,7 +137,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
             //   <TextField
             //     value={createdAtTo}
             //     onChange={(e: ChangeEvent<HTMLInputElement>) => setCreatedAtTo(e.target.value)}
-            //     placeholder='YYYY-MM-DD'
+            //     placeholder='YYYY-M-D'
             //     size='small'
             //     fullWidth
             //   />
@@ -150,7 +149,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
           children: (
             <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
               <DatePicker
-                label='YYY/M/D'
                 value={updatedAtFrom}
                 onChange={(newValue) => {
                   setUpdatedAtFrom(newValue);
@@ -158,7 +156,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
               />
               <Typography variant='body_sm_regular'>~</Typography>
               <DatePicker
-                label='YYY/M/D'
                 value={updatedAtTo}
                 onChange={(newValue) => {
                   setUpdatedAtTo(newValue);
@@ -169,7 +166,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
             //   <TextField
             //     value={updatedAtFrom}
             //     onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtFrom(e.target.value)}
-            //     placeholder='YYYY-MM-DD'
+            //     placeholder='YYYY-M-D'
             //     size='small'
             //     fullWidth
             //   />
@@ -177,7 +174,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
             //   <TextField
             //     value={updatedAtTo}
             //     onChange={(e: ChangeEvent<HTMLInputElement>) => setUpdatedAtTo(e.target.value)}
-            //     placeholder='YYYY-MM-DD'
+            //     placeholder='YYYY-M-D'
             //     size='small'
             //     fullWidth
             //   />
@@ -224,6 +221,11 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
           </Button>
         </Stack>
       }
+      sx={{
+        '& .narrow-down-button': {
+          top: '72px',
+        },
+      }}
     />
   );
 };

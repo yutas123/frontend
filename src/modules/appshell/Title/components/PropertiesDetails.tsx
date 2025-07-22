@@ -89,13 +89,11 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
       </DocumentUploadDialogProvider>
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
-      <IconButton>
-        <TitleMenu />
-      </IconButton>
+      <TitleMenu />
     </Box>,
   ];
 
-  return <Title leftSlot={leftSlot} rightSlot={rightSlot} />;
+  return <Title leftSlot={leftSlot} rightSlot={rightSlot} component='nav' />;
 };
 
 export default PropertiesDetailsTitle;

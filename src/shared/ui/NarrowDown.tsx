@@ -22,6 +22,8 @@ const NarrowDown = (props: NarrowDownProps) => {
   };
   return (
     <ButtonBase
+      component='button'
+      className='narrow-down-button'
       onClick={handleClick}
       sx={{
         borderRadius: '0 20px 20px 0',

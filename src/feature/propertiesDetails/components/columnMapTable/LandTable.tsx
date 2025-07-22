@@ -76,15 +76,11 @@ export default function LandTable({ propertyId }: LandTableProps) {
       valueFormatter: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm') : ''),
     },
     { field: 'updater', headerName: '更新者', width: 150 },
+    // TODO: ダミーデータのため、空の列を追加
+    { field: 'empty', headerName: '', width: 160 },
+    // TODO: ダミーデータのため、空の列を追加
+    { field: 'empty', headerName: '', width: 160 },
   ];
-
-  if (isLoading) {
-    return <div>読み込み中...</div>;
-  }
-
-  if (error) {
-    return <div>エラー: {error}</div>;
-  }
 
   // TODO: 実際の土地データを使用してテーブルを実装
   // propertyDetails には API から取得したデータが含まれています
@@ -92,5 +88,5 @@ export default function LandTable({ propertyId }: LandTableProps) {
     console.log('Land data:', propertyDetails);
   }
 
-  return <GenericDataGrid rows={landDummy} columns={columns} />;
+  return <GenericDataGrid rows={landDummy} columns={columns} loading={isLoading} />;
 }

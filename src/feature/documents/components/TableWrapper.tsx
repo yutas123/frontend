@@ -71,7 +71,7 @@ export default function TableWrapper({ propertyId }: TableWrapperProps) {
 
   return (
     <SelectionProvider>
-      <Box component='section' sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <DocumentBreadcrumbs currentDirectory={currentDirectory} onCrumbClick={handleFolderClick} />
 
         <Box sx={{ flex: 1, mt: 2 }}>
