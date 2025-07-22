@@ -48,7 +48,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
   };
-  // query 未定,物件詳細画面に遷移
+  // TODO: 物件詳細画面のquery設定
   const handleClickFile = (path: string) => {
     router.push('/properties/documents/details');
     console.log(path);
