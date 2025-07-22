@@ -51,6 +51,7 @@ const SearchTItle: React.FC<SearchTitleProps> = (_props) => {
         backgroundColor: (theme) => theme.palette.blueGrey['500'],
         color: (theme) => theme.palette.common.white,
       }}
+      component='nav'
     />
   );
 };

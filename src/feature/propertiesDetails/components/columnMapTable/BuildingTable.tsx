@@ -9,7 +9,25 @@ import type { LandDetailsResponse } from '../../types/details';
 import { buildingDummy } from '../dummy/building';
 import { GenericDataGrid } from '../GenericDataGrid';
 
-export default function BuildingTable() {
+interface BuildingTableProps {
+  propertyId?: string;
+}
+
+export const BuildingTable = ({ propertyId }: BuildingTableProps) => {
+  const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
+
+  if (isLoading) {
+    return <div>読み込み中...</div>;
+  }
+
+  if (error) {
+    return <div>エラー: {error}</div>;
+  }
+
+  // TODO: 実際の建物データを使用してテーブルを実装
+  // propertyDetails には API から取得したデータが含まれています
+  console.log('Building data:', propertyDetails);
+
   const router = useRouter();
 
   const handleReferenceClick = (path: string) => {
@@ -86,4 +104,4 @@ export default function BuildingTable() {
   ];
 
   return <GenericDataGrid rows={buildingDummy} columns={columns} />;
-}
+};

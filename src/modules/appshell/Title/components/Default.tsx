@@ -41,7 +41,7 @@ const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
       <TitleMenu />
     </Box>,
   ];
-  return <Title leftSlot={leftSlot} centerSlot={centerSlot} rightSlot={rightSlot} />;
+  return <Title leftSlot={leftSlot} centerSlot={centerSlot} rightSlot={rightSlot} component='nav' />;
 };
 
 export default DefaultTitle;

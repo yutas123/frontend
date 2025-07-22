@@ -3,7 +3,8 @@
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
-import { useDocumentUploadDialog } from '@/feature/documentUpload/hooks/useDialog';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
 import { usePropertyId } from '@/feature/properties';
 import { BasicInfoDrawer } from '@/feature/propertiesDetails/components/BasicInfoDrawer';
 import TitleMenu from '@/feature/propertiesDetails/components/TitleMenu';
@@ -16,7 +17,6 @@ type PropertiesDetailsProps = {};
 const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
-  const { openDialog } = useDocumentUploadDialog();
   const { propertyId } = usePropertyId();
 
   const [isOpenBasicInfoDrawer, setIsOpenBasicInfoDrawer] = useState(false);
@@ -40,12 +40,6 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
         return '不足書類一覧';
       default:
         return 'Page Title';
-    }
-  };
-
-  const onClickUploadButton = () => {
-    if (propertyId) {
-      openDialog(propertyId);
     }
   };
 
@@ -88,18 +82,18 @@ const PropertiesDetailsTitle: React.FC<PropertiesDetailsProps> = (_props) => {
   const rightSlot = [
     <Search expand={true} isExpanded={false} key='right-0' color='white' onSearch={handleSearch} />,
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
-      <Button variant='contained' onClick={onClickUploadButton} disabled={!propertyId}>
-        書類アップロード
-      </Button>
+      <DocumentUploadDialogProvider>
+        <DocumentUploadButton variant='contained' disabled={!propertyId} propertyId={propertyId}>
+          書類アップロード
+        </DocumentUploadButton>
+      </DocumentUploadDialogProvider>
     </Box>,
     <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
-      <IconButton>
-        <TitleMenu />
-      </IconButton>
+      <TitleMenu />
     </Box>,
   ];
 
-  return <Title leftSlot={leftSlot} rightSlot={rightSlot} />;
+  return <Title leftSlot={leftSlot} rightSlot={rightSlot} component='nav' />;
 };
 
 export default PropertiesDetailsTitle;

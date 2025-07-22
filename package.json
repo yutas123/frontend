@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "setup:playwright": "bunx --bun playwright install",
+    "setup:playwright": "playwright install",
     "dev": "bunx --bun next dev --turbopack",
     "dev:mock": "NEXT_PUBLIC_USE_MOCK=true bunx --bun next dev --turbopack",
     "build": "bunx --bun next build",
@@ -14,7 +14,6 @@
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=true bunx --bun storybook build",
     "chromatic": "bunx chromatic --project-token=chpt_592f2720a6f40d8",
     "mock:api": "prism mock src/shared/libs/api/openapi.yaml --port 4010",
-    "mock:data": "bun run scripts/mock-server.ts",
     "generate:data": "bun run scripts/generate-data.ts",
     "generate:data:force": "bun run scripts/generate-data.ts --force",
     "generate:api": "openapi-typescript src/shared/libs/api/openapi.yaml -o src/shared/libs/api/types/schema.ts",
@@ -25,11 +24,12 @@
     "format": "bunx --bun biome format",
     "format:fix": "bunx --bun biome format --write",
     "test": "vitest",
-    "test:storybook": "vitest --project=storybook",
-    "test:component": "vitest --project=component"
+    "test:app": "vitest --project=app --coverage",
+    "test:storybook": "vitest --project=storybook"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.27.0",
+    "@azure/storage-file-datalake": "^12.26.0",
     "@base-ui-components/react": "1.0.0-beta.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
@@ -64,6 +64,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.0.6",
     "@chromatic-com/storybook": "^4.0.1",
+    "@fontsource/noto-sans-jp": "^5.2.6",
     "@stoplight/prism-cli": "^5.14.2",
     "@storybook/addon-a11y": "^9.0.15",
     "@storybook/addon-designs": "^10.0.1",

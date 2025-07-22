@@ -31,12 +31,12 @@ type Story = StoryObj<typeof meta>;
 
 export const DesktopDatePickerStory: Story = {
   name: 'DesktopDatePicker',
-  render: () => <DesktopDatePicker label='Label' defaultValue={dayjs('2023-12-14')} format='MM/DD/YYYY' />,
+  render: () => <DesktopDatePicker label='Label' defaultValue={dayjs('2023-12-14')} format='YYYY/M/D' />,
 };
 
 export const MobileDatePickerStory: Story = {
   name: 'MobileDatePicker',
-  render: () => <MobileDatePicker label='Label' defaultValue={dayjs('2023-12-14')} format='MM/DD/YYYY' />,
+  render: () => <MobileDatePicker label='Label' defaultValue={dayjs('2023-12-14')} format='YYYY/M/D' />,
 };
 
 export const StaticDatePickerStory: Story = {
@@ -82,7 +82,7 @@ export const ChromeNativeDateTimePickerStory: Story = {
 const DateFieldComponent = (props: { clearable: boolean }) => (
   <MuiDateField
     label='Label'
-    format='MM/DD/YYYY'
+    format='YYYY/M/D'
     clearable={props.clearable}
     defaultValue={dayjs('2023-12-14')}
     sx={{ width: 320 }}

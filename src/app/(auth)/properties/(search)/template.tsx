@@ -7,7 +7,6 @@ import SearchTitle from '@/modules/appshell/Title/components/Search';
 const Template = ({ children }: { children: React.ReactNode }) => {
   return (
     <Box
-      component='section'
       sx={{
         width: '100%',
         height: '100%',
@@ -16,7 +15,9 @@ const Template = ({ children }: { children: React.ReactNode }) => {
       }}
     >
       <SearchTitle />
-      <Container sx={{ p: 2 }}>{children}</Container>
+      <Container maxWidth={false} sx={{ p: 3 }}>
+        {children}
+      </Container>
     </Box>
   );
 };

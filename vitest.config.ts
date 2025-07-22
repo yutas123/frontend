@@ -13,8 +13,8 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 const vitestConfig = defineConfig({
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
-      '@mui/material/colors': path.resolve(__dirname, 'src/shared/ui/colors'),
+      '@': path.resolve(dirname, 'src'),
+      '@mui/material/colors': path.resolve(dirname, 'src/shared/ui/colors'),
     },
   },
   define: {
@@ -23,18 +23,48 @@ const vitestConfig = defineConfig({
   },
   plugins: [react()],
   test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'text-summary', 'html', 'lcov'],
+      reportOnFailure: true,
+      all: true,
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'node_modules/**',
+        'src/**/*.d.ts',
+        'src/**/*.spec.{ts,tsx}',
+        'src/**/*.test.{ts,tsx}',
+        'src/**/*.stories.{ts,tsx}',
+        'src/shared/ui/**',
+        'src/shared/storybook/**',
+        'src/**/*.config.{ts,js}',
+        'src/app/**',
+      ],
+      thresholds: {
+        statements: 0,
+        branches: 0,
+        functions: 0,
+        lines: 0,
+      },
+    },
+    pool: 'forks',
+    poolOptions: {
+      forks: {
+        singleFork: true,
+      },
+    },
     projects: [
       {
         extends: true,
         test: {
-          name: 'component',
+          name: 'app',
           browser: {
             enabled: true,
             provider: 'playwright',
             instances: [{ browser: 'chromium' }],
           },
-          include: ['src/**/{features,modules}/**/*.spec.{ts,tsx}'],
-          exclude: ['node_modules/**', 'src/shared/libs/pdfjs/test/**'],
+          include: ['src/**/{feature,modules}/**/*.spec.{ts,tsx}'],
+          exclude: ['node_modules/**', 'src/shared/ui/**', 'src/shared/storybook/**'],
         },
       },
       // Storybook tests

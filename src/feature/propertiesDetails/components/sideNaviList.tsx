@@ -38,7 +38,7 @@ export default function SideNaviList() {
   const isSelected = (en: string) => pathname.includes(en);
 
   return (
-    <List component='nav' sx={{ minWidth: 260 }}>
+    <List component='aside' sx={{ minWidth: 260 }}>
       {navItems.map((item) => (
         <div key={item.en}>
           <ListItem disablePadding>

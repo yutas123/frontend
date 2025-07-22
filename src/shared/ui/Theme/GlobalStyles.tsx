@@ -1,11 +1,10 @@
 import { GlobalStyles as MaterialIconsGlobalStyles } from '@mui/material';
-import { pickersInputBaseClasses } from '@mui/x-date-pickers';
 
 const GlobalStyles = () => {
   return (
     <MaterialIconsGlobalStyles
       styles={(theme) => ({
-        '.material-icons': {
+        '.mater_themecons': {
           fontFamily: 'Material Icons',
           fontWeight: 'normal',
           fontStyle: 'normal',
@@ -20,8 +19,9 @@ const GlobalStyles = () => {
           WebkitFontFeatureSettings: "'liga'",
           WebkitFontSmoothing: 'antialiased',
         },
-        [`& .${pickersInputBaseClasses.root}`]: {
-          backgroundColor: theme.palette.blueGrey[50],
+        body: {
+          fontFamily: 'var(--font-noto-sans-jp)',
+          minWidth: `${theme.breakpoints.values.max}px`,
         },
       })}
     />

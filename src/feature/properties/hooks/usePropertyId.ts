@@ -26,9 +26,14 @@ export const usePropertyId = () => {
       setPropertyId(urlPropertyId);
     } else if (!urlPropertyId && propertyId) {
       console.log('clearPropertyId', propertyId);
-      clearPropertyId();
+      // clearPropertyId();
     }
-  }, [getPropertyIdFromUrl, propertyId, setPropertyId, clearPropertyId]);
+  }, [
+    getPropertyIdFromUrl,
+    propertyId,
+    setPropertyId,
+    // clearPropertyId
+  ]);
 
   const updatePropertyId = useCallback(
     (newPropertyId: string | null) => {

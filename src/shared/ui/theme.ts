@@ -210,6 +210,7 @@ export const themeObject: ThemeOptions = {
     borderRadius: 6,
   },
   typography: {
+    fontFamily: 'var(--font-noto-sans-jp)',
     body_sm_regular: {
       fontSize: '0.875rem',
       fontWeight: 400,

@@ -1,17 +1,12 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Noto_Sans_JP } from 'next/font/google';
 import { Head } from '@/modules/head';
 import ReactQueryProvider from '@/shared/libs/react-query/components/ReactQuery';
 import ThemeRegistry from '@/shared/ui/ThemeRegistry';
 import { theme } from '@/shared/ui/theme';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const notoSansJP = Noto_Sans_JP({
+  variable: '--font-noto-sans-jp',
   subsets: ['latin'],
 });
 
@@ -26,7 +21,7 @@ export default function RootLayout({
         <title>不動産AI</title>
         <meta name='description' content='不動産AI' />
       </Head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${notoSansJP.variable}`}>
         <ThemeRegistry theme={theme}>
           <ReactQueryProvider>{children}</ReactQueryProvider>
         </ThemeRegistry>

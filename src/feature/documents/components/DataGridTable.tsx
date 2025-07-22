@@ -4,13 +4,16 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FolderIcon from '@mui/icons-material/Folder';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Box, Button, IconButton, Menu, MenuItem, Typography } from '@mui/material';
+import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import type { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSelectionActions } from '@/feature/documents/hooks/useSelection';
 import type { DocumentRow } from '@/feature/documents/types/documents';
+import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
+import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
+import { usePropertyId } from '@/feature/properties';
 import { DataGrid } from '@/shared/ui/DataGrid/DataGrid';
 
 interface TableProps {
@@ -27,6 +30,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
   //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
+  const { propertyId } = usePropertyId();
 
   const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
   const [menuDocId, setMenuDocId] = useState<string | null>(null);
@@ -46,9 +50,10 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
   };
-  // url 未定
+  // TODO: 物件詳細画面のquery設定
   const handleClickFile = (path: string) => {
-    router.push(path);
+    router.push('/properties/documents/details');
+    console.log(path);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
@@ -147,9 +152,11 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
           <br />
           書類解析を始めましょう！
         </Typography>
-        <Button variant='contained' sx={{ mt: 2 }}>
-          アップロード
-        </Button>
+        <DocumentUploadDialogProvider>
+          <DocumentUploadButton propertyId={propertyId} variant='contained' sx={{ mt: 2 }}>
+            アップロード
+          </DocumentUploadButton>
+        </DocumentUploadDialogProvider>
       </Box>
     );
   }

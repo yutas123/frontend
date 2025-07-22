@@ -19,8 +19,9 @@ import type React from 'react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { createProperty } from '@/feature/properties/services';
-import type { AddPropertyFormData, AddPropertyRequestBody } from '@/feature/properties/types/properties';
-import { addPropertySchema } from '@/feature/properties/types/schema';
+import type { AddPropertyFormData } from '@/feature/properties/types/properties';
+import { useRegistrationComplete } from '../../hooks/useRegistrationComplete';
+import { addPropertyFormSchema, type CreatePropertyRequest } from '../../types/schema';
 
 interface AddPropertyDialogProps {
   open: boolean;
@@ -34,8 +35,19 @@ const informationSourceOptions = [
   { value: 'INTERMEDIATION', label: '仲介' },
 ];
 
+// TODO: バックエンドのユーザーAPIから取得するようにする
+const staffOptions = [
+  { value: '123e4567-e89b-12d3-a456-426614174000', label: '田中太郎' },
+  { value: '456e7890-e89b-12d3-a456-426614174001', label: '佐藤花子' },
+  { value: '789e0123-e89b-12d3-a456-426614174002', label: '山田一郎' },
+  { value: '012e3456-e89b-12d3-a456-426614174003', label: '鈴木美咲' },
+  { value: '345e6789-e89b-12d3-a456-426614174004', label: '高橋隆' },
+];
+
 export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
+
+  const { openDialog } = useRegistrationComplete();
 
   const {
     register,
@@ -44,26 +56,27 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
     reset,
     watch,
   } = useForm<AddPropertyFormData>({
-    resolver: zodResolver(addPropertySchema),
+    resolver: zodResolver(addPropertyFormSchema),
     defaultValues: {
       propertyName: '',
-      personInCharge: '',
-      informationSourceRoute: '',
+      personInCharge: undefined,
+      informationSourceRoute: undefined,
     },
   });
 
   const handleClickConfirm = async (data: AddPropertyFormData) => {
     setIsLoading(true);
     try {
-      const requestData: AddPropertyRequestBody = {
+      const requestData: CreatePropertyRequest = {
         name: data.propertyName,
         assignedTo: data.personInCharge || undefined,
-        acquisitionRoute: data.informationSourceRoute as 'DIRECT' | 'DOMESTIC' | 'INTERMEDIATION' | undefined,
+        acquisitionRoute: data.informationSourceRoute,
       };
 
       const result = await createProperty(requestData);
       console.log('物件登録成功:', result);
       handleClose(); // 成功后关闭对话框
+      openDialog(result.id);
     } catch (error) {
       console.error('物件登録エラー:', error);
       // TODO: エラー処理の実装（例：トーストメッセージ表示）
@@ -130,15 +143,31 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
               担当者名
             </Typography>
-            <TextField
-              fullWidth
-              placeholder='入力してください'
-              {...register('personInCharge')}
-              error={!!errors.personInCharge}
-              helperText={errors.personInCharge?.message}
-              size='medium'
-              disabled={isLoading}
-            />
+            <FormControl fullWidth>
+              <Select
+                {...register('personInCharge')}
+                value={watchedValues.personInCharge || ''}
+                displayEmpty
+                size='medium'
+                disabled={isLoading}
+                error={!!errors.personInCharge}
+              >
+                <MenuItem value=''>
+                  {/* TODO: emとはチェック */}
+                  <em>選択してください</em>
+                </MenuItem>
+                {staffOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.personInCharge && (
+                <Typography variant='caption' color='error' sx={{ mt: 0.5, ml: 1.75 }}>
+                  {errors.personInCharge.message}
+                </Typography>
+              )}
+            </FormControl>
           </Stack>
 
           <Stack spacing={1}>
@@ -149,10 +178,11 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
             <FormControl fullWidth>
               <Select
                 {...register('informationSourceRoute')}
-                value={watchedValues.informationSourceRoute}
+                value={watchedValues.informationSourceRoute || ''}
                 displayEmpty
                 size='medium'
                 disabled={isLoading}
+                error={!!errors.informationSourceRoute}
               >
                 <MenuItem value=''>
                   {/* TODO: emとはチェック */}

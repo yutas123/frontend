@@ -35,7 +35,7 @@ export default function TableWrapper({ propertyId }: TableWrapperProps) {
   useEffect(() => {
     // TODO: 一旦こちらで実装しているが、propertyIdがない時の実装が決まり次第、こちらの実装を削除する
     if (!propertyId) return;
-    search({ propertyId });
+    search({ propertyId, currentDirectory: '/' });
   }, [propertyId, search]);
 
   // 2️ フォルダクリック時ハンドラ
@@ -71,7 +71,7 @@ export default function TableWrapper({ propertyId }: TableWrapperProps) {
 
   return (
     <SelectionProvider>
-      <Box component='section' sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <DocumentBreadcrumbs currentDirectory={currentDirectory} onCrumbClick={handleFolderClick} />
 
         <Box sx={{ flex: 1, mt: 2 }}>

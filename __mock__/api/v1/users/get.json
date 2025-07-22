@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "e9a8e142-27f7-4f52-b2bd-33f2e54d1c15",
+      "name": "山田太郎",
+      "email": "yamada@example.com",
+      "externalOid": "external-oid-123",
+      "version": 1,
+      "createdAt": "2024-01-01T09:00:00.000Z",
+      "createdBy": "user123",
+      "createdByName": "田中太郎",
+      "updatedAt": "2024-01-15T10:30:00.000Z",
+      "updatedBy": "user123",
+      "updatedByName": "田中太郎",
+      "deletedAt": "2024-01-15T10:30:00.000Z",
+      "deletedBy": "user123",
+      "deletedByName": "田中太郎"
+    }
+  ]
+}

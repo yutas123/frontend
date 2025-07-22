@@ -14,8 +14,8 @@ export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ curren
   const paths = segments.map((_, idx) => `/${segments.slice(0, idx + 1).join('/')}`);
 
   return (
-    <Breadcrumbs aria-label='breadcrumb'>
-      <Link component='button' underline='hover' onClick={() => onCrumbClick('')}>
+    <Breadcrumbs aria-label='breadcrumb' sx={{ pl: 4 }}>
+      <Link component='button' underline='hover' onClick={() => onCrumbClick('/')}>
         書類一覧
       </Link>
 

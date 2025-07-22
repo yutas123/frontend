@@ -1,11 +1,15 @@
-import { Button, Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
 import type { SearchPropertiesQuery } from '@/feature/properties/types/properties';
 import { KeywordInput } from '@/modules/common/KeywordInput';
 import NarrowDownDrawer from '@/shared/ui/NarrowDownDrawer';
+import Checkbox from '@/shared/ui/NarrowDownDrawer/Checbox';
+import DatePicker from '@/shared/ui/NarrowDownDrawer/DatePicker';
 
 interface SideBarProps {
   isOpen: boolean;
@@ -15,102 +19,161 @@ interface SideBarProps {
   currentQuery?: SearchPropertiesQuery;
 }
 
+const dayjsSchema = z
+  .custom<Dayjs>((val) => val === null || dayjs.isDayjs(val), {
+    message: '無効な日付',
+  })
+  .nullable();
+
+const sideBarSchema = z
+  .object({
+    startDate: dayjsSchema,
+    endDate: dayjsSchema,
+    purchaseStartDate: dayjsSchema,
+    purchaseEndDate: dayjsSchema,
+    mainUsage: z.array(z.string()),
+    acquisitionRoute: z.array(z.enum(['DIRECT', 'DOMESTIC', 'INTERMEDIATION'])),
+    status: z.array(z.enum(['HOLDING', 'PENDING', 'SOLD', 'DROP'])),
+    dropReason: z.array(z.enum(['PRICE', 'LOCATION', 'COMPETITION', 'OTHER'])),
+    others: z.array(z.string()),
+  })
+  .superRefine((data, ctx) => {
+    // 検討開始日範囲
+    if (data.startDate && data.endDate && data.startDate.isAfter(data.endDate)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: '開始日は終了日より前を指定してください',
+        path: ['endDate'],
+      });
+    }
+    // 購入日範囲
+    if (data.purchaseStartDate && data.purchaseEndDate && data.purchaseStartDate.isAfter(data.purchaseEndDate)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: '開始日は終了日より前を指定してください',
+        path: ['purchaseEndDate'],
+      });
+    }
+  });
+
 export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = {} }: SideBarProps) => {
-  const [startDate, setStartDate] = useState<Dayjs | null>(
-    currentQuery.evaluationStartFrom ? dayjs(currentQuery.evaluationStartFrom) : null
-  );
-  const [endDate, setEndDate] = useState<Dayjs | null>(
-    currentQuery.evaluationStartTo ? dayjs(currentQuery.evaluationStartTo) : null
-  );
-  const [purchaseStartDate, setPurchaseStartDate] = useState<Dayjs | null>(
-    currentQuery.purchaseDateFrom ? dayjs(currentQuery.purchaseDateFrom) : null
-  );
-  const [purchaseEndDate, setPurchaseEndDate] = useState<Dayjs | null>(
-    currentQuery.purchaseDateTo ? dayjs(currentQuery.purchaseDateTo) : null
-  );
+  // ----------------- react-hook-form -----------------
+  interface FormValues {
+    startDate: Dayjs | null;
+    endDate: Dayjs | null;
+    purchaseStartDate: Dayjs | null;
+    purchaseEndDate: Dayjs | null;
+    mainUsage: string[];
+    acquisitionRoute: ('DIRECT' | 'DOMESTIC' | 'INTERMEDIATION')[];
+    status: ('HOLDING' | 'PENDING' | 'SOLD' | 'DROP')[];
+    dropReason: ('PRICE' | 'LOCATION' | 'COMPETITION' | 'OTHER')[];
+    others: string[];
+  }
 
-  //TODO: 主要用途一元化
-  const [mainUsage, setMainUsage] = useState<string[]>(currentQuery.mainUsage || []);
+  const defaultValues: FormValues = {
+    startDate: currentQuery.evaluationStartFrom ? dayjs(currentQuery.evaluationStartFrom) : null,
+    endDate: currentQuery.evaluationStartTo ? dayjs(currentQuery.evaluationStartTo) : null,
+    purchaseStartDate: currentQuery.purchaseDateFrom ? dayjs(currentQuery.purchaseDateFrom) : null,
+    purchaseEndDate: currentQuery.purchaseDateTo ? dayjs(currentQuery.purchaseDateTo) : null,
+    mainUsage: currentQuery.mainUsage || [],
+    acquisitionRoute: currentQuery.acquisitionRoute || [],
+    status: currentQuery.status || [],
+    dropReason: currentQuery.dropReason || [],
+    others: currentQuery.others || [],
+  };
 
-  //TODO: 情報入手ルート一元化
-  const [acquisitionRoute, setAcquisitionRoute] = useState<('DIRECT' | 'DOMESTIC' | 'INTERMEDIATION')[]>(
-    currentQuery.acquisitionRoute || []
-  );
+  const {
+    control,
+    watch,
+    setValue,
+    reset,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(sideBarSchema),
+    defaultValues,
+  });
 
-  //TODO: ステータス一元化
-  const [status, setStatus] = useState<('HOLDING' | 'PENDING' | 'SOLD' | 'DROP')[]>(currentQuery.status || []);
+  // watch で現在値を取得
+  const startDate = watch('startDate');
+  const endDate = watch('endDate');
+  const purchaseStartDate = watch('purchaseStartDate');
+  const purchaseEndDate = watch('purchaseEndDate');
+  const mainUsage = watch('mainUsage');
+  const acquisitionRoute = watch('acquisitionRoute');
+  const status = watch('status');
+  const dropReason = watch('dropReason');
+  // watch('others') 仅在必要时直接调用即可，无需额外変数
 
-  //TODO: ドロップ理由一元化
-  const [dropReason, setDropReason] = useState<('PRICE' | 'LOCATION' | 'COMPETITION' | 'OTHER')[]>(
-    currentQuery.dropReason || []
-  );
-
-  //TODO: その他の項目一元化
-  const [others, setOthers] = useState<string[]>(currentQuery.others || []);
-
+  // 外部から渡されたクエリが変わったらリセット
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
-    setStartDate(currentQuery.evaluationStartFrom ? dayjs(currentQuery.evaluationStartFrom) : null);
-    setEndDate(currentQuery.evaluationStartTo ? dayjs(currentQuery.evaluationStartTo) : null);
-    setPurchaseStartDate(currentQuery.purchaseDateFrom ? dayjs(currentQuery.purchaseDateFrom) : null);
-    setPurchaseEndDate(currentQuery.purchaseDateTo ? dayjs(currentQuery.purchaseDateTo) : null);
-    setMainUsage(currentQuery.mainUsage || []);
-    setAcquisitionRoute(currentQuery.acquisitionRoute || []);
-    setStatus(currentQuery.status || []);
-    setDropReason(currentQuery.dropReason || []);
-    setOthers(currentQuery.others || []);
+    reset(defaultValues);
   }, [currentQuery]);
 
+  // react-hook-form でバリデーションを行うため、個別の useEffect は不要
+
   const handleMainUsageChange = (value: string, checked: boolean) => {
+    const current = watch('mainUsage');
     if (checked) {
-      setMainUsage((prev) => [...prev, value]);
+      setValue('mainUsage', [...current, value]);
     } else {
-      setMainUsage((prev) => prev.filter((item) => item !== value));
+      setValue(
+        'mainUsage',
+        current.filter((item) => item !== value)
+      );
     }
   };
 
   const handleAcquisitionRouteChange = (value: 'DIRECT' | 'DOMESTIC' | 'INTERMEDIATION', checked: boolean) => {
+    const current = watch('acquisitionRoute');
     if (checked) {
-      setAcquisitionRoute((prev) => [...prev, value]);
+      setValue('acquisitionRoute', [...current, value]);
     } else {
-      setAcquisitionRoute((prev) => prev.filter((item) => item !== value));
+      setValue(
+        'acquisitionRoute',
+        current.filter((item) => item !== value)
+      );
     }
   };
 
   const handleStatusChange = (value: 'HOLDING' | 'PENDING' | 'SOLD' | 'DROP', checked: boolean) => {
+    const current = watch('status');
     if (checked) {
-      setStatus((prev) => [...prev, value]);
+      setValue('status', [...current, value]);
     } else {
-      setStatus((prev) => prev.filter((item) => item !== value));
+      setValue(
+        'status',
+        current.filter((item) => item !== value)
+      );
     }
   };
 
   const handleDropReasonChange = (value: 'PRICE' | 'LOCATION' | 'COMPETITION' | 'OTHER', checked: boolean) => {
+    const current = watch('dropReason');
     if (checked) {
-      setDropReason((prev) => [...prev, value]);
+      setValue('dropReason', [...current, value]);
     } else {
-      setDropReason((prev) => prev.filter((item) => item !== value));
+      setValue(
+        'dropReason',
+        current.filter((item) => item !== value)
+      );
     }
   };
 
-  const handleAddOther = (keyword: string) => {
-    setOthers((prev) => [...prev, keyword]);
-  };
+  // KeywordInput への追加／削除は Controller 内で直接処理しているため、補助関数は不要
 
-  const handleRemoveOther = (keyword: string) => {
-    setOthers((prev) => prev.filter((item) => item !== keyword));
-  };
-
-  const handleSearchProperties = () => {
+  const onSubmit = (data: FormValues) => {
     const query: SearchPropertiesQuery = {
-      mainUsage: mainUsage.length > 0 ? mainUsage : undefined,
-      acquisitionRoute: acquisitionRoute.length > 0 ? acquisitionRoute : undefined,
-      status: status.length > 0 ? status : undefined,
-      dropReason: dropReason.length > 0 ? dropReason : undefined,
-      evaluationStartFrom: startDate?.format('YYYY-MM-DD'),
-      evaluationStartTo: endDate?.format('YYYY-MM-DD'),
-      purchaseDateFrom: purchaseStartDate?.format('YYYY-MM-DD'),
-      purchaseDateTo: purchaseEndDate?.format('YYYY-MM-DD'),
-      others: others.length > 0 ? others : undefined,
+      mainUsage: data.mainUsage.length > 0 ? data.mainUsage : undefined,
+      acquisitionRoute: data.acquisitionRoute.length > 0 ? data.acquisitionRoute : undefined,
+      status: data.status.length > 0 ? data.status : undefined,
+      dropReason: data.dropReason.length > 0 ? data.dropReason : undefined,
+      evaluationStartFrom: data.startDate?.format('YYYY-M-D'),
+      evaluationStartTo: data.endDate?.format('YYYY-M-D'),
+      purchaseDateFrom: data.purchaseStartDate?.format('YYYY-M-D'),
+      purchaseDateTo: data.purchaseEndDate?.format('YYYY-M-D'),
+      others: data.others.length > 0 ? data.others : undefined,
     };
 
     const cleanQuery = Object.fromEntries(Object.entries(query).filter(([_, value]) => value !== undefined));
@@ -119,16 +182,17 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
   };
 
   const handleClear = () => {
-    setStartDate(null);
-    setEndDate(null);
-    setPurchaseStartDate(null);
-    setPurchaseEndDate(null);
-    setMainUsage([]);
-    setAcquisitionRoute([]);
-    setStatus([]);
-    setDropReason([]);
-    setOthers([]);
-    // onSearch({});
+    reset({
+      startDate: null,
+      endDate: null,
+      purchaseStartDate: null,
+      purchaseEndDate: null,
+      mainUsage: [],
+      acquisitionRoute: [],
+      status: [],
+      dropReason: [],
+      others: [],
+    });
   };
 
   return (
@@ -337,56 +401,72 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
         {
           label: '検討開始日',
           children: (
-            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
-              <DatePicker
-                label='YYY/M/D'
-                value={startDate}
-                onChange={(newValue) => {
-                  setStartDate(newValue);
-                }}
-              />
-              <Typography variant='body_sm_regular'>~</Typography>
-              <DatePicker
-                label='YYY/M/D'
-                value={endDate}
-                onChange={(newValue) => {
-                  setEndDate(newValue);
-                }}
-              />
+            <Stack spacing={0.5} sx={{ color: 'common.white', maxWidth: '100%' }}>
+              <Stack spacing={0.5} direction='row'>
+                <DatePicker
+                  value={startDate}
+                  onChange={(newValue) => {
+                    setValue('startDate', newValue);
+                  }}
+                />
+                <Typography variant='body_sm_regular'>~</Typography>
+                <DatePicker
+                  value={endDate}
+                  onChange={(newValue) => {
+                    setValue('endDate', newValue);
+                  }}
+                />
+              </Stack>
+              {errors.endDate && (
+                <Typography variant='caption' color='error'>
+                  {errors.endDate.message as string}
+                </Typography>
+              )}
             </Stack>
           ),
         },
         {
           label: '購入日',
           children: (
-            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
-              <DatePicker
-                label='YYY/M/D'
-                value={purchaseStartDate}
-                onChange={(newValue) => {
-                  setPurchaseStartDate(newValue);
-                }}
-              />
-              <Typography variant='body_sm_regular'>~</Typography>
-              <DatePicker
-                label='YYY/M/D'
-                value={purchaseEndDate}
-                onChange={(newValue) => {
-                  setPurchaseEndDate(newValue);
-                }}
-              />
+            <Stack spacing={0.5} sx={{ color: 'common.white', maxWidth: '100%' }}>
+              <Stack spacing={0.5} direction='row'>
+                <DatePicker
+                  value={purchaseStartDate}
+                  onChange={(newValue) => {
+                    setValue('purchaseStartDate', newValue);
+                  }}
+                />
+                <Typography variant='body_sm_regular'>~</Typography>
+                <DatePicker
+                  value={purchaseEndDate}
+                  onChange={(newValue) => {
+                    setValue('purchaseEndDate', newValue);
+                  }}
+                />
+              </Stack>
+              {errors.purchaseEndDate && (
+                <Typography variant='caption' color='error'>
+                  {errors.purchaseEndDate.message as string}
+                </Typography>
+              )}
             </Stack>
           ),
         },
         {
           label: 'その他の項目',
           children: (
-            <KeywordInput
-              keywords={others}
-              onAddKeyword={handleAddOther}
-              onRemoveKeyword={handleRemoveOther}
-              placeholder='単語を入力してください'
-              sx={{ color: 'common.white' }}
+            <Controller
+              name='others'
+              control={control}
+              render={({ field }) => (
+                <KeywordInput
+                  keywords={field.value}
+                  onAddKeyword={(kw) => field.onChange([...field.value, kw])}
+                  onRemoveKeyword={(kw) => field.onChange(field.value.filter((v: string) => v !== kw))}
+                  placeholder='単語を入力してください'
+                  sx={{ color: 'common.white' }}
+                />
+              )}
             />
           ),
         },
@@ -402,7 +482,7 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
             variant='contained'
             color='primary'
             sx={{ flexGrow: 1, color: 'common.white' }}
-            onClick={handleSearchProperties}
+            onClick={handleSubmit(onSubmit)}
             loading={isLoading}
           >
             絞り込む
