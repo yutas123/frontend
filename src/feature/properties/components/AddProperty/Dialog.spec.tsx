@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { AddPropertyDialog } from './Dialog';
 
+// TODOモックを使わないようにする
+
 // モック: 登録完了フック
 vi.mock('../../hooks/useRegistrationComplete', () => ({
   useRegistrationComplete: vi.fn(() => ({
@@ -17,19 +19,17 @@ vi.mock('@/feature/properties/services', () => ({
 
 describe('AddPropertyDialog', () => {
   const mockMethod = () => {};
-  
+
   it('ダイアログコンポーネントがレンダリングされる', async () => {
     const open = true;
 
-    const { container } = render(
-      <AddPropertyDialog open={open} onClose={mockMethod}></AddPropertyDialog>
-    );
+    const { container } = render(<AddPropertyDialog open={open} onClose={mockMethod}></AddPropertyDialog>);
 
     // MUIのDialogはPortal経由でレンダリングされるため、
     // container.firstChildではなく、コンポーネントの存在を別の方法で確認
     // コンポーネント自体はレンダリングされているので、containerが存在することを確認
     expect(container).toBeTruthy();
-    
+
     // または、Portalでレンダリングされたダイアログをdocument全体で確認
     const dialog = document.querySelector('[role="dialog"]');
     expect(dialog).toBeTruthy();
@@ -38,9 +38,7 @@ describe('AddPropertyDialog', () => {
   it('ダイアログが閉じているときは非表示になる', async () => {
     const open = false;
 
-    const { container } = render(
-      <AddPropertyDialog open={open} onClose={mockMethod}></AddPropertyDialog>
-    );
+    const { container } = render(<AddPropertyDialog open={open} onClose={mockMethod}></AddPropertyDialog>);
 
     expect(container.firstChild).toBeFalsy();
   });
@@ -49,9 +47,7 @@ describe('AddPropertyDialog', () => {
     const open = true;
     const mockOnClose = vi.fn();
 
-    render(
-      <AddPropertyDialog open={open} onClose={mockOnClose}></AddPropertyDialog>
-    );
+    render(<AddPropertyDialog open={open} onClose={mockOnClose}></AddPropertyDialog>);
 
     expect(typeof mockOnClose).toBe('function');
   });
