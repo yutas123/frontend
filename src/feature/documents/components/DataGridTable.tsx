@@ -50,9 +50,10 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
     setMenuAnchorEl(null);
     setMenuDocId(null);
   };
-  // url 未定
+  // TODO: 物件詳細画面のquery設定
   const handleClickFile = (path: string) => {
-    router.push(path);
+    router.push('/properties/documents/details');
+    console.log(path);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
