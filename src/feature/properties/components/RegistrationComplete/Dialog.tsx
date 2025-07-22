@@ -8,51 +8,50 @@ import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/use
 interface RegistrationCompleteDialogProps {
   open: boolean;
   onClose: () => void;
+  propertyId: string;
 }
 
-export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({ open, onClose }) => {
-  const onNext = () => {
-    onClose();
-  };
-
+export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProps> = ({
+  open,
+  onClose,
+  propertyId,
+}) => {
   return (
-    <Dialog maxWidth='xs' open={open} data-id-spec='RegistrationComplete_PRP-01-03-A'>
-      <DialogContent dividers>
-        <Stack
-          alignItems='center'
-          spacing={3}
+    <DocumentUploadDialogProvider>
+      <Dialog maxWidth='xs' open={open}>
+        <DialogContent dividers>
+          <Stack
+            alignItems='center'
+            spacing={3}
+            sx={(theme) => ({
+              padding: theme.spacing(2.5, 3),
+            })}
+          >
+            <Typography variant='body_md_bold'>物件登録が完了しました</Typography>
+            <Typography variant='body_md_regular' align='center'>
+              解析書類がある場合、続けて書類をアップロードできます。アップロードをしますか？
+            </Typography>
+          </Stack>
+        </DialogContent>
+
+        <DialogActions
           sx={(theme) => ({
-            padding: theme.spacing(2.5, 3),
+            padding: theme.spacing(1.5),
+            justifyContent: 'center',
           })}
         >
-          <Typography variant='body_md_bold'>物件登録が完了しました</Typography>
-          <Typography variant='body_md_regular' align='center'>
-            解析書類がある場合、続けて書類をアップロードできます。アップロードをしますか？
-          </Typography>
-        </Stack>
-      </DialogContent>
-
-      <DialogActions
-        sx={(theme) => ({
-          padding: theme.spacing(1.5),
-          justifyContent: 'center',
-        })}
-      >
-        <Stack direction='row' spacing={2}>
-          <Button variant='outlined' onClick={onClose}>
-            スキップ
-          </Button>
-          <DocumentUploadDialogProvider>
-            <DocumentUploadButton
-              variant='contained'
-              onClick={onNext}
-              data-id-spec='RagistrationComplete_PRP-01-03-A-4'
-            >
-              アップロード
-            </DocumentUploadButton>
-          </DocumentUploadDialogProvider>
-        </Stack>
-      </DialogActions>
-    </Dialog>
+          <Stack direction='row' spacing={2}>
+            <Button variant='outlined' onClick={onClose}>
+              スキップ
+            </Button>
+            <div onClickCapture={onClose}>
+              <DocumentUploadButton propertyId={propertyId} variant='contained'>
+                アップロード
+              </DocumentUploadButton>
+            </div>
+          </Stack>
+        </DialogActions>
+      </Dialog>
+    </DocumentUploadDialogProvider>
   );
 };
