@@ -45,13 +45,7 @@ const Header = () => {
   }, [pathname]);
 
   return (
-    <Stack
-      direction='row'
-      spacing={1}
-      sx={{
-        p: 2,
-      }}
-    >
+    <Stack direction='row' spacing={1} sx={{ mb: 2 }}>
       {tabs.map((tab) => (
         <TabButton
           key={tab.url}

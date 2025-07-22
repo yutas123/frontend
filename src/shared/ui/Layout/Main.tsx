@@ -1,14 +1,14 @@
-import { Box } from '@mui/material';
+import { Stack, type StackProps } from '@mui/system';
 
-export interface MainProps {
+export interface MainProps extends StackProps {
   children: React.ReactNode;
 }
 
-const Main: React.FC<MainProps> = ({ children }) => {
+const Main: React.FC<MainProps> = ({ children, ...props }) => {
   return (
-    <Box component='main' sx={{ flexGrow: 1 }}>
+    <Stack component='main' {...props}>
       {children}
-    </Box>
+    </Stack>
   );
 };
 

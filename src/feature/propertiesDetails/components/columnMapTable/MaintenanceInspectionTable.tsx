@@ -47,20 +47,16 @@ export default function MaintenanceInspectionTable({ propertyId }: MaintenanceIn
       width: 200,
       valueGetter: ({ value }) => dayjs(value).format('YYYY/MM/DD HH:mm'),
     },
+    // TODO: ダミーデータのため、空の列を追加
+    { field: 'empty', headerName: '', width: 160 },
+    // TODO: ダミーデータのため、空の列を追加
+    { field: 'empty', headerName: '', width: 160 },
   ];
-
-  if (isLoading) {
-    return <div>読み込み中...</div>;
-  }
-
-  if (error) {
-    return <div>エラー: {error}</div>;
-  }
 
   // TODO: 実際のメンテナンス・点検データを使用してテーブルを実装
   if (propertyDetails) {
     console.log('Maintenance inspection data:', propertyDetails);
   }
 
-  return <GenericDataGrid rows={maintenanceInspectionDummy} columns={columns} />;
+  return <GenericDataGrid rows={maintenanceInspectionDummy} columns={columns} loading={isLoading} />;
 }

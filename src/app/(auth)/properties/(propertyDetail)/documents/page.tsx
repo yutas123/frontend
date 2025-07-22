@@ -1,6 +1,5 @@
 'use client';
 
-import { Container } from '@mui/system';
 import { useEffect, useState } from 'react';
 import { SideBar } from '@/feature/documents/components/Sidebar';
 import TableWrapper from '@/feature/documents/components/TableWrapper';
@@ -41,9 +40,7 @@ export default function PropertiesDocumentsPage() {
       >
         {/* TODO : 解析中、親の共通レイアウト調整 */}
         {/* <ProcessingBanner /> */}
-        <Container>
-          <TableWrapper propertyId={propertyId} />
-        </Container>
+        <TableWrapper propertyId={propertyId} />
       </NarrowDownLayout>
     </DocumentsProvider>
   );

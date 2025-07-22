@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { Button, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
@@ -9,6 +8,8 @@ import { z } from 'zod';
 import type { SearchPropertiesQuery } from '@/feature/properties/types/properties';
 import { KeywordInput } from '@/modules/common/KeywordInput';
 import NarrowDownDrawer from '@/shared/ui/NarrowDownDrawer';
+import Checkbox from '@/shared/ui/NarrowDownDrawer/Checbox';
+import DatePicker from '@/shared/ui/NarrowDownDrawer/DatePicker';
 
 interface SideBarProps {
   isOpen: boolean;
@@ -17,7 +18,6 @@ interface SideBarProps {
   isLoading: boolean;
   currentQuery?: SearchPropertiesQuery;
 }
-
 
 const dayjsSchema = z
   .custom<Dayjs>((val) => val === null || dayjs.isDayjs(val), {
@@ -169,10 +169,10 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
       acquisitionRoute: data.acquisitionRoute.length > 0 ? data.acquisitionRoute : undefined,
       status: data.status.length > 0 ? data.status : undefined,
       dropReason: data.dropReason.length > 0 ? data.dropReason : undefined,
-      evaluationStartFrom: data.startDate?.format('YYYY-MM-DD'),
-      evaluationStartTo: data.endDate?.format('YYYY-MM-DD'),
-      purchaseDateFrom: data.purchaseStartDate?.format('YYYY-MM-DD'),
-      purchaseDateTo: data.purchaseEndDate?.format('YYYY-MM-DD'),
+      evaluationStartFrom: data.startDate?.format('YYYY-M-D'),
+      evaluationStartTo: data.endDate?.format('YYYY-M-D'),
+      purchaseDateFrom: data.purchaseStartDate?.format('YYYY-M-D'),
+      purchaseDateTo: data.purchaseEndDate?.format('YYYY-M-D'),
       others: data.others.length > 0 ? data.others : undefined,
     };
 
@@ -404,7 +404,6 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
             <Stack spacing={0.5} sx={{ color: 'common.white', maxWidth: '100%' }}>
               <Stack spacing={0.5} direction='row'>
                 <DatePicker
-                  label='YYY/M/D'
                   value={startDate}
                   onChange={(newValue) => {
                     setValue('startDate', newValue);
@@ -412,7 +411,6 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
                 />
                 <Typography variant='body_sm_regular'>~</Typography>
                 <DatePicker
-                  label='YYY/M/D'
                   value={endDate}
                   onChange={(newValue) => {
                     setValue('endDate', newValue);
@@ -433,7 +431,6 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
             <Stack spacing={0.5} sx={{ color: 'common.white', maxWidth: '100%' }}>
               <Stack spacing={0.5} direction='row'>
                 <DatePicker
-                  label='YYY/M/D'
                   value={purchaseStartDate}
                   onChange={(newValue) => {
                     setValue('purchaseStartDate', newValue);
@@ -441,7 +438,6 @@ export const SideBar = ({ isOpen, onToggle, onSearch, isLoading, currentQuery = 
                 />
                 <Typography variant='body_sm_regular'>~</Typography>
                 <DatePicker
-                  label='YYY/M/D'
                   value={purchaseEndDate}
                   onChange={(newValue) => {
                     setValue('purchaseEndDate', newValue);

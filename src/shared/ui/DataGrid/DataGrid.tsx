@@ -5,7 +5,6 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
   border: 'none',
   borderRadius: '0',
   backgroundColor: theme.palette.mode === 'light' ? '#ffffff' : '#121212',
-  minHeight: '591px',
 
   [`& .${gridClasses.columnHeader}`]: {
     backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[200] : '#FFFFFF',
@@ -17,7 +16,7 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
 
   [`& .${gridClasses.cell}`]: {
     color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[700] : '#FFFFFF',
-    fontSize: '0.75rem',
+    fontSize: theme.typography.body_sm_regular,
     fontWeight: 400,
     borderBottom: `1px solid ${theme.palette.mode === 'light' ? theme.palette.grey[200] : theme.palette.grey[800]}`,
   },
@@ -46,5 +45,5 @@ export interface DataGridProps extends MuiDataGridProps {
 }
 
 export const DataGrid: React.FC<DataGridProps> = (props) => {
-  return <StyledDataGrid {...props} />;
+  return <StyledDataGrid {...props} disableColumnMenu hideFooter={true} />;
 };

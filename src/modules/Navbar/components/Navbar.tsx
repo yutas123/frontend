@@ -15,6 +15,10 @@ export const Navbar: React.FC = () => {
       logo={<Logo />}
       navbarItem={[<NavbarItems key='navbar-items' />]}
       toolbar={[<ToolbarItems key='toolbar-items' />]}
+      sx={{
+        backgroundColor: 'transparent',
+        minHeight: 40,
+      }}
     />
   );
 };

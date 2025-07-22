@@ -1,6 +1,6 @@
 'use client';
 
-import { FormControl, MenuItem, Select } from '@mui/material';
+import { FormControl, MenuItem, Stack } from '@mui/material';
 import type { GridColDef, GridPaginationModel } from '@mui/x-data-grid';
 import { useRouter } from 'next/navigation';
 import type React from 'react';
@@ -13,12 +13,22 @@ import {
   PROPERTY_STATUS_OPTIONS,
 } from '@/feature/properties/types/schema';
 import { updateProperty } from '@/feature/propertiesDetails/services';
+import MultiLineText from '@/modules/common/MultiLineText';
 import { DataGrid } from '@/shared/ui/DataGrid';
+import Select from '@/shared/ui/DataGrid/Select';
 
 interface PropertiesTableProps {
   properties: SearchPropertiesResponse | undefined;
   isLoading: boolean;
 }
+
+// TODO: KEYを一元管理
+const STATUS_COLOR_MAP = {
+  HOLDING: 'is-amber',
+  PENDING: 'is-blue',
+  SOLD: 'is-grey',
+  DROP: 'is-grey',
+} as const;
 
 /**
  * サーバーページネーションも可能
@@ -155,20 +165,20 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'mainUsage',
       headerName: '主要用途',
-      width: 120,
+      width: 105,
     },
     {
       field: 'location',
       headerName: '所在地',
       flex: 1,
-      minWidth: 200,
+      minWidth: 150,
     },
     {
       field: 'assigneeId',
       headerName: '担当者名',
-      width: 120,
+      width: 140,
       valueFormatter: (value) => {
-        // assigneeIdから担当者名を取得（実際のデータでは別のマッピングが必要）
+        // TODO: assigneeIdから担当者名を取得（実際のデータでは別のマッピングが必要）
         if (value === 'user-123') return '田中ゆうき';
         if (value === 'user-456') return '五十嵐なおこ';
         return value || '';
@@ -177,73 +187,61 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'acquisitionRoute',
       headerName: '情報入手ルート',
-      width: 130,
+      width: 120,
       renderCell: (params) => (
-        <FormControl size='small' fullWidth>
-          <Select
-            value={params.value || ''}
-            onChange={(e) => handleFieldChange(params.id.toString(), 'acquisitionRoute', e.target.value)}
-            onClick={(e) => e.stopPropagation()}
-            displayEmpty
-            variant='standard'
-            disableUnderline
-            sx={{
-              '& .MuiSelect-select': {
-                padding: '4px 8px',
-                fontSize: '0.875rem',
-              },
-            }}
-          >
-            {ACQUISITION_ROUTE_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <Stack alignItems='center' justifyContent='center' height='100%'>
+          <FormControl size='small' fullWidth>
+            <Select
+              value={params.value || ''}
+              onChange={(e) => handleFieldChange(params.id.toString(), 'acquisitionRoute', e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {ACQUISITION_ROUTE_OPTIONS.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Stack>
       ),
     },
     {
       field: 'status',
       headerName: 'ステータス',
-      width: 120,
+      width: 130,
       renderCell: (params) => (
-        <FormControl size='small' fullWidth>
-          <Select
-            value={params.value || ''}
-            onChange={(e) => handleFieldChange(params.id.toString(), 'status', e.target.value)}
-            onClick={(e) => e.stopPropagation()}
-            displayEmpty
-            variant='standard'
-            disableUnderline
-            sx={{
-              '& .MuiSelect-select': {
-                padding: '4px 8px',
-                fontSize: '0.875rem',
-              },
-            }}
-          >
-            {PROPERTY_STATUS_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <Stack alignItems='center' justifyContent='center' height='100%'>
+          <FormControl size='small' fullWidth>
+            <Select
+              value={params.value || ''}
+              onChange={(e) => handleFieldChange(params.id.toString(), 'status', e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+              className={STATUS_COLOR_MAP[params.value as keyof typeof STATUS_COLOR_MAP]}
+            >
+              {PROPERTY_STATUS_OPTIONS.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Stack>
       ),
     },
     {
       field: 'evaluationStartDate',
       headerName: '検討開始日',
-      width: 110,
+      width: 97,
       valueFormatter: (value) => {
         return new Date(value).toLocaleDateString('ja-JP');
       },
     },
     {
       field: 'dealDeadline',
-      headerName: '優先交渉期限',
-      width: 100,
+      renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
+      headerName: '優先\n交渉期限',
+      width: 68,
       valueFormatter: (value) => {
         return value ? '有' : '無';
       },
@@ -251,7 +249,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'purchaseDate',
       headerName: '購入日',
-      width: 110,
+      width: 97,
       valueFormatter: (value) => {
         return new Date(value).toLocaleDateString('ja-JP');
       },
@@ -261,45 +259,40 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       headerName: 'ドロップ理由',
       width: 120,
       renderCell: (params) => (
-        <FormControl size='small' fullWidth>
-          <Select
-            value={params.value || ''}
-            onChange={(e) => handleFieldChange(params.id.toString(), 'dropReason', e.target.value)}
-            displayEmpty
-            variant='standard'
-            disableUnderline
-            onClick={(e) => e.stopPropagation()}
-            sx={{
-              '& .MuiSelect-select': {
-                padding: '4px 8px',
-                fontSize: '0.875rem',
-              },
-            }}
-          >
-            <MenuItem value=''>
-              <em>-</em>
-            </MenuItem>
-            {DROP_REASON_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
+        <Stack alignItems='center' justifyContent='center' height='100%'>
+          <FormControl size='small' fullWidth>
+            <Select
+              value={params.value || ''}
+              onChange={(e) => handleFieldChange(params.id.toString(), 'dropReason', e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <MenuItem value=''>
+                <em>-</em>
               </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+              {DROP_REASON_OPTIONS.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Stack>
       ),
     },
     {
       field: 'inspectionNotes',
-      headerName: '定期点検指摘事項',
-      width: 120,
+      renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
+      headerName: '定期\n点検指摘事項',
+      width: 68,
       valueFormatter: (value) => {
         return value ? '有' : '無';
       },
     },
     {
       field: 'missingDocuments',
-      headerName: '不足書類',
-      width: 100,
+      renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
+      headerName: '不足\n書類',
+      width: 44,
       valueFormatter: (value) => {
         return value ? '有' : '無';
       },
