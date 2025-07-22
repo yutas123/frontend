@@ -16,7 +16,7 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
   };
 
   return (
-    <Dialog maxWidth='xs' open={open}>
+    <Dialog maxWidth='xs' open={open} data-id-spec='RegistrationComplete_PRP-01-03-A'>
       <DialogContent dividers>
         <Stack
           alignItems='center'
@@ -43,7 +43,11 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
             スキップ
           </Button>
           <DocumentUploadDialogProvider>
-            <DocumentUploadButton variant='contained' onClick={onNext}>
+            <DocumentUploadButton
+              variant='contained'
+              onClick={onNext}
+              data-id-spec='RagistrationComplete_PRP-01-03-A-4'
+            >
               アップロード
             </DocumentUploadButton>
           </DocumentUploadDialogProvider>
