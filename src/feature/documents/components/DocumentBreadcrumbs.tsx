@@ -15,7 +15,7 @@ export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ curren
 
   return (
     <Breadcrumbs aria-label='breadcrumb' sx={{ pl: 4 }}>
-      <Link component='button' underline='hover' onClick={() => onCrumbClick('')}>
+      <Link component='button' underline='hover' onClick={() => onCrumbClick('/')}>
         書類一覧
       </Link>
 

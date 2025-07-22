@@ -41,6 +41,7 @@
       "devDependencies": {
         "@biomejs/biome": "^2.0.6",
         "@chromatic-com/storybook": "^4.0.1",
+        "@fontsource/noto-sans-jp": "^5.2.6",
         "@stoplight/prism-cli": "^5.14.2",
         "@storybook/addon-a11y": "^9.0.15",
         "@storybook/addon-designs": "^10.0.1",
@@ -282,6 +283,8 @@
     "@floating-ui/utils": ["@floating-ui/utils@0.2.10", "", {}, "sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ=="],
 
     "@fontsource/material-icons": ["@fontsource/material-icons@5.2.5", "", {}, "sha512-9k0LBRVgResIeD+vC/epYmm/awN2k2L8twwEtUWQ3FHluMi+7PbISOpXqksvfqPn9FJy4/KEeWOhFTR/SrbhNw=="],
+
+    "@fontsource/noto-sans-jp": ["@fontsource/noto-sans-jp@5.2.6", "", {}, "sha512-BvUHYZKL87yWGRNFqInxDciU/Czp6klOEcB9l/6CnjMN77F5jc21r/A4XkMx46eY8FzVvfjCYTYUB4zExlX2Ww=="],
 
     "@fontsource/roboto": ["@fontsource/roboto@5.2.5", "", {}, "sha512-70r2UZ0raqLn5W+sPeKhqlf8wGvUXFWlofaDlcbt/S3d06+17gXKr3VNqDODB0I1ASme3dGT5OJj9NABt7OTZQ=="],
 
