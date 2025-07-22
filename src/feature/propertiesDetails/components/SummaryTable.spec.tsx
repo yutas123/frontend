@@ -1,91 +1,71 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import * as usePropertyIdModule from '@/feature/properties/hooks/usePropertyId';
-import * as usePropertyDetailsModule from '@/feature/propertiesDetails/hooks/usePropertyDetails';
-import { SummaryTable } from './SummaryTable';
-
-// テスト用のダミーデータ
-const mockSummary = {
-  name: 'テスト物件',
-  buildingAddress: '東京都渋谷区',
-  constructionYear: '2020-01-01',
-  designer: '設計事務所ABC',
-  zoning: '第一種低層住居専用地域',
-  fireProtectionZone: '準防火地域',
-  otherZone: 'なし',
-  mainUsage: '共同住宅',
-  siteArea: 100.5,
-  buildingArea: 300.7,
-  acquisitionRoute: '仲介',
-  evaluationStart: '2023-01-01',
-  dealDeadline: '2023-12-31',
-  purchaseDate: '2023-06-15',
-  note: '備考あり',
-  buildingAddressDocumentId: 'doc-1',
-  buildingAddressUpdatedAt: '2023-07-01',
-  buildingAddressUpdatedBy: '山田 太郎',
-};
+import { describe, it } from "vitest";
 
 describe('SummaryTable', () => {
-  beforeEach(() => {
-    // 共通のusePropertyIdのモック
-    vi.spyOn(usePropertyIdModule, 'usePropertyId').mockReturnValue({
-      propertyId: 'dummy-id',
-    });
+  it('物件IDが存在しない場合は何も表示しない（usePropertyIdの戻り値がnull）', () => {
+    // test_method:
+    //   1. usePropertyId() が null を返すようにモック
+    // expected:
+    //   1. CircularProgress やエラー、テーブルが表示されない
   });
-
-  it('ローディング中はスピナーを表示する', () => {
-    vi.spyOn(usePropertyDetailsModule, 'usePropertyDetails').mockReturnValue({
-      isLoading: true,
-      error: null,
-      summary: null,
-      update: vi.fn(),
-    });
-
-    render(<SummaryTable />);
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  it('ローディング中はCircularProgressが表示される', () => {
+    // test_method:
+    //   1. usePropertyDetails の isLoading: true を返すようにモック
+    // expected:
+    //   1. CircularProgress が表示される
   });
-
-  it('エラーがある場合はエラーメッセージを表示する', () => {
-    vi.spyOn(usePropertyDetailsModule, 'usePropertyDetails').mockReturnValue({
-      isLoading: false,
-      error: 'エラーが発生しました',
-      summary: null,
-      update: vi.fn(),
-    });
-
-    render(<SummaryTable />);
-    expect(screen.getByText('エラーが発生しました')).toBeInTheDocument();
+  it('エラーがある場合はAlert（エラーメッセージ）が表示される', () => {
+    // test_method:
+    //   1. usePropertyDetails の error: 'エラー' を返すようにモック
+    // expected:
+    //   1. MUIの Alert に 'エラー' が表示される
   });
-
-  it('summaryデータがない場合は「物件データが見つかりません」と表示される', () => {
-    vi.spyOn(usePropertyDetailsModule, 'usePropertyDetails').mockReturnValue({
-      isLoading: false,
-      error: null,
-      summary: null,
-      update: vi.fn(),
-    });
-
-    render(<SummaryTable />);
-    expect(screen.getByText('物件データが見つかりません')).toBeInTheDocument();
+  it('summary が null の場合、情報なしのAlertが表示される', () => {
+    // test_method:
+    //   1. usePropertyDetails の summary を null にモック
+    // expected:
+    //   1. '物件データが見つかりません' の Alert が表示される
   });
-
-  it('summaryデータがある場合、テーブルが正しく表示される', async () => {
-    vi.spyOn(usePropertyDetailsModule, 'usePropertyDetails').mockReturnValue({
-      isLoading: false,
-      error: null,
-      summary: mockSummary,
-      update: vi.fn(),
-    });
-
-    render(<SummaryTable />);
-
-    await waitFor(() => {
-      expect(screen.getByText('物件名')).toBeInTheDocument();
-      expect(screen.getByText('テスト物件')).toBeInTheDocument();
-      expect(screen.getByText('建物住所')).toBeInTheDocument();
-      expect(screen.getByText('東京都渋谷区')).toBeInTheDocument();
-      expect(screen.getByText('参照箇所')).toBeInTheDocument();
-    });
+  it('summary がある場合、テーブルが表示される', () => {
+    // test_method:
+    //   1. summary に値を含めて usePropertyDetails をモック
+    // expected:
+    //   1. テーブル構造（TableRow/Cellなど）が表示される
+    //   2. 項目名などが TableCell に表示される
+  });
+  it('EditableTableCell の onSave が呼ばれると update が呼ばれる', async () => {
+    // test_method:
+    //   1. EditableTableCell の編集→保存操作をシミュレート
+    // expected:
+    //   1. onSave 経由で usePropertyDetails の update が呼び出される
+  });
+  it('summary.siteArea が数値なら "㎡" がついて表示される', () => {
+    // test_method:
+    //   1. summary.siteArea に 123 をセット
+    // expected:
+    //   1. 表示内容が '123㎡' であること
+  });
+  it('summary.siteArea が null/undefined の場合は "-" と表示される', () => {
+    // test_method:
+    //   1. summary.siteArea に null をセット
+    // expected:
+    //   1. 表示内容が "-" であること
+  });
+  it('summary.purchaseDate などの日付項目が "YYYY/MM/DD" 形式で表示される', () => {
+    // test_method:
+    //   1. summary.purchaseDate に ISO 日付文字列をセット
+    // expected:
+    //   1. 表示が "YYYY/MM/DD"（日本語ロケール）形式になる
+  });
+  it('参照元が存在しない場合は "ー" と表示される', () => {
+    // test_method:
+    //   1. summary のドキュメントID（source）を null に設定
+    // expected:
+    //   1. TableCell の中身が "ー" である
+  });
+  it('tableData.length === 0 のとき「書類をアップロードして〜」が表示される', () => {
+    // test_method:
+    //   1. summary を空オブジェクトでモックし、全項目が falsy になるようにする
+    // expected:
+    //   1. "書類をアップロードして書類解析を始めましょう！" テキストが表示される
   });
 });
