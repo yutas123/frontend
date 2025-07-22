@@ -89,6 +89,12 @@ const mapFormDataToApiData = (formData: FormDataType) => {
   };
 };
 
+const maxLengthMap: Partial<Record<keyof FormDataType, number>> = {
+  propertyName: 100,
+  projectName: 100,
+  remarks: 300,
+};
+
 export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
   open,
   mode,
@@ -206,7 +212,13 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
                     fullWidth
                     multiline
                     value={formData[field.id] as string}
-                    onChange={(e) => handleChange(field.id, e.target.value)}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      const maxLength = maxLengthMap[field.id] ?? 100;
+                      if (value.length <= maxLength) {
+                        handleChange(field.id, value);
+                      }
+                    }}
                     error={field.id === 'propertyName' && propertyNameError}
                     helperText={field.id === 'propertyName' && propertyNameError ? '物件名は必須です' : ''}
                     disabled={isSaving}
