@@ -169,20 +169,6 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
       secondaryActionLabel={isEdit ? 'キャンセル' : '編集'}
     >
       <Stack spacing={2} sx={{ width: '100%' }}>
-        {!isEdit && (
-          <Stack direction='row' spacing={1} alignItems='center'>
-            <Typography variant='caption'>最終更新</Typography>
-            <Typography>
-              {formData.lastUpdated
-                ? new Date(formData.lastUpdated).toLocaleString('ja-JP', {
-                    dateStyle: 'short',
-                    timeStyle: 'short',
-                  })
-                : ''}
-            </Typography>
-          </Stack>
-        )}
-
         {fields.map((field) => (
           <Stack key={field.id} spacing={0}>
             {isEdit ? (
