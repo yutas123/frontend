@@ -11,10 +11,10 @@ jobs:
       - name: Trigger Devin Review
         run: |
             curl -X POST "https://api.devin.ai/v1/sessions" \
-             -H "Authorization: Bearer ${{secrets.DEVIN_API_KEY}}" \
+             -H "Authorization: Bearer ${{ secrets.DEVIN_API_KEY }}" \
              -H "Content-Type: application/json" \
             -d '{
-            "prompt": "PR: ${{ github.event.pull_request.html_url }\n\n このプルリクエストの修正をレビューしてください。\n\n 指摘結果をプルリクエストのコメントに追加してください。}",
+            "prompt": "PR: ${{ github.event.pull_request.html_url }} \n\n このプルリクエストの修正をレビューしてください。\n\n 指摘結果をプルリクエストのコメントに追加してください。}",
             "snapshot_id": "snapshot-a86cbe79ceda454f9b5f1b7fa4a34b9f",
             "playbook_id": "playbook-0a13b721510541f29bb3207bb09e3bf7"
             }'
