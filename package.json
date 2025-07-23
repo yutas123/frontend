@@ -46,6 +46,7 @@
     "@mui/x-tree-view": "^8.7.0",
     "@tanstack/react-query": "^5.81.5",
     "@tanstack/react-query-next-experimental": "^5.81.5",
+    "crypto-js": "^4.2.0",
     "dayjs": "^1.11.13",
     "js-yaml": "^4.1.0",
     "next": "15.3.5",

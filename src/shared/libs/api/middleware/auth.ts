@@ -1,4 +1,4 @@
-import { randomUUID } from 'crypto';
+import { randomUUID } from 'crypto-js';
 import type { Middleware } from 'openapi-fetch';
 import { useAuthStore } from '@/modules/auth/stores';
 
