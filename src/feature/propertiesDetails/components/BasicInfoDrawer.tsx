@@ -141,6 +141,11 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     }
   };
 
+  const handleCancelEdit = () => {
+    setFormData(mapApiDataToFormData(propertyDetails));
+    onCancelEdit();
+  };  
+
   const fields = [
     { id: 'propertyName', label: '物件名' },
     { id: 'projectName', label: 'プロジェクト名' },
@@ -169,7 +174,7 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
       onAction={isEdit ? handleSave : undefined}
       actionLabel={isEdit ? '保存' : undefined}
       actionLoading={isSaving}
-      onSecondaryAction={isEdit ? onCancelEdit : onEdit}
+      onSecondaryAction={isEdit ? handleCancelEdit : onEdit}
       secondaryActionLabel={isEdit ? 'キャンセル' : '編集'}
     >
       <Stack spacing={2} sx={{ width: '100%' }}>
