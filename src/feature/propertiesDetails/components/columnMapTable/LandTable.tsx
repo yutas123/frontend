@@ -14,8 +14,19 @@ interface LandTableProps {
 }
 
 export default function LandTable({ propertyId }: LandTableProps) {
-  const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
   const router = useRouter();
+  const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
+  if (isLoading) {
+    return <div>読み込み中...</div>;
+  }
+
+  if (error) {
+    return <div>エラー: {error}</div>;
+  }
+
+  // TODO: 実際の土地データを使用してテーブルを実装
+  // propertyDetails には API から取得したデータが含まれています
+  console.log('Land data:', propertyDetails);
 
   // URL未定
   const handleReferenceClick = (path: string) => {
