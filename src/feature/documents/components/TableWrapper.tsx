@@ -13,6 +13,7 @@ import { DocumentBreadcrumbs } from './DocumentBreadcrumbs';
 const convertApiDataToDocumentRow = (apiData: DocumentItemResponse[]): DocumentRow[] => {
   return apiData.map((item, index) => ({
     id: item.filePath || `item-${index}`, // filePathをIDとして使用、なければindex
+    fileId: item.id || '', // fileの場合のみ、idある、folderの場合は空
     type: item.type as 'file' | 'folder',
     name: item.name || '',
     filePath: item.filePath || '',
