@@ -38,6 +38,14 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'light' ? theme.palette.grey[50] : '#1e1e1e',
     borderTop: `1px solid ${theme.palette.mode === 'light' ? theme.palette.grey[300] : theme.palette.grey[700]}`,
   },
+
+  '& .MuiDataGrid-filler': {
+    '--DataGrid-rowBorderColor': 'transparent',
+  },
+
+  '& .MuiDataGrid-row': {
+    '--DataGrid-rowBorderColor': 'transparent',
+  },
 }));
 
 export interface DataGridProps extends MuiDataGridProps {
