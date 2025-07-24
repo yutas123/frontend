@@ -95,32 +95,26 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
   const watchedValues = watch();
 
   return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      maxWidth='sm'
-      fullWidth
-      slotProps={{
-        paper: {
-          sx: {
-            borderRadius: 2,
-            padding: 2,
-          },
-        },
-      }}
-    >
+    <Dialog open={open} onClose={handleClose} maxWidth='sm' fullWidth>
       <DialogTitle
         // TODO: 正しい書き方にする
         sx={{
           pb: 2,
           fontSize: '1.25rem',
           fontWeight: 'bold',
+          borderBottom: '1px solid #e0e0e0',
         }}
       >
         新規物件登録
       </DialogTitle>
 
-      <DialogContent>
+      <DialogContent
+        sx={(theme) => ({
+          '&.MuiDialogContent-root': {
+            paddingTop: `${theme.spacing(2.5)}`,
+          },
+        })}
+      >
         <Stack spacing={3}>
           <Stack spacing={1}>
             {/* TODO: mediumを正しい書き方にする */}
@@ -151,10 +145,14 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 size='medium'
                 disabled={isLoading}
                 error={!!errors.personInCharge}
+                sx={(theme) => ({
+                  '& .MuiSelect-select': {
+                    color: watchedValues.personInCharge ? 'inherit' : theme.palette.text.disabled,
+                  },
+                })}
               >
-                <MenuItem value=''>
-                  {/* TODO: emとはチェック */}
-                  <em>選択してください</em>
+                <MenuItem value='' disabled>
+                  選択してください
                 </MenuItem>
                 {staffOptions.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
@@ -183,10 +181,14 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 size='medium'
                 disabled={isLoading}
                 error={!!errors.informationSourceRoute}
+                sx={(theme) => ({
+                  '& .MuiSelect-select': {
+                    color: watchedValues.informationSourceRoute ? 'inherit' : theme.palette.text.disabled,
+                  },
+                })}
               >
-                <MenuItem value=''>
-                  {/* TODO: emとはチェック */}
-                  <em>選択してください</em>
+                <MenuItem value='' disabled>
+                  選択してください
                 </MenuItem>
                 {informationSourceOptions.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
