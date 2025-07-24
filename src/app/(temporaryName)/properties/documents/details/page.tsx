@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DocumentInformationDrawer } from '@/feature/documentsDetails/component/InformationDrawer';
+import { DocumentsDetailsInformationDrawer } from '@/feature/documentsDetails/component/InformationDrawer';
 import { DocumentsDetailsTitle } from '@/feature/documentsDetails/component/Title';
 
 /**
@@ -25,7 +25,7 @@ const PropertiesDocumentsDetailsPage: React.FC = () => {
     <>
       <DocumentsDetailsTitle title={dummyTitle} onClickButton={onClickInfo}></DocumentsDetailsTitle>
       {/* TODO: ここにPDFViewerを設置 */}
-      <DocumentInformationDrawer open={openDrawer} onClose={onCloseInfo} />
+      <DocumentsDetailsInformationDrawer open={openDrawer} onClose={onCloseInfo} />
     </>
   );
 };
