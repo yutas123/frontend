@@ -5,8 +5,8 @@ import { Box, CircularProgress, Divider, IconButton, Menu, MenuItem, paperClasse
 
 import type React from 'react';
 import { useState } from 'react';
+import { DocumentImportDialog } from '@/dummy/propertiesDetails/components/DocumentAnalysisResultDialog';
 import MenuTitle from '@/shared/ui/MenuTitle';
-import { DocumentImportDialog } from './DocumentAnalysisResultDialog';
 
 const ToolbarMenu = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
