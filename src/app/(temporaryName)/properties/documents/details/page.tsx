@@ -1,9 +1,8 @@
 'use client';
 
-import { Button, Typography } from '@mui/material';
 import { useState } from 'react';
 import { DocumentInformationDrawer } from '@/feature/documentsDetails/component/InformationDrawer';
-import { Title } from '@/shared/ui/Title';
+import { DocumentsDetailsTitle } from '@/feature/documentsDetails/component/Title';
 
 /**
  * 物件一覧画面
@@ -12,8 +11,8 @@ import { Title } from '@/shared/ui/Title';
  */
 
 const PropertiesDocumentsDetailsPage: React.FC = () => {
-  const title = 'ファイル名.pdf';
-  const [openDrawer, setOpenDrawer] = useState(false);
+  const dummyTitle = 'ファイル名.pdf';
+  const [openDrawer, setOpenDrawer] = useState(false); // TODO: Hooks useInfoDrawerを作成して置き換える
 
   const onClickInfo = () => {
     setOpenDrawer(true);
@@ -22,27 +21,10 @@ const PropertiesDocumentsDetailsPage: React.FC = () => {
     setOpenDrawer(false);
   };
 
-  const titleLeftSlot = [
-    <Typography key='left_1' variant='body_md_bold'>
-      {title}
-    </Typography>,
-  ];
-  const titleRightSlot = [
-    <Button
-      key='right_1'
-      variant='outlined'
-      sx={{
-        backgroundColor: 'common.white',
-      }}
-      onClick={onClickInfo}
-    >
-      書類情報
-    </Button>,
-  ];
-
   return (
     <>
-      <Title leftSlot={titleLeftSlot} rightSlot={titleRightSlot} />
+      <DocumentsDetailsTitle title={dummyTitle} onClickButton={onClickInfo}></DocumentsDetailsTitle>
+      {/* TODO: ここにPDFViewerを設置 */}
       <DocumentInformationDrawer open={openDrawer} onClose={onCloseInfo} />
     </>
   );
