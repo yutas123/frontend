@@ -257,7 +257,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'dropReason',
       headerName: 'ドロップ理由',
-      minwidth: 120,
+      minWidth: 120,
       renderCell: (params) => (
         <Stack alignItems='center' justifyContent='center' height='100%'>
           <FormControl size='small' fullWidth>
