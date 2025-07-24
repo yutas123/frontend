@@ -39,6 +39,10 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
     borderTop: `1px solid ${theme.palette.mode === 'light' ? theme.palette.grey[300] : theme.palette.grey[700]}`,
   },
 
+  [`& .${gridClasses.columnHeaderTitle}`]: {
+    fontWeight: 400,
+  },
+
   '& .MuiDataGrid-filler': {
     '--DataGrid-rowBorderColor': 'transparent',
   },
@@ -47,10 +51,6 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
     '--DataGrid-rowBorderColor': 'transparent',
   },
 }));
-
-export interface DataGridProps extends MuiDataGridProps {
-  // 追加のプロパティをここに定義
-}
 
 export const DataGrid: React.FC<DataGridProps> = (props) => {
   return <StyledDataGrid {...props} disableColumnMenu hideFooter={true} />;
