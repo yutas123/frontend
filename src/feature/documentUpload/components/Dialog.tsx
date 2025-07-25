@@ -94,7 +94,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
     } else {
       return (
         <Stack direction='row' spacing={2}>
-          <Button variant='outlined' onClick={onClickCancel} disabled={status !== STATUS.READY}>
+          <Button color='secondary' variant='outlined' onClick={onClickCancel} disabled={status !== STATUS.READY}>
             キャンセル
           </Button>
           <Button variant='contained' onClick={onClickUpload} disabled={status !== STATUS.READY || !fileList.length}>
