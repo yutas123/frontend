@@ -87,6 +87,7 @@
     "@vitest/ui": "^3.2.4",
     "basic-ftp": "^5.0.5",
     "crypto": "^1.0.1",
+    "crypto-js": "^4.2.0",
     "express": "^5.1.0",
     "jsonfile": "^6.1.0",
     "mdx-mermaid": "^2.0.3",
