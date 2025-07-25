@@ -64,7 +64,7 @@ const vitestConfig = defineConfig({
             provider: 'playwright',
             instances: [{ browser: 'chromium' }],
           },
-          include: ['src/**/{feature,features,modules}/**/*.spec.{ts,tsx}'],
+          include: ['src/**/{feature,feature,modules}/**/*.spec.{ts,tsx}'],
           exclude: ['node_modules/**', 'src/shared/ui/**', 'src/shared/storybook/**'],
         },
       },
