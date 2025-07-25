@@ -109,3 +109,20 @@ export const getUserIdNameMappings = async () => {
 
   return response.data;
 };
+
+/**
+ * 書類解析結果取込サービス
+ * @param propertyId - 物件ID
+ * @returns 書類ファイル名の配列
+ */
+export const importAnalysisResult = async (propertyId: string): Promise<string[]> => {
+  const response = await (client as any).POST('/api/v1/analyses/import/{propertyId}', {
+    params: { path: { propertyId } },
+  });
+
+  if (response.error) {
+    throw new Error('書類解析結果の取り込みに失敗しました');
+  }
+
+  return response.data || [];
+};
