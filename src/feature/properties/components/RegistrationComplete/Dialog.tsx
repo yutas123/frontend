@@ -41,7 +41,7 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
           })}
         >
           <Stack direction='row' spacing={2}>
-            <Button variant='outlined' onClick={onClose}>
+            <Button variant='outlined' color='secondary' onClick={onClose}>
               スキップ
             </Button>
             <div onClickCapture={onClose}>
