@@ -87,7 +87,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
   const dialogActions = () => {
     if (status === STATUS.COMPLETED) {
       return (
-        <Button variant='outlined' onClick={onClose}>
+        <Button color='secondary' variant='outlined' onClick={onClose}>
           閉じる
         </Button>
       );
