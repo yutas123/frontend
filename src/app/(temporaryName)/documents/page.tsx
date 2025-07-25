@@ -2,16 +2,24 @@
 
 import { useState } from 'react';
 import { DocumentsDetailsInformationDrawer } from '@/feature/documentsDetails/component/InformationDrawer';
+import { DocumentsDetailsPDFViewer } from '@/feature/documentsDetails/component/PDFViewer';
 import { DocumentsDetailsTitle } from '@/feature/documentsDetails/component/Title';
+import { useHead } from '@/modules/head';
+import useBasePath from '@/shared/utils/hooks/useBasePath';
 
 /**
- * 物件一覧画面
- * URL: /properties/documents/details/
+ * 書類詳細画面
+ * URL: /documents/
  * 仕様: DOC-02-01
  */
 
 const PropertiesDocumentsDetailsPage: React.FC = () => {
+  useHead({ title: '書類詳細' });
+
   const dummyTitle = 'ファイル名.pdf';
+  const basePath = useBasePath();
+  const dummyPDFUrl = `${basePath}/dummy_1.pdf`;
+
   const [openDrawer, setOpenDrawer] = useState(false); // TODO: Hooks useInfoDrawerを作成して置き換える
 
   const onClickInfo = () => {
@@ -23,8 +31,8 @@ const PropertiesDocumentsDetailsPage: React.FC = () => {
 
   return (
     <>
-      <DocumentsDetailsTitle title={dummyTitle} onClickButton={onClickInfo}></DocumentsDetailsTitle>
-      {/* TODO: ここにPDFViewerを設置 */}
+      <DocumentsDetailsTitle title={dummyTitle} onClickButton={onClickInfo} />
+      <DocumentsDetailsPDFViewer pdf={dummyPDFUrl} />
       <DocumentsDetailsInformationDrawer open={openDrawer} onClose={onCloseInfo} />
     </>
   );

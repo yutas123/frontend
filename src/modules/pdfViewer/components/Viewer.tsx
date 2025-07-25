@@ -45,7 +45,7 @@ export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
       style={cssVariables as React.CSSProperties}
     >
       <PDFHeader />
-      <Box sx={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <Box sx={{ display: 'flex', flex: 1, overflow: 'hidden', position: 'relative' }}>
         <PDFSidebar />
         <Box
           sx={{
