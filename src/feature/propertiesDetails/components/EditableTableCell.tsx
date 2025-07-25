@@ -91,7 +91,7 @@ export const EditableTableCell = ({ value, onSave, isDisabled = false }: Editabl
         <TextField
           inputRef={inputRef}
           value={editValue}
-          // onChange={(e) => setEditValue(e.target.value)}
+          onChange={(e) => setEditValue(e.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={handleBlur}
           disabled={isSaving}

@@ -12,6 +12,18 @@ interface MaintenanceInspectionTableProps {
 
 export default function MaintenanceInspectionTable({ propertyId }: MaintenanceInspectionTableProps) {
   const { propertyDetails, isLoading, error } = usePropertyDetails(propertyId || '');
+  if (isLoading) {
+    return <div>読み込み中...</div>;
+  }
+
+  if (error) {
+    return <div>エラー: {error}</div>;
+  }
+
+  // TODO: 実際の保守点検データを使用してテーブルを実装
+  // propertyDetails には API から取得したデータが含まれています
+  console.log('MaintenanceInspection data:', propertyDetails);
+
   const columns: GridColDef<MaintenanceInspectionResponse>[] = [
     { field: 'item', headerName: '項目', width: 200 },
     { field: 'legal', headerName: '法定', width: 60, renderCell: ({ value }) => (value ? '○' : '') },

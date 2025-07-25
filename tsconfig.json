@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@mui/material/colors": ["./src/shared/ui/colors"]
+      "@mui/material/colors": ["./src/shared/ui/colors"],
+      "crypto": ["./node_modules/crypto-js"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts", "next-env.d.ts"],

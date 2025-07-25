@@ -5,13 +5,13 @@ interface DocumentUploadButtonProps extends ButtonProps {
   propertyId: string | null;
 }
 
-export const DocumentUploadButton: React.FC<DocumentUploadButtonProps> = (props) => {
+export const DocumentUploadButton: React.FC<DocumentUploadButtonProps> = ({ propertyId, ...buttonProps }) => {
   const { openDialog } = useDocumentUploadDialog();
   const onClick = () => {
-    if (!props.propertyId) {
+    if (!propertyId) {
       return;
     }
-    openDialog(props.propertyId);
+    openDialog(propertyId);
   };
-  return <Button onClick={onClick} {...props}></Button>;
+  return <Button onClick={onClick} {...buttonProps}></Button>;
 };
