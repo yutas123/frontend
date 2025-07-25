@@ -59,9 +59,14 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
               variant='outlined'
               component='label'
               startIcon={<Folder />}
-              sx={{
-                backgroundColor: 'white',
-              }}
+              sx={(theme) => ({
+                color: theme.palette.secondary.main,
+                borderColor: theme.palette.secondary.main,
+                backgroundColor: theme.palette.common.white,
+                '& .MuiSvgIcon-root': {
+                  color: theme.palette.secondaryBlueGray[400],
+                },
+              })}
             >
               フォルダを選択
               <input
@@ -78,9 +83,14 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
               variant='outlined'
               component='label'
               startIcon={<DescriptionOutlined />}
-              sx={{
-                backgroundColor: 'white',
-              }}
+              sx={(theme) => ({
+                color: theme.palette.secondary.main,
+                borderColor: theme.palette.secondary.main,
+                backgroundColor: theme.palette.common.white,
+                '& .MuiSvgIcon-root': {
+                  color: theme.palette.secondaryBlueGray[400],
+                },
+              })}
             >
               ファイルを選択
               <input type='file' multiple hidden onChange={handleOnChange} accept={uploadFileField.type.toString()} />
