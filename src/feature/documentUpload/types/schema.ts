@@ -13,7 +13,7 @@ const ACCEPT_MIME_TYPES: FileType[] = [
 ];
 const ACCEPT_FILE_EXTENTIONS: FileExtention[] = ['.png', '.jpg', '.jpeg', '.tif', '.pdf', '.rvt'];
 const MAX_SINGLE_FILE_SIZE_GIB = 2;
-const MAX_SINGLE_FILE_SIZE = 2 * 2 ** 31;
+const MAX_SINGLE_FILE_SIZE = 2 ** 31;
 const MAX_FILES_SIZE_GIB = 20;
 const MAX_FILES_SIZE = 20 * MAX_SINGLE_FILE_SIZE;
 const _MAX_FILE_COUNT = 1000;
@@ -42,7 +42,7 @@ export const uploadFileField = {
       }
     )
     .refine((files) => files.every((file) => file.size <= MAX_SINGLE_FILE_SIZE), {
-      message: `ファイル容量は${MAX_SINGLE_FILE_SIZE_GIB}GB以下で登録してください。`,
+        message: `ファイル容量は${MAX_SINGLE_FILE_SIZE_GIB}GB以下で登録してください。`,
     })
     .refine((files) => files.reduce((acc, file) => acc + file.size, 0) <= MAX_FILES_SIZE, {
       message: `ファイルの合計容量は${MAX_FILES_SIZE_GIB}GB以下で登録してください。`,
