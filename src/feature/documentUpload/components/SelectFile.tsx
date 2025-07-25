@@ -43,7 +43,7 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
         {...getRootProps()}
         variant='outlined'
         sx={(theme) => ({
-          border: '2px dashed',
+          border: '1px dashed',
           borderColor: theme.palette.primary.main,
           padding: theme.spacing(2),
           textAlign: 'center',
