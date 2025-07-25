@@ -11,6 +11,17 @@ export interface LandDetailsResponse {
   updater: string;
 }
 
+// 仮 物件情報(建物)
+export interface BuildingDetailsResponse {
+  id: string;
+  item: string;
+  content: string;
+  remark: string;
+  reference: string;
+  lastUpdated: string; // ISO 8601
+  updater: string;
+}
+
 // 仮レントロール
 export interface RentrollDetailsResponse {
   id: string;
@@ -44,6 +55,33 @@ export interface MaintenanceInspectionResponse {
   content: string[];
   reference: string;
   lastUpdated: string;
+}
+
+//TODO: MonthKey一元管理
+export type MonthKey =
+  | '2025-04'
+  | '2025-05'
+  | '2025-06'
+  | '2025-07'
+  | '2025-08'
+  | '2025-09'
+  | '2025-10'
+  | '2025-11'
+  | '2025-12'
+  | '2026-01'
+  | '2026-02'
+  | '2026-03';
+
+export interface OperatingResponse {
+  id: string;
+  category: '収入' | '支出' | '小計' | '合計';
+  subCategory: string;
+  values: Record<MonthKey, number>;
+}
+
+export interface OperatingApiResponse {
+  months: MonthKey[];
+  data: OperatingResponse[];
 }
 
 export type PropertyDetailsQuery = operations['PropertyController_getProperty']['parameters']['query'];

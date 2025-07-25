@@ -45,9 +45,9 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
     setMenuDocId(null);
   };
   // TODO: 物件詳細画面のquery設定
-  const handleClickFile = (path: string) => {
+  const handleClickFile = (fileId: string) => {
     router.push('/properties/documents/details');
-    console.log(path);
+    console.log(fileId);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
@@ -93,7 +93,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
         }
         return (
           <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
-            <Typography data-id-spec:DOC-01-01-B-5 component='span' onClick={() => handleClickFile(row.filePath)}>
+            <Typography data-id-spec:DOC-01-01-B-5 component='span' onClick={() => handleClickFile(row.fileId)}>
               {row.name}
             </Typography>
             <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>

@@ -106,7 +106,7 @@ export const DocumentUploadDialog: React.FC<DocumentUploadDialogProps> = ({ onCl
   };
 
   return (
-    <Dialog open maxWidth='sm' fullWidth>
+    <Dialog open maxWidth='sm' fullWidth data-testid='DocumentUploadDialog_DOC-01-02-A'>
       <DialogTitle>
         <Typography variant='body_md_bold'>書類アップロード</Typography>
       </DialogTitle>

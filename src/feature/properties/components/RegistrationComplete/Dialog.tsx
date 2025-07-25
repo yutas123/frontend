@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Dialog, DialogActions, DialogContent, Stack, Typography } from '@mui/material';
+import { Button, ButtonBase, Dialog, DialogActions, DialogContent, Stack, Typography } from '@mui/material';
 import type React from 'react';
 import { DocumentUploadButton } from '@/feature/documentUpload/components/Button';
 import { DocumentUploadDialogProvider } from '@/feature/documentUpload/hooks/useDialog';
@@ -18,7 +18,7 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
 }) => {
   return (
     <DocumentUploadDialogProvider>
-      <Dialog maxWidth='xs' open={open}>
+      <Dialog maxWidth='xs' open={open} data-testid='RegistrationComplete_PRP-01-03-A'>
         <DialogContent dividers>
           <Stack
             alignItems='center'
@@ -45,9 +45,13 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
               スキップ
             </Button>
             <div onClickCapture={onClose}>
-              <DocumentUploadButton propertyId={propertyId} variant='contained'>
-                アップロード
-              </DocumentUploadButton>
+            <DocumentUploadButton
+              propertyId={propertyId}
+              variant='contained'
+                data-id-spec='RagistrationComplete_PRP-01-03-A-4'
+            >
+              アップロード
+            </DocumentUploadButton>
             </div>
           </Stack>
         </DialogActions>
