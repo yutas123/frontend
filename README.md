@@ -520,9 +520,9 @@ bun run type-check         # 型チェック
 ※ 例：物件詳細の場合
 `feature/properties-details/`
 `feature/properties-details_partial/311`
-`feature/properties-details_partial/311_partial/bassic-info-drawer`
+`feature/properties-details_partial/311_partial/basic-info-drawer`
 
-### 9-3, **デザイン修正、単体テスト不具合修正**
+### 9-3. **デザイン修正、単体テスト不具合修正**
 
 **デザイン修正**
 - `designfix/{screen-id}`
