@@ -9,7 +9,7 @@ import { usePDFSidebar } from '../hooks/usePDFSidebar';
 import type { PDFViewerProps } from '../types/pdfViewer';
 import { PDFHeader } from './Header';
 import { PageView } from './PageView';
-import { PDFSidebar } from './SiderBar';
+import { PDFSidebar } from './SideBar';
 
 export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
   const { cssVariables: hookCSSVariables } = usePDFScale();
