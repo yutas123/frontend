@@ -22,12 +22,6 @@ interface TableProps {
 }
 
 export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
-  //const bathPath = useBasePath();
-  // const buildFolderLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // // TODO : file link 未定
-  // const buildFileLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
   const { propertyId } = usePropertyId();
