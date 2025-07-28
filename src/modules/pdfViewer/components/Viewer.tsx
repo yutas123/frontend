@@ -37,7 +37,7 @@ export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
   return (
     <Box
       sx={{
-        height: '100vh',
+        height: (theme) => `calc(100% - ${theme.spacing(11.5)})`, // TODO: 共通ヘッダーとタイトル分の高さ減算。layout周りfixしたら修正
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',

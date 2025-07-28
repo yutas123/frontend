@@ -18,7 +18,7 @@ const PropertiesDocumentsDetailsPage: React.FC = () => {
 
   const dummyTitle = 'ファイル名.pdf';
   const basePath = useBasePath();
-  const dummyPDFUrl = `${basePath}/dummy_1.pdf`;
+  const dummyPDFUrl = `${basePath}/dummy_multipages.pdf`;
 
   const [openDrawer, setOpenDrawer] = useState(false); // TODO: Hooks useInfoDrawerを作成して置き換える
 
