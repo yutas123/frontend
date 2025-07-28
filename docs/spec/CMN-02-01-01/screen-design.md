@@ -112,7 +112,7 @@
 
 ### API情報
 
-- **エンドポイント:** `/api/v1/properties/{id}`
+- **エンドポイント:** `/api/v1/documents/{documentId}/`
 - **メソッド:** DELETE
 - **呼び出しタイミング:** A-4 削除ボタンクリック時
 - **Request情報:** 書類ID
