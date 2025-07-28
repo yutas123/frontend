@@ -498,3 +498,52 @@ bun run type-check         # 型チェック
 3. **ページ統合**: `app/(domain)/page.tsx` でコンポーネント組み立て
 4. **テスト**: 単体テスト → 統合テスト → E2E テスト
 5. **品質チェック**: lint / type-check / build 確認
+
+## 9 Gitブランチルール
+
+### 9-1. **前提**
+
+ブランチ名はすべてケバブケースで記述してください。
+`{branch-name}_partial/{child-branch-name}`のように細分化し、PRは1つ親のブランチに向けてのみ行います。
+最終的には一番上のブランチ（基本タスクであれば`feature/{user-story-name}`）がdevelopにマージされる想定です。
+
+### 9-2. **基本タスク（画面の開発など）**
+
+- `feature/{user-story-name}`
+- `feature/{user-story-name}_partial/{task-id}`
+- `feature/{user-story-name}_partial/{task-id}_partial/{feature-component-name}`
+
+1つのユーザーストーリーに対して、まず`feature/{user-story-name}`ブランチを作成します。
+`{user-story-name}` はfeatureコンポーネントが属するディレクトリ名に置き換わります。
+そこからさらにタスクIDのブランチ（UI実装やAPI呼び出し実装などのタスク）を作成し、そこからコンポーネントごとのブランチで作業を行います。
+
+※ 例：物件詳細の場合
+`feature/properties-details/`
+`feature/properties-details_partial/311`
+`feature/properties-details_partial/311_partial/bassic-info-drawer`
+
+### 9-3, **デザイン修正、単体テスト不具合修正**
+
+**デザイン修正**
+- `designfix/{screen-id}`
+- `designfix/{screen-id}_partial/{task-id}`
+- `designfix/{screen-id}_partial/{task-id}_partial/{detail}` ← 必要に応じて
+
+**単体テスト不具合修正**
+- `bugfix/{feature-component-name}`
+- `bugfix/{feature-component-name}_partial/{task-id}`
+- `bugfix/{feature-component-name}_partial/{task-id}_partial/{bug-detail}` ← 必要に応じて
+
+デザイン修正および単体テスト不具合修正の場合も、画面もしくはfeatureコンポーネント名でブランチを作成し、その後タスクIDのブランチをさらに派生します。
+内容などに応じて、必要であればさらに小さなブランチを切ってもよいものとします。
+
+### 9-4, **結合テスト不具合修正**
+
+- `hotfix/{task-id}`
+- `hotfix/{task-id}_partial/{bug-detail}` ← 必要に応じて
+
+結合テスト不具合の対応はhotfixとします。
+
+### 9-5, **共通系タスク**
+- `common/{directory-name}`
+- `common/{directory-name}_partial/{feature-name}`
