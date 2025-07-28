@@ -191,6 +191,25 @@ bun run type-check         # TypeScript 型チェック
 bun run generate:api       # OpenAPI から TypeScript 型生成
 ```
 
+### 5.5 認証ヘッダー使用方法
+
+本プロジェクトでは、API呼び出し時の認証ヘッダーを自動生成する`header()`関数を提供しています。
+
+#### 基本的な使用方法
+
+```typescript
+import { client } from '@/shared/libs/api';
+import { header } from '@/shared/libs/api/utils/authHeaders';
+
+// API呼び出し例
+const response = await client.GET('/api/v1/properties/{id}', {
+  params: {
+    path: { id },
+    ...header('x-tenant-id', 'x-user-id', 'x-actor-type', 'x-actor-oid'),
+  },
+});
+```
+
 #### Visual Testing
 
 ```bash
