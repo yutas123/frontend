@@ -1,6 +1,6 @@
-import { randomUUID } from 'crypto-js';
 import type { Middleware } from 'openapi-fetch';
-import { useAuthStore } from '@/modules/auth/stores';
+
+// import { useAuthStore } from '@/modules/auth/stores';
 
 /**
  * 認証ミドルウェア - OpenAPI仕様に基づく必要なヘッダーを自動追加
@@ -13,40 +13,39 @@ import { useAuthStore } from '@/modules/auth/stores';
  *
  * AuthStoreから動的に値を取得し、値が存在しない場合はfallback値を使用します。
  * API呼び出し側では空文字列でヘッダーを指定し、このミドルウェアが実際の値を設定します。
+ * src/shared/libs/api/utils/authHeaders.ts　で動的制御のため、この関数は一旦不要
  */
 const authMiddleware: Middleware = {
   async onRequest({ request }) {
-    try {
-      console.log('authMiddleware');
-      const authState = useAuthStore.getState();
-      const user = authState.user;
+    // try {
+    //   const authState = useAuthStore.getState();
+    //   const user = authState.user;
 
-      const tenantId = user?.tenantId || randomUUID();
-      const userId = user?.id || randomUUID();
-      const actorType = user?.actorType || 'user';
-      const actorOid = user?.actorOid || randomUUID();
+    //   if (!user) {
+    //     console.error('User not found');
+    //     return request;
+    //   }
 
-      console.log('tenantId', tenantId);
-      console.log('userId', userId);
-      console.log('actorType', actorType);
-      console.log('actorOid', actorOid);
+    //   const tenantId = user.tenantId;
+    //   const userId = user.id;
+    //   const actorType = user.actorType;
+    //   const actorOid = user.actorOid;
 
-      // 必須ヘッダー（fallback値付き）
-      request.headers.set('x-tenant-id', tenantId);
-      request.headers.set('x-user-id', userId);
+    //   console.log('tenantId', tenantId);
+    //   console.log('userId', userId);
+    //   console.log('actorType', actorType);
+    //   console.log('actorOid', actorOid);
 
-      // オプショナルヘッダー（デフォルト値付き）
-      request.headers.set('x-actor-type', actorType);
-      request.headers.set('x-actor-oid', actorOid);
-    } catch (error) {
-      console.error('Error setting authentication headers:', error);
+    //   // 必須ヘッダー（fallback値付き）
+    //   request.headers.set('x-tenant-id', tenantId);
+    //   request.headers.set('x-user-id', userId);
 
-      // エラー時のfallback値を設定
-      request.headers.set('x-tenant-id', randomUUID());
-      request.headers.set('x-user-id', randomUUID());
-      request.headers.set('x-actor-type', 'user');
-      request.headers.set('x-actor-oid', randomUUID());
-    }
+    //   // オプショナルヘッダー（デフォルト値付き）
+    //   request.headers.set('x-actor-type', actorType);
+    //   request.headers.set('x-actor-oid', actorOid);
+    // } catch (error) {
+    //   console.error('Error setting authentication headers:', error);
+    // }
 
     return request;
   },
