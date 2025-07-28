@@ -91,7 +91,7 @@ export const PDFHeader = () => {
     <AppBar
       position='absolute'
       sx={{
-        zIndex: (theme) => theme.zIndex.drawer + 1,
+        zIndex: (theme) => theme.zIndex.drawer - 1,
         backgroundColor: (theme) => theme.palette.grey[900],
       }}
     >
@@ -177,7 +177,7 @@ export const PDFHeader = () => {
               ),
             }}
             sx={(theme) => ({
-              width: 80,
+              width: 100,
               '& .MuiOutlinedInput-root': {
                 color: theme.palette.common.white,
                 fontSize: theme.typography.body2.fontSize,

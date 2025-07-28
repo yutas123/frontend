@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { PDFProvider } from '../hooks/usePDFContext';
-import { PDFSidebar } from './SiderBar';
+import { PDFSidebar } from './SideBar';
 
 // モックの設定
 vi.mock('../hooks/usePDFSidebar', () => ({
