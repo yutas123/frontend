@@ -15,7 +15,7 @@ export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ curren
 
   return (
     <Breadcrumbs aria-label='breadcrumb' sx={{ pl: 4 }}>
-      <Link data-id-spec:DOC-01-01-A-2 component='button' underline='hover' onClick={() => onCrumbClick('/')}>
+      <Link component='button' underline='hover' onClick={() => onCrumbClick('/')}>
         書類一覧
       </Link>
 
@@ -32,7 +32,7 @@ export const DocumentBreadcrumbs: React.FC<DocumentBreadcrumbsProps> = ({ curren
           );
         } else {
           return (
-            <Link key={path} data-id-spec:DOC-01-01-A-2 component='button' onClick={() => onCrumbClick(path)}>
+            <Link key={path} component='button' onClick={() => onCrumbClick(path)}>
               {seg}
             </Link>
           );

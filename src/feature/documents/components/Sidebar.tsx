@@ -91,7 +91,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
 
   return (
     <NarrowDownDrawer
-      data-id-spec:DOC-01-01-D-1
       title='絞り込み検索'
       open={isOpen}
       onToggle={onToggle}
@@ -99,12 +98,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
         {
           label: '登録日時',
           children: (
-            <Stack
-              data-id-spec:DOC-01-01-D-2
-              spacing={0.5}
-              direction='row'
-              sx={{ color: 'common.white', maxWidth: '100%' }}
-            >
+            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
               <DatePicker
                 value={createdAtFrom}
                 onChange={(newValue) => {
@@ -124,12 +118,7 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
         {
           label: '更新日時',
           children: (
-            <Stack
-              data-id-spec:DOC-01-01-D-3
-              spacing={0.5}
-              direction='row'
-              sx={{ color: 'common.white', maxWidth: '100%' }}
-            >
+            <Stack spacing={0.5} direction='row' sx={{ color: 'common.white', maxWidth: '100%' }}>
               <DatePicker
                 value={updatedAtFrom}
                 onChange={(newValue) => {
@@ -152,7 +141,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
             <FormGroup sx={{ color: 'common.white' }}>
               {updateByOptions.map(({ id, name }) => (
                 <FormControlLabel
-                  data-id-spec:DOC-01-01-D-4
                   key={id}
                   control={<Checkbox checked={selectedBy.includes(id)} onChange={() => toggleBy(id)} />}
                   label={name}
@@ -165,7 +153,6 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
           label: 'その他の項目',
           children: (
             <KeywordInput
-              data-id-spec:DOC-01-01-D-5
               keywords={otherItems}
               onAddKeyword={handleAddOther}
               onRemoveKeyword={handleRemoveOther}
@@ -180,16 +167,10 @@ export const SideBar = ({ isOpen, onToggle, propertyId }: SideBarProps) => {
       ]}
       actions={
         <Stack direction='row' spacing={1} sx={{ p: 1 }}>
-          <Button data-id-spec:DOC-01-01-D-8 variant='outlined' onClick={handleClear} disabled={isLoading}>
+          <Button variant='outlined' onClick={handleClear} disabled={isLoading}>
             クリア
           </Button>
-          <Button
-            data-id-spec:DOC-01-01-D-9
-            variant='contained'
-            onClick={handleSearch}
-            disabled={isLoading}
-            sx={{ flex: 1 }}
-          >
+          <Button variant='contained' onClick={handleSearch} disabled={isLoading} sx={{ flex: 1 }}>
             絞り込む
           </Button>
         </Stack>
