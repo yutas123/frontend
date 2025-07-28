@@ -2,7 +2,7 @@ import { Box, Paper, Typography } from '@mui/material';
 import Image from 'next/image';
 import { usePDF, usePDFPage, usePDFScale, usePDFThumbnailViewer } from '../hooks';
 
-export const ThumbnailPanel = () => {
+export const PDFThumbnailPanel = () => {
   const { pdfDocument } = usePDF();
   const { currentPage, totalPages, goto } = usePDFPage();
   const { resetZoom } = usePDFScale();

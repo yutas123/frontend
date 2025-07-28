@@ -2,7 +2,7 @@
 
 import { Box, Drawer, drawerClasses } from '@mui/material';
 import { usePDFSidebar } from '../hooks/usePDFSidebar';
-import { ThumbnailPanel } from './ThumbnailPanel';
+import { PDFThumbnailPanel } from './ThumbnailPanel';
 
 export const PDFSidebar = () => {
   const { sidebarOpen } = usePDFSidebar();
@@ -28,7 +28,7 @@ export const PDFSidebar = () => {
     >
       <Box sx={{ overflow: 'auto' }}>
         <Box sx={{ p: 1 }}>
-          <ThumbnailPanel />
+          <PDFThumbnailPanel />
         </Box>
       </Box>
     </Drawer>
