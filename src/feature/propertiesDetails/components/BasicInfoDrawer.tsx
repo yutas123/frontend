@@ -143,6 +143,11 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     onCancelEdit();
   };  
 
+  const handleClose = () => {
+    setFormData(mapApiDataToFormData(propertyDetails));
+    onClose();
+  };
+
   const fields = [
     { id: 'propertyName', label: '物件名' },
     { id: 'projectName', label: 'プロジェクト名' },
@@ -167,7 +172,7 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     <SidePeak
       title='物件基本情報'
       isOpen={open}
-      onClose={onClose}
+      onClose={handleClose}
       onAction={isEdit ? handleSave : undefined}
       actionLabel={isEdit ? '保存' : undefined}
       actionLoading={isSaving}

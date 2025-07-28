@@ -1,7 +1,9 @@
-import { styled } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 import { gridClasses, DataGrid as MuiDataGrid, type DataGridProps as MuiDataGridProps } from '@mui/x-data-grid';
+import { useRef, useState } from 'react';
+import { useColumnDragAndDrop } from './useColumnDragAndDrop';
 
-const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
+const StyledDataGrid = styled(MuiDataGrid)<{ isDragAndDrop?: boolean }>(({ theme, isDragAndDrop }) => ({
   border: 'none',
   borderRadius: '0',
   backgroundColor: theme.palette.mode === 'light' ? '#ffffff' : '#121212',
@@ -12,7 +14,25 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
     color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[600] : '#FFFFFF',
     fontWeight: 400,
     fontSize: '0.75rem',
+    ...(isDragAndDrop && {
+      '&:hover': {
+        backgroundColor: theme.palette.secondaryBlueGray[300],
+      },
+      '&:has(.MuiDataGrid-columnSeparator--resizing)': {
+        backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[200] : '#FFFFFF',
+        pointerEvents: 'none',
+      },
+    }),
   },
+
+  // [`& .${gridClasses.columnHeaderTitle}`]: {
+  //   userSelect: 'none',
+  //   pointerEvents: 'none',
+  // },
+
+  // [`& .${gridClasses.columnSeparator}`]: {
+  //   display: 'none',
+  // },
 
   [`& .${gridClasses.cell}`]: {
     color: theme.palette.mode === 'light' ? theme.palette.secondaryBlueGray[700] : '#FFFFFF',
@@ -52,6 +72,26 @@ const StyledDataGrid = styled(MuiDataGrid)(({ theme }) => ({
   },
 }));
 
-export const DataGrid: React.FC<DataGridProps> = (props) => {
-  return <StyledDataGrid {...props} disableColumnMenu hideFooter={true} />;
+export const DataGrid: React.FC<DataGridProps> = ({
+  columns: originalColumns,
+  isDragAndDrop = true,
+  ...otherProps
+}) => {
+  const dataGridRef = useRef<HTMLDivElement>(null);
+  const [columns, setColumns] = useState([...originalColumns]);
+  const theme = useTheme();
+  useColumnDragAndDrop(isDragAndDrop, dataGridRef, columns, setColumns, {
+    hover: theme.palette.secondaryBlueGray[300],
+  });
+
+  return (
+    <StyledDataGrid
+      ref={dataGridRef}
+      {...otherProps}
+      columns={columns}
+      isDragAndDrop={isDragAndDrop}
+      disableColumnMenu
+      hideFooter={true}
+    />
+  );
 };
