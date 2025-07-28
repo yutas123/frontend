@@ -13,7 +13,7 @@ import useBasePath from '@/shared/utils/hooks/useBasePath';
  * 仕様: DOC-02-01
  */
 
-const PropertiesDocumentsDetailsPage: React.FC = () => {
+const DocumentsDetailsPage: React.FC = () => {
   useHead({ title: '書類詳細' });
 
   const dummyTitle = 'ファイル名.pdf';
@@ -38,4 +38,4 @@ const PropertiesDocumentsDetailsPage: React.FC = () => {
   );
 };
 
-export default PropertiesDocumentsDetailsPage;
+export default DocumentsDetailsPage;
