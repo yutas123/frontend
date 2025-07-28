@@ -21,7 +21,7 @@ const mockUser: User = {
 const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
-      user: null,
+      user: mockUser,
       isAuthenticated: false,
       isLoading: true,
 
