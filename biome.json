@@ -31,7 +31,14 @@
     "domains": {
       "next": "recommended"
     },
-    "includes": ["src/**/*.ts", "src/**/*.tsx", "!src/shared/storybook/**/*.ts", "!src/shared/storybook/**/*.tsx"],
+    "includes": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "!src/shared/storybook/**/*.ts",
+      "!src/shared/storybook/**/*.tsx",
+      "!src/**/*.test.tsx",
+      "!src/**/*.spec.tsx"
+    ],
     "rules": {
       "suspicious": {
         "noExplicitAny": "warn"
