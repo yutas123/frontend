@@ -16,11 +16,16 @@ const ToolbarMenu = () => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const { propertyId } = usePropertyId();
-  const { documents, isLoading, executeImport } = useImportAnalysis();
+  const { documents, isLoading, error, executeImport } = useImportAnalysis();
 
   const handleOpen = async () => {
     if (!propertyId) return;
     await executeImport(propertyId);
+    if (error) {
+      // TODO：エラー通知の表示（Snackbar等）
+      console.error('取り込みエラー:', error);
+      return;
+    }
     setDialogOpen(true);
   };
 
