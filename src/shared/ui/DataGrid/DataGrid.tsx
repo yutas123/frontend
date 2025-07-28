@@ -63,14 +63,18 @@ const StyledDataGrid = styled(MuiDataGrid)<{ isDragAndDrop?: boolean }>(({ theme
     fontWeight: 400,
   },
 
-  '& .MuiDataGrid-filler': {
+  [`& .${gridClasses.filler}`]: {
     '--DataGrid-rowBorderColor': 'transparent',
   },
 
-  '& .MuiDataGrid-row': {
+  [`& .${gridClasses.row}`]: {
     '--DataGrid-rowBorderColor': 'transparent',
   },
 }));
+
+export interface DataGridProps extends MuiDataGridProps {
+  isDragAndDrop?: boolean;
+}
 
 export const DataGrid: React.FC<DataGridProps> = ({
   columns: originalColumns,
