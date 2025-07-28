@@ -7,8 +7,8 @@ import type React from 'react';
 import { useState } from 'react';
 import { DocumentImportDialog } from '@/dummy/propertiesDetails/components/DocumentAnalysisResultDialog';
 import { usePropertyId } from '@/feature/properties/hooks';
+import { useImportAnalysis } from '@/feature/propertiesDetails/hooks/useImportAnalysis';
 import MenuTitle from '@/shared/ui/MenuTitle';
-import { useDocumentImport } from '../hooks/useImportAnalysis';
 
 const ToolbarMenu = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -16,7 +16,7 @@ const ToolbarMenu = () => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const { propertyId } = usePropertyId();
-  const { documents, isLoading, executeImport } = useDocumentImport();
+  const { documents, isLoading, executeImport } = useImportAnalysis();
 
   const handleOpen = async () => {
     if (!propertyId) return;
