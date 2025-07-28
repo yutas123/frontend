@@ -2,6 +2,7 @@
 
 import { Box, Typography } from '@mui/material';
 
+// TODO:ページでテストケースを作成
 export const ProcessingBanner = () => (
   <Box
     sx={{
