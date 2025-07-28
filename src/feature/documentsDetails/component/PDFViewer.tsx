@@ -8,7 +8,7 @@ type PDFViewerProps = {
 export const DocumentsDetailsPDFViewer: React.FC<PDFViewerProps> = ({ pdf }) => {
   return (
     <PDFProvider>
-      <Viewer pdfUrl={pdf}></Viewer>
+      <Viewer pdfUrl={pdf} />
     </PDFProvider>
   );
 };
