@@ -53,6 +53,14 @@ stages:
               bun run build
             displayName: 'bun run build'
 
+          # ビルド成果物をアーティファクトとして発行
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: './dist'
+              artifact: 'frontend-dist'
+              publishLocation: 'pipeline'
+            displayName: 'Publish build artifacts'
+
   # ────────── CD (Dev) ──────────
   - stage: Deploy_Dev
     displayName: Deploy to Dev
@@ -70,6 +78,13 @@ stages:
           runOnce:
             deploy:
               steps:
+                # ビルド成果物をダウンロード
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifactName: 'frontend-dist'
+                    downloadPath: './dist'
+                  displayName: 'Download build artifacts'
+
                 - task: AzureCLI@2
                   inputs:
                     azureSubscription: 'az-storage-blob-sync-sc'
