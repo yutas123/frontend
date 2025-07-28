@@ -116,13 +116,18 @@ export const getUserIdNameMappings = async () => {
  * @returns 書類ファイル名の配列
  */
 export const importAnalysisResult = async (propertyId: string): Promise<string[]> => {
-  const response = await (client as any).POST('/api/v1/analyses/import/{propertyId}', {
-    params: { path: { propertyId } },
-  });
+  try {
+    const response = await client.POST('/api/v1/analyses/import/{propertyId}', {
+      params: { path: { propertyId } },
+    });
 
-  if (response.error) {
-    throw new Error('書類解析結果の取り込みに失敗しました');
+    if (response.error) {
+      throw new Error('書類解析結果の取り込みに失敗しました');
+    }
+
+    return Array.isArray(response.data) ? response.data : [];
+  } catch (error) {
+    console.error('Import analysis result error:', error);
+    throw error;
   }
-
-  return response.data || [];
 };
