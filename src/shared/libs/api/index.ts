@@ -4,6 +4,7 @@ import createFetchClient from 'openapi-fetch';
 import createClient from 'openapi-react-query';
 import { clientConfig } from '@/shared/libs/api/clientConfig';
 import authMiddleware from '@/shared/libs/api/middleware/auth';
+import debugMiddleware from '@/shared/libs/api/middleware/debug';
 import mockMiddleware from '@/shared/libs/api/middleware/mock';
 import type { paths } from '@/shared/libs/api/types/schema';
 
@@ -31,7 +32,7 @@ const client = createFetchClient<paths>(clientConfig);
 // Apply mock middleware first (it will return early if not enabled)
 client.use(mockMiddleware);
 client.use(authMiddleware);
-// fetchClient.use(debugMiddleware);
+client.use(debugMiddleware);
 
 const $api = createClient(client);
 export { $api, client };
