@@ -15,11 +15,6 @@ import NarrowDownLayout from '@/shared/ui/NarrowDownLayout';
 export default function PropertiessPage() {
   const [open, setOpen] = useState(false);
   const toggleDrawer = () => setOpen(!open);
-  const { openSnackbar } = useSnackbar();
-
-  useEffect(() => {
-    openSnackbar('test', 'success');
-  }, [openSnackbar]);
 
   const { data: searchResponse, isLoading, query, updateQuery } = useProperties();
 

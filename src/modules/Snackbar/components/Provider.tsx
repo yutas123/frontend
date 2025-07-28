@@ -1,77 +1,67 @@
-'use client'
-import React, { createContext, useContext, ReactNode, useState } from 'react'
-import Snackbar from '@mui/material/Snackbar'
-import IconButton from '@mui/material/IconButton'
-import CloseIcon from '@mui/icons-material/Close'
-import Slide from '@mui/material/Slide'
-import Alert from '@mui/material/Alert'
+'use client';
 
-interface SnackbarContextProps {
-  openSnackbar: (
-    message: string,
-    severity?: 'error' | 'warning' | 'info' | 'success'
-  ) => void
-  closeSnackbar: () => void
-}
+import CloseIcon from '@mui/icons-material/Close';
+import Alert from '@mui/material/Alert';
+import IconButton from '@mui/material/IconButton';
+import Slide from '@mui/material/Slide';
+import Snackbar from '@mui/material/Snackbar';
+import React, { type ReactNode, useCallback, useEffect } from 'react';
+import { SnackbarProvider as SnackbarStoreProvider, useSnackbarContext } from '../hooks/useSnackbarContext';
 
-function SlideTransition(props: any) {
-  return <Slide {...props} direction="left" />
+function SlideTransition(props: React.ComponentProps<typeof Slide>) {
+  return <Slide {...props} direction='down' />;
 }
-const SnackbarContext = createContext<SnackbarContextProps | undefined>(
-  undefined
-)
 
 interface SnackbarProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
-export function SnackbarProvider({ children }: SnackbarProviderProps) {
-  const [open, setOpen] = useState(false)
-  const [message, setMessage] = useState('')
-  const [severity, setSeverity] = useState<
-    'error' | 'warning' | 'info' | 'success' | undefined
-  >(undefined)
+const SnackbarComponent = () => {
+  const open = useSnackbarContext((state) => state.open);
+  const currentMessage = useSnackbarContext((state) => state.currentMessage);
+  const closeSnackbar = useSnackbarContext((state) => state.closeSnackbar);
+  const removeMessage = useSnackbarContext((state) => state.removeMessage);
 
-  const openSnackbar = (
-    newMessage: string,
-    severityType?: 'error' | 'warning' | 'info' | 'success'
-  ) => {
-    setSeverity(severityType)
-    if (open) {
-      setOpen(false)
+  const handleClose = useCallback(() => {
+    closeSnackbar();
+    // Remove the message after transition completes
+    if (currentMessage) {
       setTimeout(() => {
-        setMessage(newMessage)
-        setOpen(true)
-      }, 0)
-    } else {
-      setMessage(newMessage)
-      setOpen(true)
+        removeMessage(currentMessage.id);
+      }, 300);
     }
+  }, [closeSnackbar, removeMessage, currentMessage]);
+
+  // Auto-hide functionality
+  useEffect(() => {
+    if (open && currentMessage?.autoHideDuration) {
+      const timer = setTimeout(() => {
+        handleClose();
+      }, currentMessage.autoHideDuration);
+
+      return () => clearTimeout(timer);
+    }
+  }, [open, currentMessage, handleClose]);
+
+  if (!currentMessage) {
+    return null;
   }
 
-  const closeSnackbar = () => {
-    setOpen(false)
-  }
+  const { message, severity } = currentMessage;
 
   return (
-    <SnackbarContext.Provider value={{ openSnackbar, closeSnackbar }}>
-      {children}
+    <>
       {severity ? (
         <Snackbar
           anchorOrigin={{
             vertical: 'top',
-            horizontal: 'right',
+            horizontal: 'center',
           }}
           open={open}
-          onClose={closeSnackbar}
+          onClose={handleClose}
           action={
-            <IconButton
-              size="small"
-              aria-label="close"
-              color="inherit"
-              onClick={closeSnackbar}
-            >
-              <CloseIcon fontSize="small" />
+            <IconButton size='small' aria-label='close' color='inherit' onClick={handleClose}>
+              <CloseIcon fontSize='small' />
             </IconButton>
           }
           TransitionComponent={SlideTransition}
@@ -79,7 +69,7 @@ export function SnackbarProvider({ children }: SnackbarProviderProps) {
             top: { xs: 144, sm: 144, md: 144, lg: 144, xl: 144 },
           }}
         >
-          <Alert onClose={closeSnackbar} severity={severity} variant="standard">
+          <Alert onClose={handleClose} severity={severity} variant='standard'>
             {message}
           </Alert>
         </Snackbar>
@@ -90,30 +80,28 @@ export function SnackbarProvider({ children }: SnackbarProviderProps) {
             horizontal: 'right',
           }}
           open={open}
-          onClose={closeSnackbar}
+          onClose={handleClose}
           message={message}
           action={
-            <IconButton
-              size="small"
-              aria-label="close"
-              color="inherit"
-              onClick={closeSnackbar}
-            >
-              <CloseIcon fontSize="small" />
+            <IconButton size='small' aria-label='close' color='inherit' onClick={handleClose}>
+              <CloseIcon fontSize='small' />
             </IconButton>
           }
-          TransitionComponent={SlideTransition}
-          sx={{ top: '80px' }}
+          slots={{
+            transition: SlideTransition,
+          }}
+          sx={{ top: 7 }}
         />
       )}
-    </SnackbarContext.Provider>
-  )
-}
+    </>
+  );
+};
 
-export function useSnackbar() {
-  const context = useContext(SnackbarContext)
-  if (!context) {
-    throw new Error('useSnackbar must be used within a SnackbarProvider')
-  }
-  return context
+export function SnackbarProvider({ children }: SnackbarProviderProps) {
+  return (
+    <SnackbarStoreProvider>
+      {children}
+      <SnackbarComponent />
+    </SnackbarStoreProvider>
+  );
 }
