@@ -176,6 +176,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'assigneeId',
       headerName: '担当者名',
+      width: 140,
       minWidth: 120,
       valueFormatter: (value) => {
         // TODO: assigneeIdから担当者名を取得（実際のデータでは別のマッピングが必要）
@@ -209,6 +210,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'status',
       headerName: 'ステータス',
+      width: 130,
       minWidth: 120,
       renderCell: (params) => (
         <Stack alignItems='center' justifyContent='center' height='100%'>
