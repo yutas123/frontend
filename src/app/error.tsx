@@ -1,7 +1,7 @@
 'use client';
 
-import ErrorComponent from '@/modules/common/Error/';
+import ErrorPageComponent from '@/modules/Error/components/Page';
 
 export default function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
-  return <ErrorComponent errorCode={error.message} reset={reset} />;
+  return <ErrorPageComponent errorCode={error.message} reset={reset} />;
 }
