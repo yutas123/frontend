@@ -1,0 +1,38 @@
+# PRP-01-02 物件登録完了・書類アップロード確認モーダル テスト仕様書
+
+tests: 
+  - name: Dialog.spec.tsx
+    description: 物件登録完了・書類アップロード確認モーダル
+    target: feature/properties/components/RegistrationComplete/Dialog.tsx
+    type: component
+    scenarios:
+      - scneario_id: 001
+        cases:
+          - case_id: PRP-01-03-001_001
+            name: モーダル開閉テスト
+            description: モーダルの開閉状態による表示/非表示の切り替え
+            scenarios:
+              - case: モーダルが開いている場合
+                expected: モーダルが画面に表示される
+                test_method: |
+                  - completeDialogOpen=true でモック設定
+                  - RegistorRegistrationCompleteDialog を描画 ?
+                  - .MuiDialog-root 要素が存在することを確認
+              - case: モーダルが閉じている場合
+                expected: モーダルが画面から非表示になる
+                test_method: |
+                  - completeDialogOpen=false でモック設定
+                  - RegistrationCompleteProvider でラップして RegistorRegistrationCompleteDialog を描画
+                  - .MuiDialog-root 要素が存在しないことを確認
+          - name: スキップボタン機能テスト
+            description: クリック操作によるモーダルを閉じる動作のテスト
+            scenarios: 
+              - case: スキップボタンの押下動作
+                expected: スキップボタンクリックでモーダルが閉じる
+                test_method: |
+                  - completeDialogOpen=true でモック設定
+                  - RegistorRegistrationCompleteDialog を描画 ?
+                  - スキップボタンをクリック
+                  - モーダルが非表示になることを確認
+                test_implementation: |
+                  TODO

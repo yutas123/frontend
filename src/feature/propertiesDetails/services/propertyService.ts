@@ -1,5 +1,6 @@
 import { client } from '@/shared/libs/api';
 import type { paths } from '@/shared/libs/api/types/schema';
+import { header } from '@/shared/libs/api/utils/authHeaders';
 
 /**
  * 物件詳細取得サービス
@@ -7,10 +8,10 @@ import type { paths } from '@/shared/libs/api/types/schema';
  * @returns 物件詳細情報
  */
 export const getProperty = async (id: string) => {
-  // TODO: OpenAPI型定義を更新してheaderを任意にする
-  const response = await (client as any).GET('/api/v1/properties/{id}', {
+  const response = await client.GET('/api/v1/properties/{id}', {
     params: {
       path: { id },
+      ...header('x-tenant-id', 'x-user-id', 'x-actor-type', 'x-actor-oid'),
     },
   });
 
@@ -37,13 +38,13 @@ export const updateProperty = async (
   const propertyData = await getProperty(id);
   const updateData = {
     ...data,
-    version: propertyData.version,
+    version: propertyData?.version,
   };
 
-  // TODO: OpenAPI型定義を更新してheaderを任意にする
-  const response = await (client as any).PATCH('/api/v1/properties/{id}', {
+  const response = await client.PATCH('/api/v1/properties/{id}', {
     params: {
       path: { id },
+      ...header('x-tenant-id', 'x-user-id', 'x-actor-type', 'x-actor-oid'),
     },
     body: updateData,
   });
@@ -61,10 +62,10 @@ export const updateProperty = async (
  * @returns 削除結果
  */
 export const deleteProperty = async (id: string) => {
-  // TODO: OpenAPI型定義を更新してheaderを任意にする
-  const response = await (client as any).DELETE('/api/v1/properties/{id}', {
+  const response = await client.DELETE('/api/v1/properties/{id}', {
     params: {
       path: { id },
+      ...header('x-tenant-id', 'x-user-id', 'x-actor-type', 'x-actor-oid'),
     },
   });
 
@@ -83,8 +84,10 @@ export const deleteProperty = async (id: string) => {
 export const createProperty = async (
   data: paths['/api/v1/properties']['post']['requestBody']['content']['application/json']
 ) => {
-  // TODO: OpenAPI型定義を更新してheaderを任意にする
-  const response = await (client as any).POST('/api/v1/properties', {
+  const response = await client.POST('/api/v1/properties', {
+    params: {
+      ...header('x-tenant-id', 'x-user-id', 'x-actor-type', 'x-actor-oid'),
+    },
     body: data,
   });
 
@@ -100,12 +103,33 @@ export const createProperty = async (
  * @returns ユーザーのIDと名前のマッピング配列
  */
 export const getUserIdNameMappings = async () => {
-  const response = await (client as any).GET('/api/v1/users/id-name-mappings', {
-  });
+  const response = await client.GET('/api/v1/users/id-name-mappings', {});
 
   if (response.error) {
     throw new Error('ユーザー一覧の取得に失敗しました');
   }
 
   return response.data;
+};
+
+/**
+ * 書類解析結果取込サービス
+ * @param propertyId - 物件ID
+ * @returns 書類ファイル名の配列
+ */
+export const importAnalysisResult = async (propertyId: string): Promise<string[]> => {
+  try {
+    const response = await client.POST('/api/v1/analyses/import/{propertyId}', {
+      params: { path: { propertyId } },
+    });
+
+    if (response.error) {
+      throw new Error('書類解析結果の取り込みに失敗しました');
+    }
+
+    return Array.isArray(response.data) ? response.data : [];
+  } catch (error) {
+    console.error('Import analysis result error:', error);
+    throw error;
+  }
 };

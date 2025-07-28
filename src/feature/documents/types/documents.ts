@@ -2,6 +2,7 @@ import type { components, operations } from '@/shared/libs/api/types/schema';
 
 export interface DocumentRow {
   id: string;
+  fileId: string;
   type: 'file' | 'folder';
   name: string;
   filePath: string;
@@ -23,8 +24,8 @@ export interface SearchDocumentsParams {
 }
 
 // APIレスポンス型
-export type SearchDocumentsResponse = components['schemas']['SearchDocumentsResponseDto'];
-export type DocumentItemResponse = components['schemas']['DocumentItemResponse'];
+export type SearchDocumentsResponse = components['schemas']['SearchDocumentsResponse'];
+export type DocumentItemResponse = components['schemas']['DocumentItem'];
 
 // APIクエリ型
-export type SearchDocumentsQuery = operations['DocumentController_searchDocuments']['parameters']['query'];
+export type SearchDocumentsQuery = operations['QueryController_searchDocuments']['parameters']['query'];

@@ -9,7 +9,7 @@ import { usePDFSidebar } from '../hooks/usePDFSidebar';
 import type { PDFViewerProps } from '../types/pdfViewer';
 import { PDFHeader } from './Header';
 import { PageView } from './PageView';
-import { PDFSidebar } from './SiderBar';
+import { PDFSidebar } from './SideBar';
 
 export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
   const { cssVariables: hookCSSVariables } = usePDFScale();
@@ -37,7 +37,7 @@ export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
   return (
     <Box
       sx={{
-        height: '100vh',
+        height: (theme) => `calc(100% - ${theme.spacing(11.5)})`, // TODO: 共通ヘッダーとタイトル分の高さ減算。layout周りfixしたら修正
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -45,7 +45,7 @@ export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
       style={cssVariables as React.CSSProperties}
     >
       <PDFHeader />
-      <Box sx={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <Box sx={{ display: 'flex', flex: 1, overflow: 'hidden', position: 'relative' }}>
         <PDFSidebar />
         <Box
           sx={{

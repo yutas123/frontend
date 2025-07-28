@@ -5,12 +5,33 @@ import { Box, CircularProgress, Divider, IconButton, Menu, MenuItem, paperClasse
 
 import type React from 'react';
 import { useState } from 'react';
+import { DocumentImportDialog } from '@/dummy/propertiesDetails/components/DocumentAnalysisResultDialog';
+import { usePropertyId } from '@/feature/properties/hooks';
+import { useImportAnalysis } from '@/feature/propertiesDetails/hooks/useImportAnalysis';
 import MenuTitle from '@/shared/ui/MenuTitle';
 
 const ToolbarMenu = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const { propertyId } = usePropertyId();
+  const { documents, isLoading, error, executeImport } = useImportAnalysis();
+
+  const handleOpen = async () => {
+    if (!propertyId) return;
+    await executeImport(propertyId);
+    if (error) {
+      // TODO：エラー通知の表示（Snackbar等）
+      console.error('取り込みエラー:', error);
+      return;
+    }
+    setDialogOpen(true);
+  };
+
+  const modalClose = () => {
+    setDialogOpen(false);
+  };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     event.stopPropagation();
@@ -121,6 +142,7 @@ const ToolbarMenu = () => {
         <MenuItem onClick={() => handleCopy('SharePoint')}>SharePointにコピー</MenuItem>
         <MenuItem onClick={() => handleCopy('Box')}>Boxにコピー</MenuItem>
         <Divider sx={{ my: 1 }} />
+        <MenuItem onClick={handleOpen}>書類解析結果取込（β版テスト）</MenuItem>
         <MenuItem
           onClick={handleDelete}
           sx={{
@@ -136,6 +158,7 @@ const ToolbarMenu = () => {
           物件削除
         </MenuItem>
       </Menu>
+      <DocumentImportDialog open={dialogOpen} onClose={modalClose} documents={documents} isLoading={isLoading} />
     </>
   );
 };

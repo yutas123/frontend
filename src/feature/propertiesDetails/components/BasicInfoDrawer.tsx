@@ -1,7 +1,7 @@
 'use client';
 
 import { inputBaseClasses, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { usePropertyDetails } from '@/feature/propertiesDetails/hooks/usePropertyDetails';
 import type { PropertyDetailsResponse } from '@/feature/propertiesDetails/types/details';
 import ReadOnly from '@/shared/ui/ReadOnly';
@@ -30,7 +30,6 @@ export interface FormDataType {
   source: string;
   status: string;
   dropReason: string;
-  lastUpdated: string;
 }
 
 const optionsMap: Record<'source' | 'status' | 'dropReason', Option[]> = {
@@ -63,7 +62,6 @@ const mapApiDataToFormData = (apiData: PropertyDetailsResponse | null): FormData
       source: '',
       status: '',
       dropReason: '',
-      lastUpdated: new Date().toISOString(),
     };
   }
   return {
@@ -74,13 +72,13 @@ const mapApiDataToFormData = (apiData: PropertyDetailsResponse | null): FormData
     source: apiData.acquisitionRoute || '',
     status: apiData.status || '',
     dropReason: apiData.dropReason || '',
-    lastUpdated: apiData.updatedAt || new Date().toISOString(),
   };
 };
 
 const mapFormDataToApiData = (formData: FormDataType) => {
   return {
     name: formData.propertyName,
+    projectName: formData.projectName || undefined,
     assignedTo: formData.owner || undefined,
     note: formData.remarks || undefined,
     acquisitionRoute: formData.source || undefined,
@@ -130,7 +128,6 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     try {
       const updateData = mapFormDataToApiData({
         ...formData,
-        lastUpdated: new Date().toISOString(),
       });
       await update(updateData, '基本情報');
       onCancelEdit();
@@ -139,6 +136,16 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleCancelEdit = () => {
+    setFormData(mapApiDataToFormData(propertyDetails));
+    onCancelEdit();
+  };  
+
+  const handleClose = () => {
+    setFormData(mapApiDataToFormData(propertyDetails));
+    onClose();
   };
 
   const fields = [
@@ -158,18 +165,18 @@ export const BasicInfoDrawer: React.FC<BasicInfoDrawerProps> = ({
 
   const getLabel = (type: string, value: string): string => {
     const options = type === 'owner' ? ownerOptions : optionsMap[type as keyof typeof optionsMap];
-    return options.find((o) => o.value === value)?.label || '';
-  };
+    return options.find((o) => o.value === value)?.label || '—';
+  };  
 
   return (
     <SidePeak
       title='物件基本情報'
       isOpen={open}
-      onClose={onClose}
+      onClose={handleClose}
       onAction={isEdit ? handleSave : undefined}
       actionLabel={isEdit ? '保存' : undefined}
       actionLoading={isSaving}
-      onSecondaryAction={isEdit ? onCancelEdit : onEdit}
+      onSecondaryAction={isEdit ? handleCancelEdit : onEdit}
       secondaryActionLabel={isEdit ? 'キャンセル' : '編集'}
     >
       <Stack spacing={2} sx={{ width: '100%' }}>

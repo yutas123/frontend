@@ -22,12 +22,6 @@ interface TableProps {
 }
 
 export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
-  //const bathPath = useBasePath();
-  // const buildFolderLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&folder=${encodeURIComponent(folder)}`;
-  // // TODO : file link 未定
-  // const buildFileLink = (folder: string) =>
-  //   `${bathPath}/properties/documents/?property_id=${propertyId}&file=${encodeURIComponent(folder)}`;
   const router = useRouter();
   const { selectedIds, setSelectedIds } = useSelectionActions();
   const { propertyId } = usePropertyId();
@@ -51,9 +45,9 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
     setMenuDocId(null);
   };
   // TODO: 物件詳細画面のquery設定
-  const handleClickFile = (path: string) => {
+  const handleClickFile = (fileId: string) => {
     router.push('/properties/documents/details');
-    console.log(path);
+    console.log(fileId);
   };
   const columns: GridColDef<DocumentRow>[] = [
     {
@@ -94,7 +88,7 @@ export const DataGridTable = ({ data, onFolderClick }: TableProps) => {
         }
         return (
           <Box display='flex' alignItems='center' justifyContent='space-between' height='100%'>
-            <Typography component='span' onClick={() => handleClickFile(row.filePath)}>
+            <Typography component='span' onClick={() => handleClickFile(row.fileId)}>
               {row.name}
             </Typography>
             <IconButton size='small' onClick={(e) => handleMenuOpen(e, row.filePath)}>
