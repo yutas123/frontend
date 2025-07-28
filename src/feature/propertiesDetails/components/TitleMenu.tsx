@@ -138,7 +138,6 @@ const ToolbarMenu = () => {
         <MenuItem onClick={() => handleCopy('Box')}>Boxにコピー</MenuItem>
         <Divider sx={{ my: 1 }} />
         <MenuItem onClick={handleOpen}>書類解析結果取込（β版テスト）</MenuItem>
-        <DocumentImportDialog open={dialogOpen} onClose={modalClose} documents={documents} isLoading={isLoading} />
         <MenuItem
           onClick={handleDelete}
           sx={{
@@ -154,6 +153,7 @@ const ToolbarMenu = () => {
           物件削除
         </MenuItem>
       </Menu>
+      <DocumentImportDialog open={dialogOpen} onClose={modalClose} documents={documents} isLoading={isLoading} />
     </>
   );
 };
