@@ -116,7 +116,7 @@
 
 ### API情報
 
-* **エンドポイント:** `/api/v1/analyses/import/{propertyId}/`
+* **エンドポイント:** `/api/v1/qs/import-document-analysis-result/{propertyId}`
 * **メソッド:** POST
 * **呼び出しタイミング:** 取り込み実行開始ボタンクリック時
 * **Request情報:** 物件ID
