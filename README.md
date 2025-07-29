@@ -210,6 +210,122 @@ const response = await client.GET('/api/v1/properties/{id}', {
 });
 ```
 
+### 5.6 エラーハンドリング使用方法
+
+本プロジェクトでは、統合されたエラーハンドリングシステムを提供しています。
+
+#### エラー表示のパターン
+
+| 用途 | 使用方法 | 説明 |
+|------|----------|------|
+| **画面全体のエラー表示** | `throw new HttpError(400)` | エラー境界でキャッチされ、専用エラーページを表示 |
+| **ユーザー通知** | `useSnackbar` | トースト形式で一時的なエラーメッセージを表示 |
+| **専用エラーページ** | `src/app/*.tsx` | 特定のHTTPエラー用の専用ページを作成 |
+
+#### 1. エラーページ表示（Error Boundary）
+
+```typescript
+import HttpError from '@/modules/Error/libs/Http';
+
+// 400エラーを発生させる
+const handleBadRequest = () => {
+  throw new HttpError(400);
+};
+
+// 500エラーを発生させる
+const handleServerError = () => {
+  throw new HttpError(500);
+};
+```
+
+#### 2. ユーザー通知（Snackbar）
+
+```typescript
+import { useSnackbar } from '@/modules/Snackbar';
+
+const MyComponent = () => {
+  const { showError, showSuccess, showWarning, openSnackbar } = useSnackbar();
+
+  const handleApiError = async () => {
+    try {
+      await apiCall();
+    } catch (error) {
+      // エラー通知
+      showError('API呼び出しに失敗しました');
+    }
+  };
+
+  const handleSuccess = () => {
+    // 成功通知
+    showSuccess('保存が完了しました');
+  };
+
+  const handleWarning = () => {
+    // 警告通知
+    showWarning('入力内容を確認してください');
+  };
+
+  const handleCustom = () => {
+    // カスタム通知（自動非表示時間を指定）
+    openSnackbar('カスタムメッセージ', 'info', 3000);
+  };
+};
+```
+
+#### 3. 専用エラーページの作成
+
+特定のHTTPエラー用の専用ページを作成する場合：
+
+```typescript
+// src/app/not-found.tsx (404エラー)
+import { HttpError } from '@/modules/Error/components';
+
+export default function NotFound() {  
+  return <HttpError statusCode={404} />;
+}
+```
+
+```typescript
+// src/app/unavailable.tsx (503エラー)
+import { HttpError } from '@/modules/Error/components';
+
+export default function Unavailable() {
+  return <HttpError statusCode={503} />;
+}
+```
+
+#### 4. エラー境界での処理
+
+```typescript
+// src/app/error.tsx
+'use client';
+import ErrorPageComponent from '@/modules/Error/components/Page';
+
+export default function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
+  return <ErrorPageComponent errorCode={error.message} reset={reset} />;
+}
+```
+
+#### サポートされるHTTPステータスコード
+
+**重要**: バックエンドと下記のすり合わせが必要（TODO）
+
+| ステータスコード | 説明 | 用途 |
+|-----------------|------|------|
+| 400 | Bad Request | 不正なリクエスト |
+| 401 | Unauthorized | 認証が必要 |
+| 403 | Forbidden | アクセス権限なし |
+| 404 | Not Found | ページが見つからない |
+| 500 | Internal Server Error | サーバー内部エラー |
+| 502 | Bad Gateway | ゲートウェイエラー |
+| 503 | Service Unavailable | サービス利用不可 |
+
+#### ファイル位置
+
+- **エラークラス**: `src/modules/Error/libs/Http.tsx`
+- **エラーコンポーネント**: `src/modules/Error/components/HttpError.tsx`
+- **Snackbarフック**: `src/modules/Snackbar/hooks/useSnackbar.ts`
+
 #### Visual Testing
 
 ```bash
