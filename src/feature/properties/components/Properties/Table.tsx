@@ -154,23 +154,27 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       field: 'propertyName',
       headerName: '物件名',
       flex: 1,
+      width: 150,
       minWidth: 120,
     },
     {
       field: 'projectName',
       headerName: 'プロジェクト名',
       flex: 1,
+      width: 150,
       minWidth: 120,
     },
     {
       field: 'mainUsage',
       headerName: '主要用途',
+      width: 120,
       minWidth: 120,
     },
     {
       field: 'location',
       headerName: '所在地',
       flex: 1,
+      width: 150,
       minWidth: 120,
     },
     {
@@ -188,6 +192,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'acquisitionRoute',
       headerName: '情報入手ルート',
+      width: 120,
       minWidth: 120,
       renderCell: (params) => (
         <Stack alignItems='center' justifyContent='center' height='100%'>
@@ -234,6 +239,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'evaluationStartDate',
       headerName: '検討開始日',
+      width: 120,
       minWidth: 120,
       valueFormatter: (value) => {
         return new Date(value).toLocaleDateString('ja-JP');
@@ -243,6 +249,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       field: 'dealDeadline',
       renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
       headerName: '優先\n交渉期限',
+      width: 80,
       minWidth: 80,
       valueFormatter: (value) => {
         return value ? '有' : '無';
@@ -251,6 +258,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'purchaseDate',
       headerName: '購入日',
+      width: 120,
       minWidth: 120,
       valueFormatter: (value) => {
         return new Date(value).toLocaleDateString('ja-JP');
@@ -259,6 +267,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
     {
       field: 'dropReason',
       headerName: 'ドロップ理由',
+      width: 120,
       minWidth: 120,
       renderCell: (params) => (
         <Stack alignItems='center' justifyContent='center' height='100%'>
@@ -285,6 +294,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       field: 'inspectionNotes',
       renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
       headerName: '定期点検\n指摘事項',
+      width: 80,
       minWidth: 80,
       valueFormatter: (value) => {
         return value ? '有' : '無';
@@ -294,6 +304,7 @@ const PropertiesTable: React.FC<PropertiesTableProps> = ({ properties, isLoading
       field: 'missingDocuments',
       renderHeader: (params) => <MultiLineText text={params.colDef.headerName || ''} />,
       headerName: '不足\n書類',
+      width: 80,
       minWidth: 80,
       valueFormatter: (value) => {
         return value ? '有' : '無';
