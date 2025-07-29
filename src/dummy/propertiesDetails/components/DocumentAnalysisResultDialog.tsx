@@ -26,7 +26,7 @@ interface DocumentImportDialogProps {
 export const DocumentImportDialog: React.FC<DocumentImportDialogProps> = ({ open, onClose, documents, isLoading }) => {
   return (
     <Dialog open={open} onClose={onClose} maxWidth='sm' fullWidth>
-      <DialogTitle>書類解析結果取込（β版テスト）</DialogTitle>
+      <DialogTitle>書類解析結果取り込み</DialogTitle>
       <DialogContent dividers>
         {isLoading ? (
           <Box display='flex' justifyContent='center' alignItems='center' p={3}>
