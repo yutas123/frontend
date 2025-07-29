@@ -16,6 +16,7 @@ export const createPDFStore = () =>
     containerHeight: 0,
 
     sidebarOpen: true,
+    isShowBoundingBox: true,
 
     renderingState: RenderingState.INITIAL,
     renderingId: 0,
@@ -32,6 +33,9 @@ export const createPDFStore = () =>
 
     setSidebarOpen: (open) => set({ sidebarOpen: open }),
     toggleSidebar: () => set({ sidebarOpen: !get().sidebarOpen }),
+
+    setIsShowBoundingBox: (isShow) => set({ isShowBoundingBox: isShow }),
+    toggleShowBoundingBox: () => set({ isShowBoundingBox: !get().isShowBoundingBox }),
 
     setRenderingState: (state) => set({ renderingState: state }),
     setRenderingId: (id) => set({ renderingId: id }),

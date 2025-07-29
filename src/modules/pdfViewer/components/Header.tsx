@@ -17,6 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useState } from 'react';
+import { usePDFBoundingBox } from '../hooks/usePDFBoundingBox';
 import { usePDFPage } from '../hooks/usePDFPage';
 import { usePDFScale } from '../hooks/usePDFScale';
 import { usePDFSidebar } from '../hooks/usePDFSidebar';
@@ -33,6 +34,7 @@ export const PDFHeader = () => {
   } = usePDFPage();
   const { scale, zoomIn, zoomOut, setScale } = usePDFScale();
   const { sidebarOpen, toggleSidebar } = usePDFSidebar();
+  const { isShowBoundingBox, toggleShowBoundingBox } = usePDFBoundingBox();
 
   const [pageInputValue, setPageInputValue] = useState(currentPage.toString());
   const [scaleInputValue, setScaleInputValue] = useState('');
@@ -205,7 +207,10 @@ export const PDFHeader = () => {
         </Box>
 
         <Box sx={{ flexGrow: 1 }} />
-        <FormControlLabel control={<Switch defaultChecked />} label='テキスト部分をハイライト' />
+        <FormControlLabel
+          control={<Switch checked={isShowBoundingBox} onChange={toggleShowBoundingBox} />}
+          label='テキストを表示'
+        />
       </Toolbar>
     </AppBar>
   );
