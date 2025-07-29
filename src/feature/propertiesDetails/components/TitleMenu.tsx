@@ -142,7 +142,7 @@ const ToolbarMenu = () => {
         <MenuItem onClick={() => handleCopy('SharePoint')}>SharePointにコピー</MenuItem>
         <MenuItem onClick={() => handleCopy('Box')}>Boxにコピー</MenuItem>
         <Divider sx={{ my: 1 }} />
-        <MenuItem onClick={handleOpen}>書類解析結果取込（β版テスト）</MenuItem>
+        <MenuItem onClick={handleOpen}>書類解析結果取り込み（スタッフ）</MenuItem>
         <MenuItem
           onClick={handleDelete}
           sx={{
