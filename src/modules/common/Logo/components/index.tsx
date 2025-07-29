@@ -1,6 +1,10 @@
-import { Box } from '@mui/material';
+import { Box, type SxProps } from '@mui/material';
 
-const Logo = () => {
+interface LogoProps {
+  sx?: SxProps;
+}
+
+const Logo = ({ sx }: LogoProps) => {
   return (
     <Box
       sx={{
@@ -10,6 +14,7 @@ const Logo = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        ...sx,
       }}
     >
       LOGO

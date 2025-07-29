@@ -37,7 +37,7 @@ const DefaultTitle: React.FC<DefaultTitleProps> = (props) => {
     <Box key='right-1' sx={{ display: 'flex', minWidth: 85 }}>
       <AddPropertyButton />
     </Box>,
-    <Box key='right-2' sx={{ display: 'flex', minWidth: 60 }}>
+    <Box key='right-2' sx={{ display: 'flex' }}>
       <TitleMenu />
     </Box>,
   ];

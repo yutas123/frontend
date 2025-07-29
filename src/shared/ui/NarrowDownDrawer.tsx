@@ -60,7 +60,7 @@ const NarrowDownDrawer: React.FC<NarrowDownDrawerProps> = (props) => {
       <NarrowDown
         isOpen={open}
         onClick={onToggle}
-        sx={{ position: 'absolute', top: 0, right: '-40px', visibility: 'visible' }}
+        sx={{ position: 'absolute', top: '16px', right: '-40px', visibility: 'visible' }}
       />
       <Stack px={3} pt={2} pb={2} sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'secondaryBlueGray.800' }}>
         <Typography variant='body_sm_bold' color='secondaryBlueGray.300'>

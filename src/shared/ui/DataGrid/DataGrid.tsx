@@ -58,6 +58,18 @@ const StyledDataGrid = styled(MuiDataGrid)<{ isDragAndDrop?: boolean }>(({ theme
     backgroundColor: theme.palette.mode === 'light' ? theme.palette.grey[50] : '#1e1e1e',
     borderTop: `1px solid ${theme.palette.mode === 'light' ? theme.palette.grey[300] : theme.palette.grey[700]}`,
   },
+
+  [`& .${gridClasses.columnHeaderTitle}`]: {
+    fontWeight: 400,
+  },
+
+  [`& .${gridClasses.filler}`]: {
+    '--DataGrid-rowBorderColor': 'transparent',
+  },
+
+  [`& .${gridClasses.row}`]: {
+    '--DataGrid-rowBorderColor': 'transparent',
+  },
 }));
 
 export interface DataGridProps extends MuiDataGridProps {

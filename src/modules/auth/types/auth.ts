@@ -1,3 +1,5 @@
+import type { ActorType } from '@/shared/libs/api/types/api';
+
 export interface User {
   id: string;
   username: string;
@@ -5,8 +7,8 @@ export interface User {
   email: string;
   name: string;
   avatar?: string;
-  actorType?: 'user' | 'staff' | 'batch';
-  actorOid?: string;
+  actorType: ActorType;
+  actorOid: string;
 }
 
 export interface AuthResult {

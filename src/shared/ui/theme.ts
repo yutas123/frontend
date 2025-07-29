@@ -211,6 +211,12 @@ export const themeObject: ThemeOptions = {
   },
   typography: {
     fontFamily: 'var(--font-noto-sans-jp)',
+    h4: {
+      fontSize: '2.125rem',
+      fontWeight: 400,
+      lineHeight: '1.24',
+      letterSpacing: '0.25px',
+    },
     body_sm_regular: {
       fontSize: '0.875rem',
       fontWeight: 400,
