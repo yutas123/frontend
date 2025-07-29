@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePDFScale } from '../hooks/usePDFScale';
 import type { PageViewProps } from '../types/pdfViewer';
 import { loadPdfPage, type RenderContext, type RenderingState, RenderingStates } from '../utils/pdfLoader';
+import { PDFBoundingBox } from './BoundingBox';
 
 export const PageView = ({
   pdfDocument,
@@ -142,6 +143,23 @@ export const PageView = ({
   const _isLoading = renderingState === RenderingStates.RUNNING || !pageProxy;
   const _isLoadings = pageProxy && renderingState === RenderingStates.FINISHED;
 
+  // TODO: 書類OCR結果取得APIのレスポンスを使用する
+  const boundingBoxData = [
+    { x: 89.373, y: 83.587, width: 39.187, height: 28.453, color: 'blue', thickness: 3, content: 'PDF' },
+    {
+      x: 128.56,
+      y: 87.707,
+      width: 335.947,
+      height: 21.333,
+      color: 'blue',
+      thickness: 3,
+      content: 'のアップロードテスト用に作成しました',
+    },
+    { x: 89.373, y: 137.654, width: 123.653, height: 37.333, color: 'blue', thickness: 3, content: 'テスト用' },
+    { x: 213.013, y: 130.427, width: 87.12, height: 49.8, color: 'blue', thickness: 3, content: 'PDF' },
+    { x: 89.373, y: 198.987, width: 48.0, height: 16.0, color: 'blue', thickness: 3, content: '作成者' },
+  ];
+
   return (
     <Box
       className='page'
@@ -160,6 +178,10 @@ export const PageView = ({
         } as React.CSSProperties
       }
     >
+      {/* TODO: ページ単位での表示分け */}
+      {boundingBoxData.map((data) => (
+        <PDFBoundingBox {...data} />
+      ))}
       <canvas
         ref={canvasRef}
         style={{
