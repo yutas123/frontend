@@ -68,6 +68,7 @@ export const Viewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
               overflow: 'auto',
               position: 'relative',
               mt: 6,
+              py: 1,
             }}
             style={
               {
