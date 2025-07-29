@@ -15,6 +15,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { selectClasses } from '@mui/material/Select';
 import type React from 'react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -146,7 +147,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 disabled={isLoading}
                 error={!!errors.personInCharge}
                 sx={(theme) => ({
-                  '& .MuiSelect-select': {
+                  [`& .${selectClasses.select}`]: {
                     color: watchedValues.personInCharge ? 'inherit' : theme.palette.text.disabled,
                   },
                 })}
@@ -182,7 +183,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
                 disabled={isLoading}
                 error={!!errors.informationSourceRoute}
                 sx={(theme) => ({
-                  '& .MuiSelect-select': {
+                  [`& .${selectClasses.select}`]: {
                     color: watchedValues.informationSourceRoute ? 'inherit' : theme.palette.text.disabled,
                   },
                 })}
