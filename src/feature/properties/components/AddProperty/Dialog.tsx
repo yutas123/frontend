@@ -96,7 +96,15 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
   const watchedValues = watch();
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth='sm' fullWidth>
+    <Dialog 
+      open={open} 
+      onClose={handleClose} 
+      maxWidth='sm' 
+      fullWidth
+      sx={(theme) => ({
+        fontFamily: theme.typography.fontFamily,
+      })}
+    >
       <DialogTitle
         // TODO: 正しい書き方にする
         sx={(theme) => ({
