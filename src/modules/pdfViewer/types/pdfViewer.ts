@@ -83,6 +83,7 @@ export interface PDFStore {
   containerHeight: number;
 
   sidebarOpen: boolean;
+  isShowBoundingBox: boolean;
 
   renderingState: RenderingState;
   renderingId: number;
@@ -99,6 +100,9 @@ export interface PDFStore {
 
   setSidebarOpen: (open: boolean) => void;
   toggleSidebar: () => void;
+
+  setIsShowBoundingBox: (isShow: boolean) => void;
+  toggleShowBoundingBox: () => void;
 
   setRenderingState: (state: RenderingState) => void;
   setRenderingId: (id: number) => void;

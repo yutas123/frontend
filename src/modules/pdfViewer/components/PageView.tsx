@@ -3,6 +3,7 @@
 import { Box, Typography } from '@mui/material';
 import type { PDFPageProxy, RenderTask } from 'pdfjs-dist';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePDFBoundingBox } from '../hooks/usePDFBoundingBox';
 import { usePDFScale } from '../hooks/usePDFScale';
 import type { PageViewProps } from '../types/pdfViewer';
 import { loadPdfPage, type RenderContext, type RenderingState, RenderingStates } from '../utils/pdfLoader';
@@ -23,6 +24,7 @@ export const PageView = ({
   const [basePageSize, setBasePageSize] = useState<{ width: number; height: number } | null>(null);
 
   const { scale: currentScale } = usePDFScale();
+  const { isShowBoundingBox } = usePDFBoundingBox();
 
   const scale = useCSSScale ? 1.0 : propScale || 1.0;
   const actualScale = useCSSScale ? currentScale : scale;
@@ -179,9 +181,7 @@ export const PageView = ({
       }
     >
       {/* TODO: ページ単位での表示分け */}
-      {boundingBoxData.map((data) => (
-        <PDFBoundingBox {...data} />
-      ))}
+      {isShowBoundingBox && boundingBoxData.map((data) => <PDFBoundingBox {...data} />)}
       <canvas
         ref={canvasRef}
         style={{
