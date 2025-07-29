@@ -181,6 +181,7 @@ export const PageView = ({
       }
     >
       {/* TODO: ページ単位での表示分け */}
+      {/* キーの値は要検討。別ページで被りあるかもだが表示方法による？ */}
       {isShowBoundingBox && boundingBoxData.map((data) => <PDFBoundingBox {...data} key={data.x} />)}
       <canvas
         ref={canvasRef}
