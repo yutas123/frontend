@@ -25,6 +25,7 @@ export const PDFBoundingBox: React.FC<PDFBoundingBoxProps> = ({ x, y, width, hei
         boxSizing: 'border-box',
       }}
     >
+      {/* TODO: テキストはホバーで表示？ */}
       {/* {content} */}
     </Box>
   );
