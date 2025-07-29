@@ -282,6 +282,44 @@ paths:
       summary: 書類解析結果取込
       tags:
         - 書類解析
+  /api/v1/analyses/jobs/{jobId}/complete-upload:
+    post:
+      description: 書類アップロード完了後、解析ステータスを「ANALYZING」に更新します。
+      operationId: AnalysisController_completeUpload
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: jobId
+          required: true
+          in: path
+          description: ジョブID
+          schema:
+            example: job-123
+            type: string
+      responses:
+        '200':
+          description: 書類アップロード完了が正常に処理されました
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: 書類アップロード完了
+      tags:
+        - 書類解析
   /api/v1/documents/{documentId}/rename:
     put:
       description: 指定されたIDの書類のファイル名を変更します。
@@ -377,6 +415,48 @@ paths:
       security:
         - tenant-id: []
       summary: フォルダリネーム
+      tags:
+        - 書類
+  /api/v1/documents/{documentId}/file/download:
+    get:
+      description: 指定された書類処理IDのファイルをダウンロードします。
+      operationId: DocumentController_downloadFile
+      parameters:
+        - name: x-actor-type
+          in: header
+          description: Actorのタイプ（user / staff / batch）
+          required: false
+          schema:
+            type: string
+            enum:
+              - user
+              - staff
+              - batch
+        - name: x-actor-oid
+          in: header
+          description: 'ユーザーの場合はAzureのOID, バッチの場合は任意のID '
+          required: false
+          schema:
+            type: string
+        - name: documentId
+          required: true
+          in: path
+          description: 書類ID
+          schema:
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+      responses:
+        '200':
+          description: ダウンロード成功
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: 書類またはファイルが見つかりません
+        '500':
+          description: サーバーエラー
+      security:
+        - tenant-id: []
+      summary: ファイルダウンロード
       tags:
         - 書類
   /api/v1/qs/searchProperties:
@@ -730,10 +810,12 @@ components:
           type: string
           description: 建物住所ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         buildingAddressPageNumber:
           type: number
           description: 建物住所ページ番号
           example: 1
+          nullable: true
         buildingAddressUpdatedBy:
           type: string
           description: 建物住所更新者
@@ -748,14 +830,17 @@ components:
           type: string
           description: 竣工年
           example: '2020-01-01T00:00:00.000Z'
+          nullable: true
         constructionYearDocumentId:
           type: string
           description: 竣工年ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         constructionYearPageNumber:
           type: number
           description: 竣工年ページ番号
           example: 1
+          nullable: true
         constructionYearUpdatedBy:
           type: string
           description: 竣工年更新者
@@ -773,10 +858,12 @@ components:
           type: string
           description: 設計主ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         designerPageNumber:
           type: number
           description: 設計主ページ番号
           example: 1
+          nullable: true
         designerUpdatedBy:
           type: string
           description: 設計主更新者
@@ -794,10 +881,12 @@ components:
           type: string
           description: 用途地域ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         zoningPageNumber:
           type: number
           description: 用途地域ページ番号
           example: 1
+          nullable: true
         zoningUpdatedBy:
           type: string
           description: 用途地域更新者
@@ -815,10 +904,12 @@ components:
           type: string
           description: 防火地域ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         fireProtectionZonePageNumber:
           type: number
           description: 防火地域ページ番号
           example: 1
+          nullable: true
         fireProtectionZoneUpdatedBy:
           type: string
           description: 防火地域更新者
@@ -836,10 +927,12 @@ components:
           type: string
           description: その他区域ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         otherZonePageNumber:
           type: number
           description: その他区域ページ番号
           example: 1
+          nullable: true
         otherZoneUpdatedBy:
           type: string
           description: その他区域更新者
@@ -857,10 +950,12 @@ components:
           type: string
           description: 主要用途ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         mainUsagePageNumber:
           type: number
           description: 主要用途ページ番号
           example: 1
+          nullable: true
         mainUsageUpdatedBy:
           type: string
           description: 主要用途更新者
@@ -878,10 +973,12 @@ components:
           type: string
           description: 敷地面積ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         siteAreaPageNumber:
           type: number
           description: 敷地面積ページ番号
           example: 1
+          nullable: true
         siteAreaUpdatedBy:
           type: string
           description: 敷地面積更新者
@@ -899,10 +996,12 @@ components:
           type: string
           description: 建物面積ドキュメントID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         buildingAreaPageNumber:
           type: number
           description: 建物面積ページ番号
           example: 1
+          nullable: true
         buildingAreaUpdatedBy:
           type: string
           description: 建物面積更新者
@@ -921,6 +1020,7 @@ components:
           type: string
           description: 削除日時
           example: '2024-01-01T00:00:00.000Z'
+          nullable: true
         createdAt:
           format: date-time
           type: string
@@ -935,6 +1035,7 @@ components:
           type: string
           description: 削除者
           example: user-123
+          nullable: true
         createdBy:
           type: string
           description: 作成者
@@ -947,34 +1048,55 @@ components:
         - id
         - propertyId
         - buildingAddress
+        - buildingAddressDocumentId
+        - buildingAddressPageNumber
         - buildingAddressUpdatedBy
         - buildingAddressUpdatedAt
+        - constructionYear
+        - constructionYearDocumentId
+        - constructionYearPageNumber
         - constructionYearUpdatedBy
         - constructionYearUpdatedAt
         - designer
+        - designerDocumentId
+        - designerPageNumber
         - designerUpdatedBy
         - designerUpdatedAt
         - zoning
+        - zoningDocumentId
+        - zoningPageNumber
         - zoningUpdatedBy
         - zoningUpdatedAt
         - fireProtectionZone
+        - fireProtectionZoneDocumentId
+        - fireProtectionZonePageNumber
         - fireProtectionZoneUpdatedBy
         - fireProtectionZoneUpdatedAt
         - otherZone
+        - otherZoneDocumentId
+        - otherZonePageNumber
         - otherZoneUpdatedBy
         - otherZoneUpdatedAt
         - mainUsage
+        - mainUsageDocumentId
+        - mainUsagePageNumber
         - mainUsageUpdatedBy
         - mainUsageUpdatedAt
         - siteArea
+        - siteAreaDocumentId
+        - siteAreaPageNumber
         - siteAreaUpdatedBy
         - siteAreaUpdatedAt
         - buildingArea
+        - buildingAreaDocumentId
+        - buildingAreaPageNumber
         - buildingAreaUpdatedBy
         - buildingAreaUpdatedAt
         - version
+        - deletedAt
         - createdAt
         - updatedAt
+        - deletedBy
         - createdBy
         - updatedBy
     GetPropertyResponse:
@@ -1005,6 +1127,7 @@ components:
           type: string
           description: 担当者ID
           example: 123e4567-e89b-12d3-a456-426614174000
+          nullable: true
         acquisitionRoute:
           type: string
           description: 情報入手ルート
@@ -1013,21 +1136,25 @@ components:
             - DIRECT
             - DOMESTIC
             - INTERMEDIATION
+          nullable: true
         evaluationStart:
           format: date-time
           type: string
           description: 評価開始日
           example: '2024-01-01T00:00:00.000Z'
+          nullable: true
         dealDeadline:
           format: date-time
           type: string
           description: 取引期限
           example: '2024-12-31T00:00:00.000Z'
+          nullable: true
         purchaseDate:
           format: date-time
           type: string
           description: 購入日
           example: '2024-06-15T00:00:00.000Z'
+          nullable: true
         dropReason:
           type: string
           description: ドロップ理由
@@ -1037,10 +1164,12 @@ components:
             - LOCATION
             - COMPETITION
             - OTHER
+          nullable: true
         note:
           type: string
           description: 備考
           example: 特別な取引条件あり
+          nullable: true
         version:
           type: number
           description: バージョン
@@ -1050,6 +1179,7 @@ components:
           type: string
           description: 削除日時
           example: '2024-01-01T00:00:00.000Z'
+          nullable: true
         createdAt:
           format: date-time
           type: string
@@ -1064,6 +1194,7 @@ components:
           type: string
           description: 削除者
           example: user-123
+          nullable: true
         createdBy:
           type: string
           description: 作成者
@@ -1074,6 +1205,7 @@ components:
           example: user-456
         propertyAttribute:
           description: 物件属性
+          nullable: true
           allOf:
             - $ref: '#/components/schemas/GetPropertyAttributeResponse'
       required:
@@ -1081,10 +1213,21 @@ components:
         - tenantId
         - name
         - status
+        - assignedTo
+        - acquisitionRoute
+        - evaluationStart
+        - dealDeadline
+        - purchaseDate
+        - dropReason
+        - note
         - version
+        - deletedAt
         - createdAt
+        - updatedAt
+        - deletedBy
         - createdBy
         - updatedBy
+        - propertyAttribute
     CreatePropertyRequest:
       type: object
       properties:
@@ -1476,22 +1619,26 @@ components:
           type: string
           description: 物件ID
           example: 123e4567-e89b-12d3-a456-426614174000
+        filePaths:
+          description: ファイルパスの配列
+          example:
+            - file1.txt
+            - /subdirectory/file2.txt
+          type: array
+          items:
+            type: string
       required:
         - propertyId
+        - filePaths
     PublishDocumentUploadUrlResponse:
       type: object
       properties:
         uploadUrl:
           type: string
           description: 書類アップロードURL
-          example: https://account-name.dfs.core.windows.net/container-name
-        sas:
-          type: string
-          description: SASトークン
-          example: sp=racwd&st=2023-01-01T00:00:00Z&se=2023-01-02T00:00:00Z&spr=https&sv=2020-08-04&sr=c&sig=signature
+          example: https://account-name.dfs.core.windows.net/container-name/directory?sasToken
       required:
         - uploadUrl
-        - sas
     DocumentItem:
       type: object
       properties:

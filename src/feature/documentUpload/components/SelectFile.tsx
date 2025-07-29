@@ -66,7 +66,6 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
               フォルダを選択
               <input
                 type='file'
-                multiple
                 /* @ts-expect-error */
                 webkitdirectory=''
                 directory=''
@@ -83,10 +82,16 @@ export const SelectFile: React.FC<SelctFileProps> = ({ control, trigger, setForm
               }}
             >
               ファイルを選択
-              <input type='file' multiple hidden onChange={handleOnChange} accept={uploadFileField.type.toString()} />
+              <input
+                type='file'
+                multiple
+                hidden
+                onChange={handleOnChange}
+                accept={uploadFileField.extention.toString()}
+              />
             </Button>
           </Stack>
-          <Typography variant='caption'>アップロード可能形式：zip / jpeg / png / pdf</Typography>
+          <Typography variant='caption'>アップロード可能形式：{uploadFileField.extention.join(' / ')}</Typography>
         </Stack>
       </Paper>
     </>

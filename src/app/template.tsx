@@ -5,8 +5,6 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import type React from 'react';
 import { useEffect } from 'react';
 import { useAuthStore } from '@/modules/auth/stores';
-import { Navbar } from '@/modules/Navbar';
-import Layout from '@/shared/ui/Layout';
 
 const RootTemplate = ({ children }: { children: React.ReactNode }) => {
   const authStore = useAuthStore();
@@ -20,7 +18,7 @@ const RootTemplate = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='ja'>
-      <Layout navbar={<Navbar />}>{children}</Layout>
+      {children}
     </LocalizationProvider>
   );
 };

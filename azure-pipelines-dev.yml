@@ -1,0 +1,100 @@
+trigger:
+  branches:
+    include:
+      - develop/* # develop/v0.3.0 など
+
+variables:
+  - name: node_version
+    value: '24.x'
+
+stages:
+  # ────────── CI Build (Dev) ──────────
+  - stage: Build_Dev
+    displayName: Build to Dev
+    condition: and(succeeded(),or(eq(variables['Build.Reason'], 'Manual'),startsWith(variables['Build.SourceBranch'], 'refs/heads/develop/')))
+    jobs:
+      - job: BuildJob
+        variables:
+          - name: NEXT_PUBLIC_API_BASE_URL
+            value: https://apim-real-estate-ai-dev-jpe.azure-api.net/
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: UseNode@1
+            inputs:
+              version: $(node_version)
+            displayName: 'Install Node.js'
+          # Bun をインストール
+          - task: Npm@1
+            displayName: 'Install Bun'
+            inputs:
+              command: custom
+              customCommand: 'install -g bun'
+          # 依存関係をインストール
+          - script: bun install --frozen-lockfile
+            displayName: 'bun install'
+
+          # ───────── 品質ゲート (lint / type-check / test) ─────────
+          # ESLint
+          # - script: bun run lint
+          #   displayName: 'ESLint check'
+
+          # TypeScript 型チェック
+          # - script: bun run type-check
+          #   displayName: 'TypeScript type-check'
+
+          # ユニットテスト
+          # - script: bun run test
+          #   displayName: 'Run tests'
+
+          # Next.js ビルド
+          - script: |
+              export NEXT_PUBLIC_API_BASE_URL=$(NEXT_PUBLIC_API_BASE_URL)
+              bun run build
+            displayName: 'bun run build'
+
+          # ビルド成果物をアーティファクトとして発行
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: './dist'
+              artifact: 'frontend-dist'
+              publishLocation: 'pipeline'
+            displayName: 'Publish build artifacts'
+
+  # ────────── CD (Dev) ──────────
+  - stage: Deploy_Dev
+    displayName: Deploy to Dev
+    dependsOn: Build_Dev
+    condition: and(succeeded(),or(eq(variables['Build.Reason'], 'Manual'),startsWith(variables['Build.SourceBranch'], 'refs/heads/develop/')))
+    jobs:
+      - deployment: DeployDev
+        variables:
+          FRONT_ST: 'streaifrontenddevjpe'
+          FRONT_CT: 'ct-reai-web-dev-jpe'
+        # strategy.runOnce.deployで環境ごとに記録を分ける
+        # デプロイ履歴がenvironment(dev)環境に記録
+        environment: dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                # ビルド成果物をダウンロード
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifactName: 'frontend-dist'
+                    downloadPath: './dist'
+                  displayName: 'Download build artifacts'
+
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: 'az-storage-blob-sync-sc'
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az storage blob sync \
+                        --account-name $(FRONT_ST) \
+                        --container $(FRONT_CT) \
+                        --source ./dist \
+                        --delete-destination true \
+                        --auth-mode login
+                  displayName: 'az storage blob sync'

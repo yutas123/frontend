@@ -1,5 +1,6 @@
 import { Noto_Sans_JP } from 'next/font/google';
 import { Head } from '@/modules/head';
+import { SnackbarProvider } from '@/modules/Snackbar/components';
 import ReactQueryProvider from '@/shared/libs/react-query/components/ReactQuery';
 import ThemeRegistry from '@/shared/ui/ThemeRegistry';
 import { theme } from '@/shared/ui/theme';
@@ -23,7 +24,10 @@ export default function RootLayout({
       </Head>
       <body className={`${notoSansJP.variable}`}>
         <ThemeRegistry theme={theme}>
-          <ReactQueryProvider>{children}</ReactQueryProvider>
+          <ReactQueryProvider>
+            {' '}
+            <SnackbarProvider>{children}</SnackbarProvider>
+          </ReactQueryProvider>
         </ThemeRegistry>
       </body>
     </html>

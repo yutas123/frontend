@@ -41,17 +41,17 @@ export const RegistrationCompleteDialog: React.FC<RegistrationCompleteDialogProp
           })}
         >
           <Stack direction='row' spacing={2}>
-            <Button variant='outlined' onClick={onClose}>
+            <Button variant='outlined' color='secondary' onClick={onClose}>
               スキップ
             </Button>
             <div onClickCapture={onClose}>
-            <DocumentUploadButton
-              propertyId={propertyId}
-              variant='contained'
+              <DocumentUploadButton
+                propertyId={propertyId}
+                variant='contained'
                 data-id-spec='RagistrationComplete_PRP-01-03-A-4'
-            >
-              アップロード
-            </DocumentUploadButton>
+              >
+                アップロード
+              </DocumentUploadButton>
             </div>
           </Stack>
         </DialogActions>
