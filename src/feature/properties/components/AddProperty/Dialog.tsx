@@ -108,10 +108,8 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
       <DialogTitle
         // TODO: 正しい書き方にする
         sx={(theme) => ({
-          pb: 2,
-          fontSize: '1.25rem',
-          fontWeight: 'bold',
           borderBottom: `1px solid ${theme.palette.grey[300]}`,
+          ...theme.typography.body_md_bold,
         })}
       >
         新規物件登録
