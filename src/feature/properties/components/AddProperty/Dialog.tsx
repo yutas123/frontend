@@ -96,10 +96,10 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
   const watchedValues = watch();
 
   return (
-    <Dialog 
-      open={open} 
-      onClose={handleClose} 
-      maxWidth='sm' 
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      maxWidth='sm'
       fullWidth
       sx={(theme) => ({
         fontFamily: theme.typography.fontFamily,
@@ -127,7 +127,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
         <Stack spacing={3}>
           <Stack spacing={1}>
             {/* TODO: mediumを正しい書き方にする */}
-            <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
+            <Typography variant='body2' sx={(theme) => ({ fontWeight: 'medium', color: theme.palette.text.secondary })}>
               <span style={{ color: 'red' }}>*</span> 物件名
             </Typography>
             <TextField
@@ -143,7 +143,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
 
           <Stack spacing={1}>
             {/* TODO: mediumを正しい書き方にする */}
-            <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
+            <Typography variant='body2' sx={(theme) => ({ fontWeight: 'medium', color: theme.palette.text.secondary })}>
               担当者名
             </Typography>
             <FormControl fullWidth>
@@ -179,7 +179,7 @@ export const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({ open, onCl
 
           <Stack spacing={1}>
             {/* TODO: mediumを正しい書き方にする */}
-            <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
+            <Typography variant='body2' sx={(theme) => ({ fontWeight: 'medium', color: theme.palette.text.secondary })}>
               情報入手ルート
             </Typography>
             <FormControl fullWidth>
